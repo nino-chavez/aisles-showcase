@@ -1,0 +1,256 @@
+{
+  "manifest": {
+    "clientId": "synthetic-client",
+    "manifestVersion": "manifest-1",
+    "routeManifest": [],
+    "pageTypes": [
+      {
+        "id": "home",
+        "freedom": "wide",
+        "zones": [
+          {
+            "id": "hero",
+            "freedom": "wide",
+            "default": "hero-a",
+            "candidates": [
+              "hero-a",
+              "hero-b"
+            ],
+            "copySlots": [
+              {
+                "id": "headline",
+                "default": "copy-a"
+              }
+            ]
+          },
+          {
+            "id": "pinned",
+            "freedom": "wide",
+            "default": "pinned-a",
+            "candidates": [
+              "pinned-a"
+            ]
+          },
+          {
+            "id": "support",
+            "freedom": "wide",
+            "default": "support-a",
+            "candidates": [
+              "support-a",
+              "support-b"
+            ]
+          },
+          {
+            "id": "empty",
+            "freedom": "wide",
+            "default": "none",
+            "candidates": []
+          }
+        ],
+        "requiredZones": [
+          "pinned"
+        ],
+        "maxZones": 2
+      }
+    ],
+    "components": {
+      "block": {
+        "id": "block",
+        "component": "SyntheticBlock",
+        "props": {},
+        "tags": [],
+        "accessibility": {
+          "checkedAt": "2026-09-26",
+          "result": "pass"
+        }
+      }
+    },
+    "candidates": {
+      "hero-a": {
+        "id": "hero-a",
+        "component": "block",
+        "bind": {},
+        "tags": [],
+        "description": "Synthetic hero A"
+      },
+      "hero-b": {
+        "id": "hero-b",
+        "component": "block",
+        "bind": {},
+        "tags": [],
+        "description": "Synthetic hero B"
+      },
+      "pinned-a": {
+        "id": "pinned-a",
+        "component": "block",
+        "bind": {},
+        "tags": [],
+        "description": "Synthetic pinned block"
+      },
+      "support-a": {
+        "id": "support-a",
+        "component": "block",
+        "bind": {},
+        "tags": [],
+        "description": "Synthetic support A"
+      },
+      "support-b": {
+        "id": "support-b",
+        "component": "block",
+        "bind": {},
+        "tags": [],
+        "description": "Synthetic support B"
+      }
+    },
+    "commerceFields": [],
+    "contentRecords": {},
+    "computedCopy": {}
+  },
+  "brandConfig": {
+    "clientId": "synthetic-client",
+    "configVersion": "config-1",
+    "intentStates": [
+      {
+        "id": "focused",
+        "label": "Focused",
+        "testSentence": "A synthetic focused visit."
+      }
+    ],
+    "unclearBelow": 0.5,
+    "signals": [],
+    "cueSets": [],
+    "landing": {
+      "timeZone": "UTC",
+      "ownHosts": [],
+      "routes": [],
+      "referrerClasses": [],
+      "utmAllow": {
+        "source": [],
+        "medium": [],
+        "campaign": []
+      },
+      "searchCategories": []
+    },
+    "barredTags": {
+      "focused": []
+    },
+    "policy": {
+      "agencyMaximum": {
+        "freedom": "wide",
+        "capabilities": [
+          "choose_candidate",
+          "choose_copy_variant",
+          "order_zones"
+        ]
+      },
+      "client": {
+        "freedom": "wide",
+        "capabilities": [
+          "choose_candidate",
+          "choose_copy_variant",
+          "order_zones"
+        ]
+      },
+      "pageTypes": {
+        "home": {
+          "freedom": "wide",
+          "capabilities": [
+            "choose_candidate",
+            "choose_copy_variant",
+            "order_zones"
+          ]
+        }
+      },
+      "zones": {
+        "home.hero": {
+          "freedom": "wide",
+          "capabilities": [
+            "choose_candidate",
+            "choose_copy_variant"
+          ]
+        },
+        "home.pinned": {
+          "freedom": "wide",
+          "capabilities": [
+            "choose_candidate"
+          ]
+        },
+        "home.support": {
+          "freedom": "wide",
+          "capabilities": [
+            "choose_candidate"
+          ]
+        },
+        "home.empty": {
+          "freedom": "wide",
+          "capabilities": [
+            "choose_candidate"
+          ]
+        }
+      }
+    },
+    "consent": {
+      "required": false,
+      "source": {
+        "kind": "cookie"
+      }
+    },
+    "measurement": {
+      "holdoutShare": 0.1,
+      "saltRef": "synthetic-salt",
+      "conversionWindowDays": 7,
+      "refundWindowDays": 30,
+      "horizon": "2026-12-31",
+      "plannedZoneTests": 0
+    },
+    "policies": []
+  },
+  "copyVariants": [
+    {
+      "id": "copy-a",
+      "clientId": "synthetic-client",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Synthetic copy-a",
+      "tags": [],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-operator",
+        "at": "2026-09-25"
+      },
+      "approval": {
+        "by": "synthetic-merchant",
+        "at": "2026-09-26",
+        "reviewBy": "2026-12-31"
+      }
+    },
+    {
+      "id": "copy-b",
+      "clientId": "synthetic-client",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Synthetic copy-b",
+      "tags": [],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-operator",
+        "at": "2026-09-25"
+      },
+      "approval": {
+        "by": "synthetic-merchant",
+        "at": "2026-09-26",
+        "reviewBy": "2026-12-31"
+      }
+    }
+  ]
+}

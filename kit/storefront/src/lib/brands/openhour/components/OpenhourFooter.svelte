@@ -1,0 +1,1 @@
+<script lang="ts">import './openhour-quick-aisle.css';</script><footer class="openhour oh-footer"><div class="oh-shell">Openhour Supply is a fictional trade supplier. Every product and price shown is synthetic.</div></footer>

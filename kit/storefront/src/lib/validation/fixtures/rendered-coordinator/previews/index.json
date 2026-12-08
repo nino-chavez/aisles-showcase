@@ -1,0 +1,531 @@
+{
+  "clientId": "kibble-and-co",
+  "tableVersion": "kibble-draft-6",
+  "contentHash": "3fda6ce22eb904e3e0ff998383924feb0bc04dd88530d287edd9f7166deee775",
+  "renderedAt": "2026-10-06T02:13:24.852Z",
+  "pages": [
+    {
+      "pageType": "home",
+      "state": "deciding",
+      "arm": "table",
+      "path": "pages/home/deciding/arm-dGFibGU.html",
+      "zones": {
+        "hero": {
+          "shown": "home-hero",
+          "copy": {
+            "eyebrow": "home-routine-hero-2-eyebrow-visit-fast-path",
+            "headline": "home-routine-hero-headline-visit-fast-path",
+            "body": "home-routine-hero-2-body-visit-fast-path"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-hero"
+        },
+        "featured-products": {
+          "shown": "home-featured-grid",
+          "copy": {
+            "eyebrow": "home-routine-featured-eyebrow-visit-fast-path",
+            "title": "home-routine-featured-title-visit-fast-path",
+            "browse-label": "home-routine-featured-browse-label-visit-fast-path"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-featured-products"
+        },
+        "service-proof": {
+          "shown": "home-service-proof",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-service-proof"
+        },
+        "routine-entry": {
+          "shown": "home-routine-grid",
+          "copy": {
+            "eyebrow": "home-routine-eyebrow-visit-fast-path",
+            "title": "home-routine-title-visit-fast-path"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-entry"
+        }
+      }
+    },
+    {
+      "pageType": "home",
+      "state": "comparing",
+      "arm": "table",
+      "path": "pages/home/comparing/arm-dGFibGU.html",
+      "zones": {
+        "hero": {
+          "shown": "home-hero",
+          "copy": {
+            "eyebrow": "home-routine-hero-2-eyebrow-compare-with-context",
+            "headline": "home-routine-hero-headline-compare-with-context",
+            "body": "home-routine-hero-2-body-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-hero"
+        },
+        "featured-products": {
+          "shown": "home-featured-grid",
+          "copy": {
+            "eyebrow": "home-routine-featured-eyebrow-compare-with-context",
+            "title": "home-routine-featured-title-compare-with-context",
+            "browse-label": "home-routine-featured-browse-label-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-featured-products"
+        },
+        "service-proof": {
+          "shown": "home-service-proof",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-service-proof"
+        },
+        "routine-entry": {
+          "shown": "home-routine-grid",
+          "copy": {
+            "eyebrow": "home-routine-eyebrow-compare-with-context",
+            "title": "home-routine-title-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-entry"
+        }
+      }
+    },
+    {
+      "pageType": "home",
+      "state": "hesitating",
+      "arm": "table",
+      "path": "pages/home/hesitating/arm-dGFibGU.html",
+      "zones": {
+        "hero": {
+          "shown": "home-hero",
+          "copy": {
+            "eyebrow": "home-routine-hero-2-eyebrow-merchant-baseline",
+            "headline": "home-routine-hero-headline-merchant-baseline",
+            "body": "home-routine-hero-2-body-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-hero"
+        },
+        "featured-products": {
+          "shown": "home-featured-grid",
+          "copy": {
+            "eyebrow": "home-routine-featured-eyebrow-compare-with-context",
+            "title": "home-routine-featured-title-compare-with-context",
+            "browse-label": "home-routine-featured-browse-label-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-featured-products"
+        },
+        "service-proof": {
+          "shown": "home-service-proof",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-service-proof"
+        },
+        "routine-entry": {
+          "shown": "home-routine-grid",
+          "copy": {
+            "eyebrow": "home-routine-eyebrow-compare-with-context",
+            "title": "home-routine-title-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-entry"
+        }
+      }
+    },
+    {
+      "pageType": "home",
+      "state": "exploring",
+      "arm": "table",
+      "path": "pages/home/exploring/arm-dGFibGU.html",
+      "zones": {
+        "hero": {
+          "shown": "home-hero",
+          "copy": {
+            "eyebrow": "home-routine-hero-2-eyebrow-merchant-baseline",
+            "headline": "home-routine-hero-headline-merchant-baseline",
+            "body": "home-routine-hero-2-body-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-hero"
+        },
+        "featured-products": {
+          "shown": "home-featured-grid",
+          "copy": {
+            "eyebrow": "home-routine-featured-eyebrow-merchant-baseline",
+            "title": "home-routine-featured-title-merchant-baseline",
+            "browse-label": "home-routine-featured-browse-label-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-featured-products"
+        },
+        "service-proof": {
+          "shown": "home-service-proof",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-service-proof"
+        },
+        "routine-entry": {
+          "shown": "home-routine-grid",
+          "copy": {
+            "eyebrow": "home-routine-eyebrow-merchant-baseline",
+            "title": "home-routine-title-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-routine-entry"
+        }
+      }
+    },
+    {
+      "pageType": "home",
+      "state": "unclear",
+      "arm": "table",
+      "path": "pages/home/unclear/arm-dGFibGU.html",
+      "zones": {
+        "hero": {
+          "shown": "home-hero",
+          "copy": {
+            "eyebrow": "home-routine-hero-2-eyebrow-merchant-baseline",
+            "headline": "home-routine-hero-headline-merchant-baseline",
+            "body": "home-routine-hero-2-body-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-hero"
+        },
+        "featured-products": {
+          "shown": "home-featured-grid",
+          "copy": {
+            "eyebrow": "home-routine-featured-eyebrow-merchant-baseline",
+            "title": "home-routine-featured-title-merchant-baseline",
+            "browse-label": "home-routine-featured-browse-label-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-featured-products"
+        },
+        "service-proof": {
+          "shown": "home-service-proof",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-service-proof"
+        },
+        "routine-entry": {
+          "shown": "home-routine-grid",
+          "copy": {
+            "eyebrow": "home-routine-eyebrow-merchant-baseline",
+            "title": "home-routine-title-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-routine-entry"
+        }
+      }
+    },
+    {
+      "pageType": "category-listing",
+      "state": "deciding",
+      "arm": "table",
+      "path": "pages/category-listing/deciding/arm-dGFibGU.html",
+      "zones": {
+        "category-header": {
+          "shown": "category-computed-header",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-category-header"
+        },
+        "product-grid": {
+          "shown": "category-product-grid",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-product-grid"
+        },
+        "routine-context": {
+          "shown": "category-routine-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        }
+      }
+    },
+    {
+      "pageType": "category-listing",
+      "state": "comparing",
+      "arm": "table",
+      "path": "pages/category-listing/comparing/arm-dGFibGU.html",
+      "zones": {
+        "category-header": {
+          "shown": "category-computed-header",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-category-header"
+        },
+        "product-grid": {
+          "shown": "category-product-grid",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-product-grid"
+        },
+        "routine-context": {
+          "shown": "category-routine-compare-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        }
+      }
+    },
+    {
+      "pageType": "category-listing",
+      "state": "hesitating",
+      "arm": "table",
+      "path": "pages/category-listing/hesitating/arm-dGFibGU.html",
+      "zones": {
+        "category-header": {
+          "shown": "category-computed-header",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-category-header"
+        },
+        "product-grid": {
+          "shown": "category-product-grid",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-product-grid"
+        },
+        "routine-context": {
+          "shown": "category-routine-compare-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        }
+      }
+    },
+    {
+      "pageType": "category-listing",
+      "state": "exploring",
+      "arm": "table",
+      "path": "pages/category-listing/exploring/arm-dGFibGU.html",
+      "zones": {
+        "category-header": {
+          "shown": "category-computed-header",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-category-header"
+        },
+        "product-grid": {
+          "shown": "category-product-grid",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-product-grid"
+        },
+        "routine-context": {
+          "shown": "category-routine-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        }
+      }
+    },
+    {
+      "pageType": "category-listing",
+      "state": "unclear",
+      "arm": "table",
+      "path": "pages/category-listing/unclear/arm-dGFibGU.html",
+      "zones": {
+        "category-header": {
+          "shown": "category-computed-header",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-category-header"
+        },
+        "product-grid": {
+          "shown": "category-product-grid",
+          "copy": {},
+          "isDefault": true,
+          "anchor": "aisles-zone-product-grid"
+        },
+        "routine-context": {
+          "shown": "none",
+          "copy": {},
+          "isDefault": true
+        }
+      }
+    },
+    {
+      "pageType": "product-detail",
+      "state": "deciding",
+      "arm": "table",
+      "path": "pages/product-detail/deciding/arm-dGFibGU.html",
+      "zones": {
+        "routine-context": {
+          "shown": "product-routine-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        },
+        "related-products": {
+          "shown": "product-related-carousel",
+          "copy": {
+            "heading": "product-routine-related-heading-visit-fast-path"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-related-products"
+        }
+      }
+    },
+    {
+      "pageType": "product-detail",
+      "state": "comparing",
+      "arm": "table",
+      "path": "pages/product-detail/comparing/arm-dGFibGU.html",
+      "zones": {
+        "routine-context": {
+          "shown": "product-routine-compare-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        },
+        "related-products": {
+          "shown": "product-related-carousel",
+          "copy": {
+            "heading": "product-routine-related-heading-compare-with-context"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-related-products"
+        }
+      }
+    },
+    {
+      "pageType": "product-detail",
+      "state": "hesitating",
+      "arm": "table",
+      "path": "pages/product-detail/hesitating/arm-dGFibGU.html",
+      "zones": {
+        "routine-context": {
+          "shown": "product-routine-compare-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        },
+        "related-products": {
+          "shown": "product-related-carousel",
+          "copy": {
+            "heading": "product-routine-related-heading-visit-fast-path"
+          },
+          "isDefault": false,
+          "anchor": "aisles-zone-related-products"
+        }
+      }
+    },
+    {
+      "pageType": "product-detail",
+      "state": "exploring",
+      "arm": "table",
+      "path": "pages/product-detail/exploring/arm-dGFibGU.html",
+      "zones": {
+        "routine-context": {
+          "shown": "product-routine-context",
+          "copy": {},
+          "isDefault": false,
+          "anchor": "aisles-zone-routine-context"
+        },
+        "related-products": {
+          "shown": "product-related-carousel",
+          "copy": {
+            "heading": "product-routine-related-heading-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-related-products"
+        }
+      }
+    },
+    {
+      "pageType": "product-detail",
+      "state": "unclear",
+      "arm": "table",
+      "path": "pages/product-detail/unclear/arm-dGFibGU.html",
+      "zones": {
+        "routine-context": {
+          "shown": "none",
+          "copy": {},
+          "isDefault": true
+        },
+        "related-products": {
+          "shown": "product-related-carousel",
+          "copy": {
+            "heading": "product-routine-related-heading-merchant-baseline"
+          },
+          "isDefault": true,
+          "anchor": "aisles-zone-related-products"
+        }
+      }
+    },
+    {
+      "pageType": "search",
+      "state": "deciding",
+      "arm": "results",
+      "path": "pages/search/deciding/arm-cmVzdWx0cw.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "deciding",
+      "arm": "empty",
+      "path": "pages/search/deciding/arm-ZW1wdHk.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "comparing",
+      "arm": "results",
+      "path": "pages/search/comparing/arm-cmVzdWx0cw.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "comparing",
+      "arm": "empty",
+      "path": "pages/search/comparing/arm-ZW1wdHk.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "hesitating",
+      "arm": "results",
+      "path": "pages/search/hesitating/arm-cmVzdWx0cw.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "hesitating",
+      "arm": "empty",
+      "path": "pages/search/hesitating/arm-ZW1wdHk.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "exploring",
+      "arm": "results",
+      "path": "pages/search/exploring/arm-cmVzdWx0cw.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "exploring",
+      "arm": "empty",
+      "path": "pages/search/exploring/arm-ZW1wdHk.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "unclear",
+      "arm": "results",
+      "path": "pages/search/unclear/arm-cmVzdWx0cw.html",
+      "zones": {}
+    },
+    {
+      "pageType": "search",
+      "state": "unclear",
+      "arm": "empty",
+      "path": "pages/search/unclear/arm-ZW1wdHk.html",
+      "zones": {}
+    }
+  ]
+}

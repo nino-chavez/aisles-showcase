@@ -1,0 +1,949 @@
+{
+  "clientId": "kibble-and-co",
+  "tableVersion": "kibble-draft-6",
+  "builtFrom": {
+    "manifestVersion": "kibble-reference-5",
+    "configVersion": "kibble-reference-3",
+    "catalogSnapshot": "synthetic-catalog-1",
+    "provider": {
+      "id": "jev",
+      "version": "jev-latest"
+    },
+    "approvedCopySet": "synthetic-copy-3"
+  },
+  "review": null,
+  "rows": {
+    "home": {
+      "deciding": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero"
+            ],
+            "show": "home-hero",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-hero-2-eyebrow-merchant-baseline",
+                  "home-routine-hero-2-eyebrow-visit-fast-path",
+                  "home-routine-hero-2-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-eyebrow-visit-fast-path",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-routine-hero-headline-merchant-baseline",
+                  "home-routine-hero-headline-visit-fast-path",
+                  "home-routine-hero-headline-compare-with-context"
+                ],
+                "show": "home-routine-hero-headline-visit-fast-path",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-routine-hero-2-body-merchant-baseline",
+                  "home-routine-hero-2-body-visit-fast-path",
+                  "home-routine-hero-2-body-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-body-visit-fast-path",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-grid"
+            ],
+            "show": "home-featured-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-featured-eyebrow-merchant-baseline",
+                  "home-routine-featured-eyebrow-visit-fast-path",
+                  "home-routine-featured-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-featured-eyebrow-visit-fast-path",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-featured-title-merchant-baseline",
+                  "home-routine-featured-title-visit-fast-path",
+                  "home-routine-featured-title-compare-with-context"
+                ],
+                "show": "home-routine-featured-title-visit-fast-path",
+                "reason": "provider choice"
+              },
+              "browse-label": {
+                "offered": [
+                  "home-routine-featured-browse-label-merchant-baseline",
+                  "home-routine-featured-browse-label-visit-fast-path",
+                  "home-routine-featured-browse-label-compare-with-context"
+                ],
+                "show": "home-routine-featured-browse-label-visit-fast-path",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "routine-entry": {
+            "offered": [
+              "home-routine-grid"
+            ],
+            "show": "home-routine-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-eyebrow-merchant-baseline",
+                  "home-routine-eyebrow-visit-fast-path",
+                  "home-routine-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-eyebrow-visit-fast-path",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-title-merchant-baseline",
+                  "home-routine-title-visit-fast-path",
+                  "home-routine-title-compare-with-context"
+                ],
+                "show": "home-routine-title-visit-fast-path",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "routine-entry"
+        ]
+      },
+      "comparing": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero"
+            ],
+            "show": "home-hero",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-hero-2-eyebrow-merchant-baseline",
+                  "home-routine-hero-2-eyebrow-visit-fast-path",
+                  "home-routine-hero-2-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-eyebrow-compare-with-context",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-routine-hero-headline-merchant-baseline",
+                  "home-routine-hero-headline-visit-fast-path",
+                  "home-routine-hero-headline-compare-with-context"
+                ],
+                "show": "home-routine-hero-headline-compare-with-context",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-routine-hero-2-body-merchant-baseline",
+                  "home-routine-hero-2-body-visit-fast-path",
+                  "home-routine-hero-2-body-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-body-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-grid"
+            ],
+            "show": "home-featured-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-featured-eyebrow-merchant-baseline",
+                  "home-routine-featured-eyebrow-visit-fast-path",
+                  "home-routine-featured-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-featured-eyebrow-compare-with-context",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-featured-title-merchant-baseline",
+                  "home-routine-featured-title-visit-fast-path",
+                  "home-routine-featured-title-compare-with-context"
+                ],
+                "show": "home-routine-featured-title-compare-with-context",
+                "reason": "provider choice"
+              },
+              "browse-label": {
+                "offered": [
+                  "home-routine-featured-browse-label-merchant-baseline",
+                  "home-routine-featured-browse-label-visit-fast-path",
+                  "home-routine-featured-browse-label-compare-with-context"
+                ],
+                "show": "home-routine-featured-browse-label-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "routine-entry": {
+            "offered": [
+              "home-routine-grid"
+            ],
+            "show": "home-routine-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-eyebrow-merchant-baseline",
+                  "home-routine-eyebrow-visit-fast-path",
+                  "home-routine-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-eyebrow-compare-with-context",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-title-merchant-baseline",
+                  "home-routine-title-visit-fast-path",
+                  "home-routine-title-compare-with-context"
+                ],
+                "show": "home-routine-title-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "routine-entry"
+        ]
+      },
+      "hesitating": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero"
+            ],
+            "show": "home-hero",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-hero-2-eyebrow-merchant-baseline",
+                  "home-routine-hero-2-eyebrow-visit-fast-path",
+                  "home-routine-hero-2-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-routine-hero-headline-merchant-baseline",
+                  "home-routine-hero-headline-visit-fast-path",
+                  "home-routine-hero-headline-compare-with-context"
+                ],
+                "show": "home-routine-hero-headline-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-routine-hero-2-body-merchant-baseline",
+                  "home-routine-hero-2-body-visit-fast-path",
+                  "home-routine-hero-2-body-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-body-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-grid"
+            ],
+            "show": "home-featured-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-featured-eyebrow-merchant-baseline",
+                  "home-routine-featured-eyebrow-visit-fast-path",
+                  "home-routine-featured-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-featured-eyebrow-compare-with-context",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-featured-title-merchant-baseline",
+                  "home-routine-featured-title-visit-fast-path",
+                  "home-routine-featured-title-compare-with-context"
+                ],
+                "show": "home-routine-featured-title-compare-with-context",
+                "reason": "provider choice"
+              },
+              "browse-label": {
+                "offered": [
+                  "home-routine-featured-browse-label-merchant-baseline",
+                  "home-routine-featured-browse-label-visit-fast-path",
+                  "home-routine-featured-browse-label-compare-with-context"
+                ],
+                "show": "home-routine-featured-browse-label-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "routine-entry": {
+            "offered": [
+              "home-routine-grid"
+            ],
+            "show": "home-routine-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-eyebrow-merchant-baseline",
+                  "home-routine-eyebrow-visit-fast-path",
+                  "home-routine-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-eyebrow-compare-with-context",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-title-merchant-baseline",
+                  "home-routine-title-visit-fast-path",
+                  "home-routine-title-compare-with-context"
+                ],
+                "show": "home-routine-title-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "routine-entry"
+        ]
+      },
+      "exploring": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero"
+            ],
+            "show": "home-hero",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-hero-2-eyebrow-merchant-baseline",
+                  "home-routine-hero-2-eyebrow-visit-fast-path",
+                  "home-routine-hero-2-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-routine-hero-headline-merchant-baseline",
+                  "home-routine-hero-headline-visit-fast-path",
+                  "home-routine-hero-headline-compare-with-context"
+                ],
+                "show": "home-routine-hero-headline-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-routine-hero-2-body-merchant-baseline",
+                  "home-routine-hero-2-body-visit-fast-path",
+                  "home-routine-hero-2-body-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-body-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-grid"
+            ],
+            "show": "home-featured-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-featured-eyebrow-merchant-baseline",
+                  "home-routine-featured-eyebrow-visit-fast-path",
+                  "home-routine-featured-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-featured-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-featured-title-merchant-baseline",
+                  "home-routine-featured-title-visit-fast-path",
+                  "home-routine-featured-title-compare-with-context"
+                ],
+                "show": "home-routine-featured-title-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "browse-label": {
+                "offered": [
+                  "home-routine-featured-browse-label-merchant-baseline",
+                  "home-routine-featured-browse-label-visit-fast-path",
+                  "home-routine-featured-browse-label-compare-with-context"
+                ],
+                "show": "home-routine-featured-browse-label-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "routine-entry": {
+            "offered": [
+              "home-routine-grid"
+            ],
+            "show": "home-routine-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-eyebrow-merchant-baseline",
+                  "home-routine-eyebrow-visit-fast-path",
+                  "home-routine-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-title-merchant-baseline",
+                  "home-routine-title-visit-fast-path",
+                  "home-routine-title-compare-with-context"
+                ],
+                "show": "home-routine-title-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "routine-entry"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero"
+            ],
+            "show": "home-hero",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-hero-2-eyebrow-merchant-baseline",
+                  "home-routine-hero-2-eyebrow-visit-fast-path",
+                  "home-routine-hero-2-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-routine-hero-headline-merchant-baseline",
+                  "home-routine-hero-headline-visit-fast-path",
+                  "home-routine-hero-headline-compare-with-context"
+                ],
+                "show": "home-routine-hero-headline-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-routine-hero-2-body-merchant-baseline",
+                  "home-routine-hero-2-body-visit-fast-path",
+                  "home-routine-hero-2-body-compare-with-context"
+                ],
+                "show": "home-routine-hero-2-body-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-grid"
+            ],
+            "show": "home-featured-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-featured-eyebrow-merchant-baseline",
+                  "home-routine-featured-eyebrow-visit-fast-path",
+                  "home-routine-featured-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-featured-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-featured-title-merchant-baseline",
+                  "home-routine-featured-title-visit-fast-path",
+                  "home-routine-featured-title-compare-with-context"
+                ],
+                "show": "home-routine-featured-title-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "browse-label": {
+                "offered": [
+                  "home-routine-featured-browse-label-merchant-baseline",
+                  "home-routine-featured-browse-label-visit-fast-path",
+                  "home-routine-featured-browse-label-compare-with-context"
+                ],
+                "show": "home-routine-featured-browse-label-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "routine-entry": {
+            "offered": [
+              "home-routine-grid"
+            ],
+            "show": "home-routine-grid",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-routine-eyebrow-merchant-baseline",
+                  "home-routine-eyebrow-visit-fast-path",
+                  "home-routine-eyebrow-compare-with-context"
+                ],
+                "show": "home-routine-eyebrow-merchant-baseline",
+                "reason": "provider choice"
+              },
+              "title": {
+                "offered": [
+                  "home-routine-title-merchant-baseline",
+                  "home-routine-title-visit-fast-path",
+                  "home-routine-title-compare-with-context"
+                ],
+                "show": "home-routine-title-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "routine-entry"
+        ]
+      }
+    },
+    "category-listing": {
+      "deciding": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-computed-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-product-grid"
+            ],
+            "show": "category-product-grid",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "routine-context": {
+            "offered": [
+              "category-routine-context",
+              "category-routine-compare-context"
+            ],
+            "show": "category-routine-context",
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "routine-context"
+        ]
+      },
+      "comparing": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-computed-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-product-grid"
+            ],
+            "show": "category-product-grid",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "routine-context": {
+            "offered": [
+              "category-routine-context",
+              "category-routine-compare-context"
+            ],
+            "show": "category-routine-compare-context",
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "routine-context"
+        ]
+      },
+      "hesitating": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-computed-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-product-grid"
+            ],
+            "show": "category-product-grid",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "routine-context": {
+            "offered": [
+              "category-routine-context",
+              "category-routine-compare-context"
+            ],
+            "show": "category-routine-compare-context",
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "routine-context"
+        ]
+      },
+      "exploring": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-computed-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-product-grid"
+            ],
+            "show": "category-product-grid",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "routine-context": {
+            "offered": [
+              "category-routine-context",
+              "category-routine-compare-context"
+            ],
+            "show": "category-routine-context",
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "routine-context"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-computed-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-product-grid"
+            ],
+            "show": "category-product-grid",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "routine-context": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "routine-context"
+        ]
+      }
+    },
+    "product-detail": {
+      "deciding": {
+        "zones": {
+          "routine-context": {
+            "offered": [
+              "product-routine-context",
+              "product-routine-compare-context"
+            ],
+            "show": "product-routine-context",
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-carousel"
+            ],
+            "show": "product-related-carousel",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-routine-related-heading-merchant-baseline",
+                  "product-routine-related-heading-visit-fast-path",
+                  "product-routine-related-heading-compare-with-context"
+                ],
+                "show": "product-routine-related-heading-visit-fast-path",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "routine-context",
+          "related-products"
+        ]
+      },
+      "comparing": {
+        "zones": {
+          "routine-context": {
+            "offered": [
+              "product-routine-context",
+              "product-routine-compare-context"
+            ],
+            "show": "product-routine-compare-context",
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-carousel"
+            ],
+            "show": "product-related-carousel",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-routine-related-heading-merchant-baseline",
+                  "product-routine-related-heading-visit-fast-path",
+                  "product-routine-related-heading-compare-with-context"
+                ],
+                "show": "product-routine-related-heading-compare-with-context",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "routine-context",
+          "related-products"
+        ]
+      },
+      "hesitating": {
+        "zones": {
+          "routine-context": {
+            "offered": [
+              "product-routine-context",
+              "product-routine-compare-context"
+            ],
+            "show": "product-routine-compare-context",
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-carousel"
+            ],
+            "show": "product-related-carousel",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-routine-related-heading-merchant-baseline",
+                  "product-routine-related-heading-visit-fast-path",
+                  "product-routine-related-heading-compare-with-context"
+                ],
+                "show": "product-routine-related-heading-visit-fast-path",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "routine-context",
+          "related-products"
+        ]
+      },
+      "exploring": {
+        "zones": {
+          "routine-context": {
+            "offered": [
+              "product-routine-context",
+              "product-routine-compare-context"
+            ],
+            "show": "product-routine-context",
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-carousel"
+            ],
+            "show": "product-related-carousel",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-routine-related-heading-merchant-baseline",
+                  "product-routine-related-heading-visit-fast-path",
+                  "product-routine-related-heading-compare-with-context"
+                ],
+                "show": "product-routine-related-heading-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "routine-context",
+          "related-products"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "routine-context": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-carousel"
+            ],
+            "show": "product-related-carousel",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-routine-related-heading-merchant-baseline",
+                  "product-routine-related-heading-visit-fast-path",
+                  "product-routine-related-heading-compare-with-context"
+                ],
+                "show": "product-routine-related-heading-merchant-baseline",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "routine-context",
+          "related-products"
+        ]
+      }
+    },
+    "search": {
+      "deciding": {
+        "zones": {}
+      },
+      "comparing": {
+        "zones": {}
+      },
+      "hesitating": {
+        "zones": {}
+      },
+      "exploring": {
+        "zones": {}
+      },
+      "unclear": {
+        "zones": {}
+      }
+    }
+  },
+  "productOrder": {},
+  "zoneTests": [],
+  "contentHash": "3fda6ce22eb904e3e0ff998383924feb0bc04dd88530d287edd9f7166deee775",
+  "validation": {
+    "structural": {
+      "passedAt": "2026-09-28",
+      "reportRef": "clients/kibble-and-co/reports/kibble-draft-6/structural.json"
+    },
+    "rendered": null
+  }
+}

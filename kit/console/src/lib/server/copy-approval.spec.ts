@@ -1,0 +1,19 @@
+import { describe, expect, it, vi } from 'vitest';
+import { handleCopyApproval } from './copy-approval';
+const url='https://console.test/stores/copy-store/copy';
+const copy={id:'copy',clientId:'copy-store',slot:{pageType:'home',zoneId:'hero',slotId:'headline'},locale:'en-US',text:'Welcome',tags:[],dependsOn:[],status:'draft',drafted:{by:'reported',at:'reported'},approval:null};
+const submit={action:'submit',requestId:'submit',expectedVersion:0,variant:copy};
+const approve={action:'approve',requestId:'approve',submissionId:'71000000-0000-4000-8000-000000000001',expectedVersion:1,reviewBy:'2999-01-01'};
+const post=(body: unknown,headers: Record<string,string>={})=>new Request(url,{method:'POST',headers:{origin:'https://console.test','content-type':'application/json',...headers},body:JSON.stringify(body)});
+const fake=(data:unknown=[],error:{message:string}|null=null)=>{const rpc=vi.fn(async()=>({data,error}));return {rpc,client:{rpc} as never};};
+describe('copy approval HTTP boundary',()=>{
+ it('routes reads by store and disables caching',async()=>{const f=fake();const response=await handleCopyApproval(new Request(url),'copy-store',f.client);expect(response.status).toBe(200);expect(response.headers.get('cache-control')).toBe('no-store');expect(f.rpc).toHaveBeenCalledWith('read_effective_copy_approvals',{p_client_id:'copy-store'});});
+ it('passes the Core copy shape and route store to the submission RPC',async()=>{const f=fake([{variant:copy}]);const response=await handleCopyApproval(post(submit),'route-store',f.client);expect(response.status).toBe(200);expect(f.rpc).toHaveBeenCalledWith('submit_copy_for_approval',{p_client_id:'route-store',p_request_id:'submit',p_expected_version:0,p_variant:copy});});
+ it('passes the exact decision, expected version and date',async()=>{const f=fake([{variant:copy}]);expect((await handleCopyApproval(post(approve),'copy-store',f.client)).status).toBe(200);expect(f.rpc).toHaveBeenCalledWith('decide_copy_approval',{p_client_id:'copy-store',p_submission_id:approve.submissionId,p_request_id:'approve',p_expected_version:1,p_action:'approve',p_review_by:'2999-01-01'});});
+ it('refuses origin, media type, oversized input, bad JSON, forged fields and invalid versions before any RPC',async()=>{
+  const f=fake();const cases:[Request,number][]=[[post(submit,{origin:'https://elsewhere.test'}),403],[post(submit,{'content-type':'text/plain'}),415],[post({...submit,padding:'x'.repeat(16384)}),413],[new Request(url,{method:'POST',headers:{origin:'https://console.test','content-type':'application/json'},body:'{'}),400],[post({...approve,actor:'forged'}),400],[post({...approve,expectedVersion:0}),400],[post({...approve,reviewBy:undefined}),400],[post({...approve,action:'reject'}),400],[post({...submit,clientId:'forged'}),400]];
+  for(const [request,status] of cases) expect((await handleCopyApproval(request,'copy-store',f.client)).status).toBe(status);expect(f.rpc).not.toHaveBeenCalled();
+ });
+ it('returns actionable status for authority, stale command and missing validation',async()=>{for(const [message,status] of [['copy authority required',403],['copy submission replay conflict',409],['copy decision expected state is stale',409],['trusted content validation required',422]] as const){const f=fake(null,{message});expect((await handleCopyApproval(post(submit),'copy-store',f.client)).status).toBe(status);}});
+ it('does not report success when the backend result is missing or the response is lost',async()=>{expect((await handleCopyApproval(post(submit),'copy-store',fake().client)).status).toBe(503);const rpc=vi.fn(async()=>{throw new Error('lost response');});const response=await handleCopyApproval(post(submit),'copy-store',{rpc} as never);expect(response.status).toBe(503);expect(await response.json()).toMatchObject({reason:'result_unknown_retry_same_request'});});
+});

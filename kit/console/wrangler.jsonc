@@ -1,0 +1,35 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "aisles-console",
+	"compatibility_date": "2026-09-27",
+	"compatibility_flags": [
+		"nodejs_als"
+	],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"workers_dev": true,
+	"preview_urls": true
+	,
+	// "remote": true applies to local development only (vite dev reads the live bucket, store and edge through the
+	// developer's own Cloudflare login, since nothing is stored locally); a deploy ignores it. Tests use in-memory fakes.
+	"r2_buckets": [
+		{ "binding": "EDGE_R2", "bucket_name": "aisles-edge", "remote": true }
+	],
+	"kv_namespaces": [
+		{ "binding": "EDGE_KV", "id": "<kv-namespace-id>", "remote": true }
+	],
+	"services": [
+		{ "binding": "OPERATOR", "service": "aisles-edge", "entrypoint": "OperatorEntrypoint", "remote": true }
+	],
+	// Required encrypted secret binding: REFUSAL_AUDIT_SERVER_SECRET.
+	// Provision from the intended Supabase project's server credential in 1Password;
+	// never add its value to vars. Apply the refusal-audit migration and verify
+	// restricted grants before hosted activation. See README.md: Refusal audit setup.
+	"vars": {
+		"PUBLIC_SUPABASE_URL": "",
+		"PUBLIC_SUPABASE_PUBLISHABLE_KEY": ""
+	}
+}

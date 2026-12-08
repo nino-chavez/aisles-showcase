@@ -1,0 +1,40 @@
+{
+  "name": "aisles-storefront",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "wrangler dev .svelte-kit/cloudflare/_worker.js --port 4174",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "test": "vitest --run --passWithNoTests",
+    "test:local-tart": "node --test docs/demo/takes/local-tart.test.mjs",
+    "validate:rendered": "vitest --run src/lib/validation/validate.run.ts",
+    "gen": "wrangler types"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/fraunces": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "@fontsource/dm-mono": "5.3.0",
+    "@sveltejs/adapter-cloudflare": "^7.2.8",
+    "@sveltejs/kit": "^2.63.0",
+    "@sveltejs/vite-plugin-svelte": "^7.1.2",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.20.4",
+    "axe-core": "^4.13.0",
+    "jsdom": "^29.1.1",
+    "svelte": "^5.57.1",
+    "svelte-check": "^4.6.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8",
+    "wrangler": "^4.97.0"
+  },
+  "dependencies": {
+    "aisles-core": "file:../core",
+    "postgres": "3.4.9"
+  }
+}

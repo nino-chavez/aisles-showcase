@@ -1,0 +1,173 @@
+<title>Aisles for Merchants</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{--ground:#f4f5f7;--surface:#ffffff;--ink:#1a1f25;--muted:#59626d;--line:#e1e4e9;--accent:#176b4f;--accent-soft:#e2f0e9;
+--shadow:0 1px 2px rgba(20,28,38,.06),0 10px 28px rgba(20,28,38,.08);
+--shop-bg:#ffffff;--shop-ink:#1f252c;--shop-muted:#66707b;--shop-block:#f1f3f5;--shop-line:#e3e6ea;--shop-img:#dde3e0;--shop-promise:#f6dd86;--shop-btn:#1f252c;
+--font-display:'Newsreader',Georgia,'Times New Roman',serif;--font-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;--font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--ground:#101317;--surface:#181c22;--ink:#e6e9ed;--muted:#a3acb7;--line:#2a3038;--accent:#63c79f;--accent-soft:#163029;--shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.35);--shop-bg:#f7f8f9;}}
+:root[data-theme="dark"]{color-scheme:dark;--ground:#101317;--surface:#181c22;--ink:#e6e9ed;--muted:#a3acb7;--line:#2a3038;--accent:#63c79f;--accent-soft:#163029;--shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.35);--shop-bg:#f7f8f9;}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--font-body);font-size:1.0625rem;line-height:1.55;margin:0;padding-inline:20px;padding-block:28px 72px}
+h1,h2,h3,h4{margin:0;text-wrap:balance}
+p,ol,ul,figure{margin:0}
+.wrap{max-width:1120px;margin-inline:auto;display:grid;gap:80px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.8rem;color:var(--muted)}
+.meta strong{color:var(--ink);font-weight:600}
+.muted{color:var(--muted)}
+.note{font-size:.84rem;color:var(--muted);max-width:72ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78rem;font-weight:600;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.chip.quiet{background:var(--line);color:var(--ink)}
+.obj{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:.92rem;padding-top:10px;border-top:1px solid var(--line)}
+.obj q{font-weight:600}
+.sw{display:inline-flex;align-items:center;justify-content:flex-end;width:38px;height:22px;border-radius:999px;background:var(--accent);padding:3px;flex:none}
+.sw span{width:16px;height:16px;border-radius:50%;background:#fff}
+.scale{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.scale li{display:grid;gap:2px;padding-top:6px;border-top:3px solid var(--line)}
+.scale li:nth-child(2){border-top-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.scale li:nth-child(3){border-top-color:color-mix(in srgb,var(--accent) 65%,var(--line))}
+.scale li:nth-child(4){border-top-color:var(--accent)}
+.scale b{font-size:.82rem}
+.scale span{font-size:.78rem;color:var(--muted);line-height:1.3}
+.meter{display:inline-flex;gap:3px;vertical-align:middle}
+.meter i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.meter i.on{background:var(--accent)}
+@media (max-width:560px){body{font-size:1rem;padding-inline:16px}.wrap{gap:60px}.scale{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}}
+
+.shop{background:var(--shop-bg);color:var(--shop-ink);border-radius:12px;box-shadow:var(--shadow);overflow:hidden;font-family:var(--font-body);line-height:1.35}
+.shop-url{padding:8px 12px;border-bottom:1px solid var(--shop-line);font-size:.7rem;color:var(--shop-muted)}
+.shop-url span{background:var(--shop-block);border-radius:999px;padding:3px 10px}
+.shop-head,.shop-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;font-size:.68rem;color:var(--shop-muted);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(31,37,44,.045) 6px 12px)}
+.shop-head b{color:var(--shop-ink);font-weight:700}
+.shop-body{display:grid;gap:8px;padding:10px 12px}
+.sec{background:var(--shop-block);border-radius:8px;padding:10px;display:grid;gap:8px}
+.sec.promise{background:var(--shop-promise)}
+.sec-label{font-size:.6rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--shop-muted)}
+.sec.promise .sec-label{color:#5b4a14}
+.img{background:var(--shop-img);border-radius:6px;aspect-ratio:1;position:relative}
+.img::after{content:"";position:absolute;left:31%;right:31%;top:16%;bottom:12%;border-radius:5px 5px 3px 3px;background:linear-gradient(to bottom,#8fa69c 0 30%,#bccbc4 30% 100%)}
+.ed .img::after{display:none}
+.pg .img{aspect-ratio:4/3}
+.ph{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.ph h4{font-size:.82rem;font-weight:600}
+.ph .price{font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums}
+.btn{display:inline-block;margin-top:4px;background:var(--shop-btn);color:#fff;border-radius:6px;padding:4px 9px;font-size:.68rem;font-weight:600}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tile{display:grid;gap:3px;font-size:.66rem}
+.tile b{font-weight:600}
+.tile i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--shop-muted)}
+.cmp{width:100%;border-collapse:collapse;font-size:.68rem}
+.cmp th,.cmp td{padding:3px 4px;border-bottom:1px solid var(--shop-line);font-weight:500;text-align:left}
+.cmp td,.cmp th[scope=col]{text-align:right;font-variant-numeric:tabular-nums}
+.cmp th[scope=col]{font-weight:600}
+.promise p{font-size:.74rem;font-weight:600}
+.ed p{font-weight:700;font-size:.84rem}
+.ed .img{aspect-ratio:3/1}
+.ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.ct span{background:var(--shop-bg);border-radius:6px;padding:8px;font-size:.7rem;font-weight:600}
+.mini .shop-head,.mini .shop-foot{padding:5px}
+.mini .shop-body{padding:6px;gap:5px}
+.mini .sec{padding:6px;gap:5px;border-radius:5px}
+.mini .bar{height:5px;border-radius:2px;background:var(--shop-img)}
+.mini .sec.promise .bar{background:rgba(91,74,20,.35)}
+.mini .bar.short{width:60%}
+.mini .row{display:flex;gap:4px}
+.mini .row i{flex:1;height:14px;border-radius:3px;background:var(--shop-img)}
+.mini .row.tall i{height:24px}
+
+h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.5rem,3.2vw + 1.3rem,4.3rem);line-height:1.04;letter-spacing:-.015em}
+h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,1.5vw + 1.3rem,2.7rem);line-height:1.08;letter-spacing:-.01em}
+h3{font-size:1rem;font-weight:600;line-height:1.3}
+.top{display:grid;gap:18px;max-width:60rem}
+.lede{font-size:1.2rem;color:var(--muted);max-width:52ch}
+.layout{display:grid;gap:48px}
+@media (min-width:1000px){.layout{grid-template-columns:230px minmax(0,1fr);gap:64px}}
+.index{align-self:start}
+@media (min-width:1000px){.index{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px)}}
+.index ol{list-style:none;padding:0;display:grid;gap:2px;counter-reset:q}
+.index li{counter-increment:q}
+.index a{display:grid;grid-template-columns:1.6em 1fr;gap:4px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.3}
+.index a::before{content:counter(q);color:var(--accent);font-family:var(--font-display);font-size:1.1rem}
+.index a:hover{color:var(--accent)}
+.qs{display:grid;gap:72px;counter-reset:qq}
+.qs > section{display:grid;gap:18px;scroll-margin-top:24px}
+.qs h2::before{counter-increment:qq;content:counter(qq) ". ";color:var(--accent)}
+.qs p{max-width:64ch}
+.qs .muted{max-width:64ch}
+.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:6px}
+@media (max-width:560px){.frames{grid-template-columns:1fr}}
+.frames figure{display:grid;gap:10px;align-content:start}
+.frames figcaption b{display:block}
+.frames figcaption span{font-size:.88rem;color:var(--muted)}
+.states{display:flex;flex-wrap:wrap;gap:6px}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:22px 36px}
+.items > div{display:grid;gap:5px}
+.items p{color:var(--muted);font-size:.96rem}
+.never{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:0 36px}
+.never li{padding-block:11px;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:26px 40px}
+.cols h3{margin-bottom:10px}
+.list{padding-left:1.2em;display:grid;gap:8px}
+.out{margin-top:14px;font-weight:600}
+.pairs{display:grid;gap:20px}
+.pairs > div{display:grid;gap:8px}
+footer{font-size:.9rem;color:var(--muted);max-width:78ch;border-top:1px solid var(--line);padding-top:18px}
+</style>
+
+<div class="wrap">
+<div class="meta"><strong>Aisles</strong><span>For merchant e-commerce leads</span><span>Design as of September 2026</span></div>
+<header class="top">
+  <h1>What Aisles would do to your store, in seven questions</h1>
+  <p class="lede">Aisles would give each kind of visit its own version of your page, built from your own sections and components, inside limits you approve, and measured against shoppers who keep today's page.</p>
+</header>
+<div class="layout">
+  <nav class="index" aria-label="Questions"><ol><li><a href="#change">What would it change on my site?</a></li><li><a href="#decide">How would it decide?</a></li><li><a href="#wrong">What if it gets something wrong?</a></li><li><a href="#control">What do I control?</a></li><li><a href="#know">How would I know it worked?</a></li><li><a href="#never">What would it never do?</a></li><li><a href="#need">What do you need from me?</a></li></ol></nav>
+  <div class="qs">
+    <section id="change" aria-labelledby="h-change">
+      <h2 id="h-change">What would it change on my site?</h2>
+      <p>Which of your own sections a page shows, and in what order, depending on why the shopper came.</p>
+      <div class="frames"><figure><div class="shop" role="img" aria-label="Example store page for a deciding visit: the product first, with nothing in the way."><div class="shop-url"><span>yourstore.com</span></div><div class="shop-head"><b>Your store</b><span>Dog · Cat · Treats · Toys</span><span>Cart</span></div><div class="shop-body"><div class="sec"><span class="sec-label">Product hero</span><div class="ph"><div class="img"></div><div><h4>Salmon and rice dry food, 24 lb</h4><div class="price">$64.99</div><span class="btn">Add to cart</span></div></div></div><div class="sec"><span class="sec-label">Product grid</span><div class="pg"><div class="tile"><div class="img"></div><b>Salmon and rice, 12 lb</b><i>$38.99</i></div><div class="tile"><div class="img"></div><b>Turkey and oat, 24 lb</b><i>$61.99</i></div><div class="tile"><div class="img"></div><b>Lamb and rice, 24 lb</b><i>$63.49</i></div></div></div></div><div class="shop-foot"><span>Footer</span><span>Help · Returns · Contact</span></div></div><figcaption><b>Deciding</b><span>The product first, with nothing in the way</span></figcaption></figure><figure><div class="shop" role="img" aria-label="Example store page for a comparing visit: side by side first, then delivery and returns."><div class="shop-url"><span>yourstore.com</span></div><div class="shop-head"><b>Your store</b><span>Dog · Cat · Treats · Toys</span><span>Cart</span></div><div class="shop-body"><div class="sec"><span class="sec-label">Side by side</span><table class="cmp"><thead><tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">Salmon</th><th scope="col">Turkey</th><th scope="col">Lamb</th></tr></thead><tbody><tr><th scope="row">Protein</th><td>26%</td><td>24%</td><td>25%</td></tr><tr><th scope="row">Per lb</th><td>$2.71</td><td>$2.58</td><td>$2.65</td></tr></tbody></table></div><div class="sec promise"><span class="sec-label">Delivery and returns</span><p>Free delivery over $49 · Returns within 30 days</p></div><div class="sec"><span class="sec-label">Hero</span><div class="ph"><div class="img"></div><div><h4>Salmon and rice dry food</h4></div></div></div></div><div class="shop-foot"><span>Footer</span><span>Help · Returns · Contact</span></div></div><figcaption><b>Comparing</b><span>Side by side first, then delivery and returns</span></figcaption></figure><figure><div class="shop" role="img" aria-label="Example store page for a hesitating visit: delivery and returns answered up front."><div class="shop-url"><span>yourstore.com</span></div><div class="shop-head"><b>Your store</b><span>Dog · Cat · Treats · Toys</span><span>Cart</span></div><div class="shop-body"><div class="sec"><span class="sec-label">Product hero</span><div class="ph"><div class="img"></div><div><h4>Salmon and rice dry food, 24 lb</h4><div class="price">$64.99</div><span class="btn">Add to cart</span></div></div></div><div class="sec promise"><span class="sec-label">Delivery and returns</span><p>Free delivery over $49 · Returns within 30 days</p></div><div class="sec"><span class="sec-label">Product grid</span><div class="pg"><div class="tile"><div class="img"></div><b>Salmon and rice, 12 lb</b><i>$38.99</i></div><div class="tile"><div class="img"></div><b>Turkey and oat, 24 lb</b><i>$61.99</i></div><div class="tile"><div class="img"></div><b>Lamb and rice, 24 lb</b><i>$63.49</i></div></div></div></div><div class="shop-foot"><span>Footer</span><span>Help · Returns · Contact</span></div></div><figcaption><b>Hesitating</b><span>Delivery and returns answered up front</span></figcaption></figure><figure><div class="shop" role="img" aria-label="Example store page for a exploring visit: range and ideas, with no countdowns."><div class="shop-url"><span>yourstore.com</span></div><div class="shop-head"><b>Your store</b><span>Dog · Cat · Treats · Toys</span><span>Cart</span></div><div class="shop-body"><div class="sec ed"><span class="sec-label">Editorial hero</span><div class="img"></div><p>New this month: puzzle feeders and slow bowls</p></div><div class="sec"><span class="sec-label">Category tiles</span><div class="ct"><span>Toys</span><span>Treats</span><span>Beds</span><span>Grooming</span></div></div></div><div class="shop-foot"><span>Footer</span><span>Help · Returns · Contact</span></div></div><figcaption><b>Exploring</b><span>Range and ideas, with no countdowns</span></figcaption></figure></div>
+      <p class="note">Illustrative. A pet-supply home page at the widest setting, the only one that may hide or reorder sections. The header, footer and checkout never change, the yellow sections are the only places delivery and returns appear, and prices are examples.</p>
+    </section>
+    <section id="decide" aria-labelledby="h-decide">
+      <h2 id="h-decide">How would it decide?</h2>
+      <p>On the first page of a visit, Aisles would place it in one intent state: deciding, comparing, hesitating, exploring or unclear. It reads signals such as the page the shopper landed on, where they came from, their device and what they searched for. The words of a search never leave your storefront, and an unclear visit gets today's page.</p>
+      <div class="states"><span class="chip quiet">deciding</span><span class="chip quiet">comparing</span><span class="chip quiet">hesitating</span><span class="chip quiet">exploring</span><span class="chip quiet">unclear</span></div>
+      <p>For each kind of page and each intent state, the layout would be chosen ahead of time from your own components, checked against your rules and reviewed before it goes live. The page arrives complete, with no flicker, and no text is written on the spot.</p>
+    </section>
+    <section id="wrong" aria-labelledby="h-wrong">
+      <h2 id="h-wrong">What if it gets something wrong?</h2>
+      <p>If anything is slow or fails, that section shows what it shows today. Shoppers who have not agreed to tracking see today's page and are not counted.</p>
+      <p>One switch returns every page to today's version at the storefront's next refresh, a delay agreed with you and tested before launch.</p>
+      <p class="obj"><span class="sw" aria-hidden="true"><span></span></span> <span><b>Aisles is on.</b> <span class="muted">Off returns every page to today’s.</span></span></p>
+    </section>
+    <section id="control" aria-labelledby="h-control">
+      <h2 id="h-control">What do I control?</h2>
+      <p>You set the limits. Your Aisles operator works inside them.</p>
+      <div class="pairs"><div><h3>Approve where it may act</h3><p class="muted">A one-page freedom map for each kind of page says which sections may change, and how much. Checkout never changes.</p><ol class="scale" aria-label="The four freedom settings"><li><b>Fixed</b><span>never changes</span></li><li><b>Narrow</b><span>one section may change</span></li><li><b>Medium</b><span>several may change</span></li><li><b>Wide</b><span>may also hide or reorder</span></li></ol></div><div><h3>Approve every word</h3><p class="muted">Only copy your team has approved would appear, each piece with a date by which you review it again. Prices and stock always come from your store.</p><p class="obj"><q>Free delivery on orders over $49</q> <span class="chip">Approved</span> <span class="muted">review by 31 March</span></p></div><div><h3>Before launch</h3><p class="muted">You sign a data agreement and run the audit's query in your own BigQuery project. Before Aisles goes live, you take part in a drill of the switch and a check that your pages with Aisles off match today's exactly.</p></div></div>
+      <h3 style="margin-top:12px">What your Aisles operator does inside those limits</h3>
+      <div class="items"><div><h3>Tunes what signals mean for your catalog</h3><p>A return visit might mean “ready to reorder” in a category people restock and “still comparing” in a considered purchase. The operator says which, in plain words.</p></div><div><h3>Reviews every layout before it goes live</h3><p>With a preview of each intent state's page and the reason for each section.</p></div><div><h3>Can fix a section for one kind of visit</h3><p>When you want hesitating shoppers, say, to always see the same delivery and returns block, that section can be fixed for that state alone.</p></div><div><h3>Traces any visit within five minutes</h3><p>What Aisles read, the state it chose, and what each section showed and why.</p></div><div><h3>Switches off what isn't helping</h3><p>A section that looks flat can be switched off on its own, without touching the rest of the page. It is tested on its own only when your traffic can prove the result, and freedom widens one step at a time, after you approve the new map.</p></div></div>
+    </section>
+    <section id="know" aria-labelledby="h-know">
+      <h2 id="h-know">How would I know it worked?</h2>
+      <p>A share of visitors keeps today's page for the whole program. The two groups are compared once, on a date fixed before launch, so the result cannot be picked after the fact.</p>
+      <p>A monthly report compares shoppers who got Aisles with shoppers who kept today's page. Numbers for single sections come labeled “not causal”.</p>
+      <p class="obj"><span>Aisles against today’s page</span> <span class="chip quiet">not yet decided</span> <span class="muted">one read, on a date fixed before launch</span></p>
+    </section>
+    <section id="never" aria-labelledby="h-never">
+      <h2 id="h-never">What would it never do?</h2>
+      <ul class="never"><li>Write text while a page loads</li><li>Use names, email addresses or the words a shopper typed</li><li>Change your checkout</li><li>Show an image that is not from your catalog or approved by you</li><li>Show a section your freedom map does not allow</li><li>Claim a result it has not measured</li></ul>
+    </section>
+    <section id="need" aria-labelledby="h-need">
+      <h2 id="h-need">What do you need from me?</h2>
+      <p>Before anything is installed, we would replay your recent visits to see whether intent is worth acting on in your store. The query runs in your own BigQuery project, and only a minimized file with no names, emails or search text leaves it.</p>
+      <div class="cols"><div><h3>What it answers</h3><ol class="list"><li>Do the intent states convert differently in your store, by a clear gap set before we look at your data?</li><li>Do they tell us more than the kind of page a shopper landed on?</li><li>Does a person reading visits blind agree with how Aisles reads them?</li><li>How long would your traffic take to prove a result?</li></ol><p class="out">You get a go or no-go, and a first freedom map to approve.</p></div><div><h3>Is it a fit?</h3><ul class="list"><li>A headless storefront, for example on SvelteKit or Next.js. Theme-based stores are not supported in the first version.</li><li>Google Analytics 4 exporting to BigQuery, so past visits can be replayed.</li><li>Enough traffic for a control group to show a result within a pilot. The audit tells you how long.</li></ul></div></div>
+    </section>
+    <footer>Aisles is in development. This page describes its design as of September 2026, and details may change. Nothing here has been measured on a live store yet. The audit is how we would find out whether it fits yours.</footer>
+  </div>
+</div>
+</div>

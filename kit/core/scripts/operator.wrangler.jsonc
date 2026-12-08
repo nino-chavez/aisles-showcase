@@ -1,0 +1,15 @@
+{
+  // Bindings for scripts/operator.mts only: a remote service binding to the deployed edge's OperatorEntrypoint, reached
+  // through the operator's own Cloudflare login. Nothing here is deployed.
+  "name": "aisles-operator-cli",
+  "compatibility_date": "2026-09-27",
+  "services": [
+    { "binding": "OPERATOR", "service": "aisles-edge", "entrypoint": "OperatorEntrypoint", "remote": true }
+  ],
+  "r2_buckets": [
+    { "binding": "EDGE_R2", "bucket_name": "aisles-edge", "remote": true }
+  ],
+  "kv_namespaces": [
+    { "binding": "EDGE_KV", "id": "<kv-namespace-id>", "remote": true }
+  ]
+}

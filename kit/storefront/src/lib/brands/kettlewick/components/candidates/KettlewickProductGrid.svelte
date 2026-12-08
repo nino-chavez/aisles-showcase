@@ -1,0 +1,2 @@
+<script lang="ts">import '../../components/kettlewick-editorial-pantry.css'; import KettlewickProductCard from '../KettlewickProductCard.svelte'; import type { KettlewickProduct } from '../../catalog.js'; let { products = [] }: { products?: KettlewickProduct[] } = $props();</script>
+<section id="aisles-zone-product-grid" class="kw-shell kw-section" aria-label="Products"><div class="kw-grid">{#each products as product (product.slug)}<KettlewickProductCard {product}/>{/each}</div></section>

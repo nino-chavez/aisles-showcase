@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap');
+:root { --oh-ink:#17231f; --oh-muted:#55635d; --oh-ground:#f7f8f3; --oh-paper:#fff; --oh-line:#cbd3cb; --oh-moss:#3d644d; --oh-aqua:#dff1e9; --oh-sun:#f4cb65; --oh-focus:#174c86; }
+html[data-brand="openhour"] { background:var(--oh-ground); } html[data-brand="openhour"] body { margin:0; }
+.openhour .oh-button,.openhour .oh-category { color:#fff; }
+.oh-hero-shelf img,.oh-card img { aspect-ratio:1; height:auto; object-fit:contain; }
+@media (max-width:45rem) { .oh-header .oh-header__inner { align-items:start; grid-template-columns:1fr; min-height:0; padding-block:1rem; }.oh-header .oh-actions { flex-wrap:wrap; gap:.6rem; justify-content:flex-start; }.oh-header .oh-rail { max-width:100%; min-width:0; overflow-x:auto; overflow-y:hidden; overscroll-behavior-x:contain; } }
+.openhour { background:var(--oh-ground); color:var(--oh-ink); font-family:'DM Mono', monospace; font-size:.875rem; line-height:1.55; min-height:100%; }.openhour * { box-sizing:border-box; }.openhour a { color:inherit; text-decoration-thickness:.08em; text-underline-offset:.18em; }.openhour a:focus-visible,.openhour button:focus-visible,.openhour input:focus-visible,.openhour select:focus-visible { outline:.1875rem solid var(--oh-focus); outline-offset:.1875rem; }.oh-shell { margin:auto; width:min(100% - 3rem,84rem); }.oh-header { background:var(--oh-paper); border-bottom:.0625rem solid var(--oh-line); }.oh-header__inner { align-items:center; display:grid; gap:1rem; grid-template-columns:1fr auto 1fr; min-height:5.25rem; }.oh-wordmark,.openhour h1,.openhour h2,.openhour h3 { font-family:Newsreader,Georgia,serif; font-weight:500; letter-spacing:-.045em; }.oh-wordmark { font-size:2.25rem; text-decoration:none; white-space:nowrap; }.oh-wordmark span { color:var(--oh-moss); }.oh-nav,.oh-actions,.oh-rail { align-items:center; display:flex; gap:1.1rem; font-size:.78rem; }.oh-actions { justify-content:end; }.oh-rail { background:var(--oh-paper); border-bottom:.0625rem solid var(--oh-line); overflow:auto; padding:.75rem 0; white-space:nowrap; }.oh-search { background:var(--oh-ground); border:.0625rem solid var(--oh-line); font:inherit; padding:.55rem .7rem; width:10rem; }.oh-main { padding:3.4rem 0 4.5rem; }.oh-hero { background:var(--oh-aqua); border-bottom:.0625rem solid var(--oh-line); padding:3.5rem 0 2.25rem; }.oh-hero__grid { align-items:end; display:grid; gap:2.5rem; grid-template-columns:.95fr 1.05fr; }.oh-kicker { color:var(--oh-moss); font-size:.75rem; font-weight:500; margin:0 0 .75rem; }.openhour h1 { font-size:clamp(2.7rem,5vw,5.1rem); line-height:.98; margin:.4rem 0 1.1rem; max-width:12ch; }.openhour h2 { font-size:clamp(2rem,3vw,3.25rem); line-height:.98; margin:0 0 .65rem; }.openhour h3 { font-size:1.4rem; line-height:1.05; margin:0 0 .45rem; }.oh-copy { color:var(--oh-muted); font-size:1rem; max-width:48ch; }.oh-hero-shelf,.oh-grid,.oh-categories { display:grid; gap:.75rem; grid-template-columns:repeat(4,minmax(0,1fr)); }.oh-hero-shelf img,.oh-card img { background:var(--oh-paper); border:.0625rem solid var(--oh-line); display:block; width:100%; }.oh-section { margin-top:4.5rem; }.oh-section-head { align-items:end; display:flex; gap:2rem; justify-content:space-between; margin-bottom:1.35rem; }.oh-card { background:var(--oh-paper); border:.0625rem solid var(--oh-line); min-width:0; text-decoration:none; }.oh-card__info { border-top:.0625rem solid var(--oh-line); padding:.9rem; }.oh-spec,.oh-muted { color:var(--oh-muted); font-size:.72rem; }.oh-price { font-size:1rem; font-weight:500; }.oh-price-slot { color:var(--oh-muted); display:block; font-size:.68rem; margin-top:.2rem; }.oh-service,.oh-facets { background:var(--oh-paper); border:.0625rem solid var(--oh-line); display:grid; grid-template-columns:repeat(3,1fr); }.oh-service div,.oh-facets div { border-right:.0625rem solid var(--oh-line); padding:1.25rem; }.oh-service div:last-child,.oh-facets div:last-child { border:0; }.oh-category { align-items:end; background:var(--oh-moss); color:#fff; display:flex; font-family:Newsreader,Georgia,serif; font-size:1.65rem; min-height:8rem; padding:1rem; text-decoration:none; }.oh-category:nth-child(2n) { background:#266c72; }.oh-category:nth-child(3n) { background:#82643c; }.oh-category:nth-child(4n) { background:#625878; }.oh-crumb { color:var(--oh-muted); font-size:.75rem; margin-bottom:1rem; }.oh-category-head,.oh-search-head { align-items:end; border-bottom:.0625rem solid var(--oh-line); display:grid; gap:2rem; grid-template-columns:1fr auto; padding-bottom:1.4rem; }.oh-listing { display:grid; gap:1.5rem; grid-template-columns:13rem 1fr; margin-top:1.5rem; }.oh-filter { border-top:.125rem solid var(--oh-ink); }.oh-filter fieldset { border:0; border-bottom:.0625rem solid var(--oh-line); margin:0; padding:.8rem 0; }.oh-filter legend { font-size:.75rem; font-weight:500; }.oh-filter label { display:block; color:var(--oh-muted); font-size:.75rem; margin-top:.35rem; }.oh-adapt { background:var(--oh-paper); border-left:.5rem solid var(--oh-sun); margin-top:2.5rem; padding:1.5rem; }.oh-product { display:grid; gap:3rem; grid-template-columns:1.1fr .9fr; }.oh-product-image { background:var(--oh-paper); border:.0625rem solid var(--oh-line); width:100%; }.oh-buy { align-items:center; border-block:.0625rem solid var(--oh-line); display:flex; gap:1rem; justify-content:space-between; margin:1.3rem 0; padding:1rem 0; }.oh-button { background:var(--oh-ink); border:0; color:#fff; cursor:pointer; font:inherit; padding:.85rem 1rem; text-decoration:none; }.oh-details { border-top:.125rem solid var(--oh-ink); }.oh-details div { border-bottom:.0625rem solid var(--oh-line); display:flex; gap:1rem; justify-content:space-between; padding:.8rem 0; }.oh-details dt { color:var(--oh-muted); }.oh-details dd { font-weight:500; margin:0; text-align:right; }.oh-table { background:var(--oh-paper); border-collapse:collapse; font-size:.78rem; margin-top:1rem; width:100%; }.oh-table th,.oh-table td { border:.0625rem solid var(--oh-line); padding:.7rem; text-align:left; }.oh-table th { background:var(--oh-aqua); font-weight:500; }.oh-order-list { background:var(--oh-paper); border:.0625rem solid var(--oh-line); }.oh-order-row { align-items:center; border-bottom:.0625rem solid var(--oh-line); display:grid; gap:1rem; grid-template-columns:1fr auto auto; padding:1rem; }.oh-order-row:last-child { border:0; }.oh-footer { background:var(--oh-ink); color:#edf3ec; padding:1.25rem 0; }.oh-sr { clip:rect(0,0,0,0); height:1px; margin:-1px; overflow:hidden; position:absolute; white-space:nowrap; width:1px; }
+@media (max-width:45rem) { .oh-shell { width:min(100% - 2rem,84rem); }.oh-nav { display:none; }.oh-header__inner { grid-template-columns:1fr auto; min-height:4.5rem; }.oh-actions { gap:.6rem; }.oh-search { width:6.2rem; }.oh-hero,.oh-main { padding-top:2.2rem; }.oh-hero__grid,.oh-listing,.oh-product { gap:1.5rem; grid-template-columns:1fr; }.oh-hero-shelf { order:-1; }.oh-grid,.oh-categories { grid-template-columns:repeat(2,minmax(0,1fr)); }.oh-service,.oh-facets { grid-template-columns:1fr; }.oh-service div,.oh-facets div { border-bottom:.0625rem solid var(--oh-line); border-right:0; }.oh-section { margin-top:3rem; }.oh-section-head,.oh-category-head,.oh-search-head { display:block; }.oh-filter { display:grid; gap:0 1rem; grid-template-columns:repeat(2,1fr); }.oh-product { padding-top:0; }.oh-buy { align-items:stretch; flex-direction:column; }.oh-order-row { grid-template-columns:1fr auto; }.oh-order-row .oh-price { grid-column:2; }.oh-table { display:block; overflow-x:auto; } }
+
+/* Running copy is intentionally sans; DM Mono stays with compact facts. */
+.openhour { font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+.oh-spec,.oh-muted,.oh-price,.oh-price-slot,.oh-filter,.oh-details,.oh-order-list,.oh-order-total,.oh-hero-shelf__label { font-family:'DM Mono',monospace; }
+.oh-header .oh-actions a { align-items:center; display:flex; min-height:2.75rem; }
+.oh-mobile-categories { display:none; }
+.oh-rail-wrap { position:relative; }
+.oh-hero-shelf figure { margin:0; min-width:0; }
+.oh-hero-shelf__label { display:block; font-size:.6875rem; line-height:1.3; margin-top:.4rem; }
+.oh-search-form { align-items:center; display:flex; gap:.75rem; margin-top:.45rem; max-width:44rem; }
+.oh-search-form .oh-search { flex:1 1 12rem; width:auto; }
+.oh-filter__actions { align-items:center; display:flex; gap:.75rem; padding-top:1rem; }
+.oh-filter__actions .oh-button { font-size:.75rem; }
+.oh-quick-order { margin-top:1.5rem; max-width:54rem; }
+.oh-quick-order > label { display:block; font-weight:600; margin-bottom:.45rem; }
+.oh-quick-order__entry { align-items:stretch; display:flex; gap:.75rem; }
+.oh-quick-order textarea { background:var(--oh-paper); border:.0625rem solid var(--oh-line); flex:1 1 20rem; font:inherit; min-height:5rem; padding:.65rem; resize:vertical; }
+.oh-quick-order__suggestions { margin-top:2rem; }
+.oh-form-error { background:#fff1f0; border-left:.25rem solid #a12c25; color:#6b1d18; margin:.9rem 0; padding:.65rem .8rem; }
+.oh-order-list { margin-top:1.25rem; }
+.oh-order-row strong { display:block; font-family:Newsreader,Georgia,serif; font-size:1.2rem; line-height:1.05; }
+.oh-sku { display:block; margin-top:.3rem; }
+.oh-quantity { align-items:center; display:flex; font-size:.72rem; gap:.5rem; }
+.oh-quantity input { border:.0625rem solid var(--oh-line); font:inherit; padding:.45rem; text-align:right; width:4.5rem; }
+.oh-order-total { align-items:center; border-bottom:.125rem solid var(--oh-ink); display:flex; justify-content:space-between; padding:1rem; }
+.oh-order-note { font-size:.82rem; margin-top:.8rem; }
+.oh-product-image,.oh-hero-shelf img,.oh-card img { background:var(--oh-ground); }
+.oh-art { position:relative; }
+.oh-art img { display:block; width:100%; }
+.oh-art-marker { align-items:center; background:var(--oh-ink); bottom:.6rem; color:#fff; display:flex; font-family:'DM Mono',monospace; font-size:.75rem; font-weight:500; justify-content:center; min-height:2.1rem; padding:.35rem .55rem; position:absolute; right:.6rem; text-transform:uppercase; }
+.oh-art--harbor-12oz-hot-cups .oh-art-marker { min-height:3.1rem; }
+.oh-art--harbor-8oz-hot-cups .oh-art-marker { background:#266c72; min-height:2.2rem; }
+.oh-art--harbor-4cup-carriers .oh-art-marker { background:#82643c; border-radius:0 0 .6rem .6rem; min-width:3.7rem; }
+.oh-art--portaflow-valve-kit .oh-art-marker { background:var(--oh-moss); border-radius:50%; min-height:3rem; min-width:3rem; padding:0; }
+.oh-table-wrap { max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; }
+.oh-table .oh-current > * { background:#fff5d9; }
+.oh-table .oh-current th { box-shadow:inset .25rem 0 0 var(--oh-moss); }
+.oh-category { position:relative; }
+.oh-category span { bottom:1rem; left:1rem; position:absolute; }
+
+@media (max-width:45rem) {
+	.oh-header__inner { display:block; }
+	.oh-wordmark { display:block; }
+	.oh-actions { justify-content:space-between; margin-top:.35rem; }
+	.oh-actions a { font-size:.78rem; white-space:nowrap; }
+	.oh-mobile-categories { border-top:.0625rem solid var(--oh-line); display:block; overflow:hidden; position:relative; }
+	.oh-mobile-categories nav { display:flex; gap:1rem; overflow-x:auto; overscroll-behavior-x:contain; padding-block:.7rem; white-space:nowrap; }
+	.oh-mobile-categories::after,.oh-rail-wrap::after { background:linear-gradient(90deg,transparent,var(--oh-paper)); content:""; inset:0 0 0 auto; pointer-events:none; position:absolute; width:2.5rem; }
+	.oh-rail-wrap { overflow:hidden; }
+	.oh-rail { padding-right:2.5rem; }
+	.oh-hero-shelf { display:none; }
+	.oh-search-form { align-items:stretch; }
+	.oh-search-form .oh-search { min-width:0; width:100%; }
+	.oh-quick-order__entry { align-items:stretch; flex-direction:column; }
+	.oh-quick-order__entry .oh-button { min-height:2.75rem; }
+	.oh-order-row { align-items:start; grid-template-columns:minmax(0,1fr) auto; }
+	.oh-order-row .oh-quantity { grid-column:1; grid-row:2; }
+	.oh-order-row .oh-price { align-self:end; grid-column:2; grid-row:1 / span 2; text-align:right; }
+	.oh-table { display:table; min-width:48rem; }
+	.oh-table td:nth-child(5),.oh-table th:nth-child(5) { white-space:nowrap; }
+}

@@ -1,0 +1,80 @@
+{
+  // Degraded edge for the release suite's `model-slow-aisles-storefront` version, which points at this worker.
+  // Deploy it with `npx wrangler deploy -c scripts/degraded-edges/slow.wrangler.jsonc`.
+  // Its EDGE_CLIENT_KEYS, STATE_SIGNING_KEYS, and TYPESAFE_API_KEY secrets are already set.
+  "name": "aisles-edge-degraded-slow",
+  "main": "../../src/edge/worker.ts",
+  "compatibility_date": "2026-09-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "STATE_SIGNING_ACTIVE_KID": "kibble-edge-2026-09-28",
+    "TYPESAFE_ENDPOINT": "https://httpbin.org/delay/3"
+  },
+  "secrets": {
+    "required": ["EDGE_CLIENT_KEYS", "STATE_SIGNING_KEYS", "TYPESAFE_API_KEY"]
+  },
+  "triggers": {
+    "crons": []
+  },
+  "kv_namespaces": [
+    {
+      "binding": "EDGE_KV",
+      "id": "<kv-namespace-id>"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "EDGE_R2",
+      "bucket_name": "aisles-edge"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENTS",
+        "queue": "aisles-events"
+      }
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REPLAY_GUARD",
+        "class_name": "ReplayGuardObject"
+      },
+      {
+        "name": "SESSION_STATE",
+        "class_name": "SessionStateObject"
+      },
+      {
+        // The real edge's pointers, so a degraded run sees each store's live table, program and run; a pointer store of
+        // its own had no pointer for Kettlewick or Openhour, and their degraded checks measured "no table" instead.
+        "name": "POINTER",
+        "class_name": "PointerObject",
+        "script_name": "aisles-edge"
+      },
+      {
+        "name": "SPEND_COUNTER",
+        "class_name": "SpendCounterObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ReplayGuardObject"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["SessionStateObject"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["PointerObject"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["SpendCounterObject"]
+    }
+  ]
+}

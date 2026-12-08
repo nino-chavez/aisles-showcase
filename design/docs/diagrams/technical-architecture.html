@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aisles technical architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #eb6c36;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 900px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Aisles · technical architecture</p>
+    <h1>What runs ahead of time, and what runs on every request</h1>
+
+    <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="technical-architecture-title technical-architecture-desc">
+      <title id="technical-architecture-title">Aisles technical architecture</title>
+      <desc id="technical-architecture-desc">Configuration is compiled ahead of time into immutable layout table versions with a swappable decision model; publishing moves a pointer that names the live version and carries the switches. On every request the storefront applies the pointer it refreshes on a timer, reads the shopper's intent once per session, looks up the cached page by its segment, and renders zones from the table row, while events flow to measurement.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+      </defs>
+      <rect width="100%" height="100%" fill="#f5f5f5"/>
+      <rect x="40" y="64" width="248" height="368" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="52" y="58" width="196" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="60" y="67" fill="rgba(45,49,66,0.55)" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">AHEAD OF TIME · ON A CHANGE</text>
+      <rect x="648" y="64" width="272" height="368" rx="8" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <rect x="660" y="58" width="220" height="12" rx="2" fill="#f5f5f5"/>
+      <text x="668" y="67" fill="rgba(45,49,66,0.55)" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.14em">IN THE STOREFRONT · EVERY REQUEST</text>
+      <line x1="164" y1="160" x2="164" y2="216" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="164" y1="280" x2="164" y2="336" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="264" y1="248" x2="368" y2="248" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="468" y1="160" x2="468" y2="216" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="684" y1="128" x2="568" y2="128" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="784" y1="160" x2="784" y2="216" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="784" y1="336" x2="784" y2="280" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="264" y1="368" x2="684" y2="368" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 884,128 H 892 Q 900,128 900,136 V 468 Q 900,476 892,476 H 568" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 784,400 V 492 Q 784,500 776,500 H 568" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <line x1="264" y1="344" x2="368" y2="344" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <path d="M 568,312 H 600 Q 608,312 608,304 V 152 Q 608,144 616,144 H 684" stroke="#4f5d75" stroke-width="1.2" fill="none" marker-end="url(#arrow)"/>
+      <rect x="64" y="96" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="64" y="96" width="200" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="164" y="124" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Configuration</text><text x="164" y="142" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">manifest, rules, copy, catalog</text>
+      <rect x="64" y="216" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="64" y="216" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="164" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Layout compiler</text><text x="164" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">one choice per zone × intent</text>
+      <rect x="64" y="336" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="64" y="336" width="200" height="64" rx="6" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/><text x="164" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Layout table</text><text x="164" y="382" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">versioned · reviewed · published</text>
+      <rect x="368" y="96" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="368" y="96" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="468" y="124" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Intent service</text><text x="468" y="142" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">classifies once per session</text>
+      <rect x="368" y="216" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="368" y="216" width="200" height="64" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/><text x="468" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Decision model</text><text x="468" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">swappable · never identifiers</text>
+      <rect x="684" y="96" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="684" y="96" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="784" y="124" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Request hook</text><text x="784" y="142" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">consent, switches, group</text>
+      <rect x="684" y="216" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="684" y="216" width="200" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="784" y="244" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Page cache</text><text x="784" y="262" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">one copy per page and segment</text>
+      <rect x="684" y="336" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="684" y="336" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/><text x="784" y="364" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Zone renderer</text><text x="784" y="382" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">on a miss: client components</text>
+      <rect x="368" y="296" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="368" y="296" width="200" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="468" y="324" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Pointer</text><text x="468" y="344" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">live version · switches · tests</text>
+      <rect x="368" y="456" width="200" height="64" rx="6" fill="#f5f5f5"/><rect x="368" y="456" width="200" height="64" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/><text x="468" y="484" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Measurement</text><text x="468" y="502" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">events, orders, kit vs control</text>
+      <rect x="172" y="182" width="44" height="12" rx="2" fill="#f5f5f5"/><text x="176" y="191" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="start">CONFIG</text>
+      <rect x="172" y="302" width="72" height="12" rx="2" fill="#f5f5f5"/><text x="176" y="311" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="start">NEW VERSION</text>
+      <rect x="280" y="228" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="318" y="237" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">CHOOSE, SCORE</text>
+      <rect x="476" y="182" width="56" height="12" rx="2" fill="#f5f5f5"/><text x="480" y="191" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="start">CLASSIFY</text>
+      <rect x="600" y="108" width="52" height="12" rx="2" fill="#f5f5f5"/><text x="626" y="117" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">SIGNALS</text>
+      <rect x="792" y="182" width="96" height="12" rx="2" fill="#f5f5f5"/><text x="796" y="191" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="start">LOOKUP SEGMENT</text>
+      <rect x="792" y="302" width="76" height="12" rx="2" fill="#f5f5f5"/><text x="796" y="311" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="start">STORES COPY</text>
+      <rect x="436" y="376" width="64" height="12" rx="2" fill="#f5f5f5"/><text x="468" y="385" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">TABLE ROW</text>
+      <rect x="700" y="456" width="60" height="12" rx="2" fill="#f5f5f5"/><text x="730" y="465" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">EXPOSURES</text>
+      <rect x="616" y="508" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="658" y="517" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">RENDER REPORTS</text>
+      <rect x="270" y="326" width="92" height="12" rx="2" fill="#f5f5f5"/><text x="316" y="335" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">PUBLISH MOVES IT</text>
+      <rect x="616" y="284" width="84" height="12" rx="2" fill="#f5f5f5"/><text x="658" y="293" fill="#7a8399" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em" text-anchor="middle">LIVE · SWITCHES</text>
+      <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="556" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+      <rect x="40" y="566" width="14" height="10" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+      <text x="60" y="574" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Service</text>
+      <rect x="124" y="566" width="14" height="10" rx="2" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+      <text x="144" y="574" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Store</text>
+      <rect x="200" y="566" width="14" height="10" rx="2" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+      <text x="220" y="574" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">External, swappable</text>
+      <rect x="340" y="566" width="14" height="10" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="360" y="574" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">Decided ahead of time</text>
+      <rect x="492" y="566" width="14" height="10" rx="2" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="512" y="574" fill="#4f5d75" font-size="8.5" font-family="'Geist', sans-serif">When and where it runs</text>
+    </svg>
+  </div>
+</body>
+</html>

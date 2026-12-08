@@ -1,0 +1,2 @@
+<script lang="ts">import './kettlewick-editorial-pantry.css';</script>
+<footer class="kw kw-footer"><div class="kw-shell kw-footer__row"><strong>Kettlewick</strong><span>Kettlewick is a fictional reference store.</span><nav aria-label="Footer category navigation"><a href="/category/cookware">Cookware</a><a href="/category/tableware">Tableware</a><a href="/category/pantry-storage">Pantry storage</a><a href="/category/linens">Linens</a></nav><a href="/">Browse the pantry</a></div></footer>

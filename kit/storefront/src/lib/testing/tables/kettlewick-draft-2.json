@@ -1,0 +1,1589 @@
+{
+  "clientId": "kettlewick",
+  "tableVersion": "kettlewick-draft-2",
+  "builtFrom": {
+    "manifestVersion": "kettlewick-reference-2",
+    "configVersion": "kettlewick-reference-1",
+    "catalogSnapshot": "synthetic-catalog-1",
+    "provider": {
+      "id": "jev",
+      "version": "jev-latest"
+    },
+    "approvedCopySet": "kettlewick-copy-1"
+  },
+  "review": null,
+  "rows": {
+    "home": {
+      "researching": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero-researching",
+              "home-hero-gifting",
+              "home-hero-replacing",
+              "home-hero-furnishing",
+              "home-hero-browsing",
+              "home-hero-unclear"
+            ],
+            "show": "home-hero-researching",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-hero-eyebrow-researching",
+                  "home-hero-eyebrow-gifting",
+                  "home-hero-eyebrow-replacing",
+                  "home-hero-eyebrow-furnishing",
+                  "home-hero-eyebrow-browsing",
+                  "home-hero-eyebrow-unclear"
+                ],
+                "show": "home-hero-eyebrow-researching",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-hero-headline-researching",
+                  "home-hero-headline-gifting",
+                  "home-hero-headline-replacing",
+                  "home-hero-headline-furnishing",
+                  "home-hero-headline-browsing",
+                  "home-hero-headline-unclear"
+                ],
+                "show": "home-hero-headline-researching",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-hero-body-researching",
+                  "home-hero-body-gifting",
+                  "home-hero-body-replacing",
+                  "home-hero-body-furnishing",
+                  "home-hero-body-browsing",
+                  "home-hero-body-unclear"
+                ],
+                "show": "home-hero-body-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-products-researching",
+              "home-featured-products-gifting",
+              "home-featured-products-replacing",
+              "home-featured-products-furnishing",
+              "home-featured-products-browsing",
+              "home-featured-products-unclear"
+            ],
+            "show": "home-featured-products-researching",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-researching",
+                  "home-featured-products-title-gifting",
+                  "home-featured-products-title-replacing",
+                  "home-featured-products-title-furnishing",
+                  "home-featured-products-title-browsing",
+                  "home-featured-products-title-unclear"
+                ],
+                "show": "home-featured-products-title-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "catalog-entry": {
+            "offered": [
+              "home-catalog-entry-researching",
+              "home-catalog-entry-gifting",
+              "home-catalog-entry-replacing",
+              "home-catalog-entry-furnishing",
+              "home-catalog-entry-browsing",
+              "home-catalog-entry-unclear"
+            ],
+            "show": "home-catalog-entry-researching",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-catalog-entry-title-researching",
+                  "home-catalog-entry-title-gifting",
+                  "home-catalog-entry-title-replacing",
+                  "home-catalog-entry-title-furnishing",
+                  "home-catalog-entry-title-browsing",
+                  "home-catalog-entry-title-unclear"
+                ],
+                "show": "home-catalog-entry-title-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "service-proof",
+          "catalog-entry"
+        ]
+      },
+      "gifting": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero-researching",
+              "home-hero-gifting",
+              "home-hero-replacing",
+              "home-hero-furnishing",
+              "home-hero-browsing",
+              "home-hero-unclear"
+            ],
+            "show": "home-hero-gifting",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-hero-eyebrow-researching",
+                  "home-hero-eyebrow-gifting",
+                  "home-hero-eyebrow-replacing",
+                  "home-hero-eyebrow-furnishing",
+                  "home-hero-eyebrow-browsing",
+                  "home-hero-eyebrow-unclear"
+                ],
+                "show": "home-hero-eyebrow-gifting",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-hero-headline-researching",
+                  "home-hero-headline-gifting",
+                  "home-hero-headline-replacing",
+                  "home-hero-headline-furnishing",
+                  "home-hero-headline-browsing",
+                  "home-hero-headline-unclear"
+                ],
+                "show": "home-hero-headline-gifting",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-hero-body-researching",
+                  "home-hero-body-gifting",
+                  "home-hero-body-replacing",
+                  "home-hero-body-furnishing",
+                  "home-hero-body-browsing",
+                  "home-hero-body-unclear"
+                ],
+                "show": "home-hero-body-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-products-researching",
+              "home-featured-products-gifting",
+              "home-featured-products-replacing",
+              "home-featured-products-furnishing",
+              "home-featured-products-browsing",
+              "home-featured-products-unclear"
+            ],
+            "show": "home-featured-products-gifting",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-researching",
+                  "home-featured-products-title-gifting",
+                  "home-featured-products-title-replacing",
+                  "home-featured-products-title-furnishing",
+                  "home-featured-products-title-browsing",
+                  "home-featured-products-title-unclear"
+                ],
+                "show": "home-featured-products-title-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "catalog-entry": {
+            "offered": [
+              "home-catalog-entry-researching",
+              "home-catalog-entry-gifting",
+              "home-catalog-entry-replacing",
+              "home-catalog-entry-furnishing",
+              "home-catalog-entry-browsing",
+              "home-catalog-entry-unclear"
+            ],
+            "show": "home-catalog-entry-gifting",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-catalog-entry-title-researching",
+                  "home-catalog-entry-title-gifting",
+                  "home-catalog-entry-title-replacing",
+                  "home-catalog-entry-title-furnishing",
+                  "home-catalog-entry-title-browsing",
+                  "home-catalog-entry-title-unclear"
+                ],
+                "show": "home-catalog-entry-title-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "service-proof",
+          "catalog-entry"
+        ]
+      },
+      "replacing": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero-researching",
+              "home-hero-gifting",
+              "home-hero-replacing",
+              "home-hero-furnishing",
+              "home-hero-browsing",
+              "home-hero-unclear"
+            ],
+            "show": "home-hero-replacing",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-hero-eyebrow-researching",
+                  "home-hero-eyebrow-gifting",
+                  "home-hero-eyebrow-replacing",
+                  "home-hero-eyebrow-furnishing",
+                  "home-hero-eyebrow-browsing",
+                  "home-hero-eyebrow-unclear"
+                ],
+                "show": "home-hero-eyebrow-replacing",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-hero-headline-researching",
+                  "home-hero-headline-gifting",
+                  "home-hero-headline-replacing",
+                  "home-hero-headline-furnishing",
+                  "home-hero-headline-browsing",
+                  "home-hero-headline-unclear"
+                ],
+                "show": "home-hero-headline-replacing",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-hero-body-researching",
+                  "home-hero-body-gifting",
+                  "home-hero-body-replacing",
+                  "home-hero-body-furnishing",
+                  "home-hero-body-browsing",
+                  "home-hero-body-unclear"
+                ],
+                "show": "home-hero-body-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-products-researching",
+              "home-featured-products-gifting",
+              "home-featured-products-replacing",
+              "home-featured-products-furnishing",
+              "home-featured-products-browsing",
+              "home-featured-products-unclear"
+            ],
+            "show": "home-featured-products-replacing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-researching",
+                  "home-featured-products-title-gifting",
+                  "home-featured-products-title-replacing",
+                  "home-featured-products-title-furnishing",
+                  "home-featured-products-title-browsing",
+                  "home-featured-products-title-unclear"
+                ],
+                "show": "home-featured-products-title-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "catalog-entry": {
+            "offered": [
+              "home-catalog-entry-researching",
+              "home-catalog-entry-gifting",
+              "home-catalog-entry-replacing",
+              "home-catalog-entry-furnishing",
+              "home-catalog-entry-browsing",
+              "home-catalog-entry-unclear"
+            ],
+            "show": "home-catalog-entry-replacing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-catalog-entry-title-researching",
+                  "home-catalog-entry-title-gifting",
+                  "home-catalog-entry-title-replacing",
+                  "home-catalog-entry-title-furnishing",
+                  "home-catalog-entry-title-browsing",
+                  "home-catalog-entry-title-unclear"
+                ],
+                "show": "home-catalog-entry-title-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "service-proof",
+          "catalog-entry"
+        ]
+      },
+      "furnishing": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero-researching",
+              "home-hero-gifting",
+              "home-hero-replacing",
+              "home-hero-furnishing",
+              "home-hero-browsing",
+              "home-hero-unclear"
+            ],
+            "show": "home-hero-furnishing",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-hero-eyebrow-researching",
+                  "home-hero-eyebrow-gifting",
+                  "home-hero-eyebrow-replacing",
+                  "home-hero-eyebrow-furnishing",
+                  "home-hero-eyebrow-browsing",
+                  "home-hero-eyebrow-unclear"
+                ],
+                "show": "home-hero-eyebrow-furnishing",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-hero-headline-researching",
+                  "home-hero-headline-gifting",
+                  "home-hero-headline-replacing",
+                  "home-hero-headline-furnishing",
+                  "home-hero-headline-browsing",
+                  "home-hero-headline-unclear"
+                ],
+                "show": "home-hero-headline-furnishing",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-hero-body-researching",
+                  "home-hero-body-gifting",
+                  "home-hero-body-replacing",
+                  "home-hero-body-furnishing",
+                  "home-hero-body-browsing",
+                  "home-hero-body-unclear"
+                ],
+                "show": "home-hero-body-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-products-researching",
+              "home-featured-products-gifting",
+              "home-featured-products-replacing",
+              "home-featured-products-furnishing",
+              "home-featured-products-browsing",
+              "home-featured-products-unclear"
+            ],
+            "show": "home-featured-products-furnishing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-researching",
+                  "home-featured-products-title-gifting",
+                  "home-featured-products-title-replacing",
+                  "home-featured-products-title-furnishing",
+                  "home-featured-products-title-browsing",
+                  "home-featured-products-title-unclear"
+                ],
+                "show": "home-featured-products-title-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "catalog-entry": {
+            "offered": [
+              "home-catalog-entry-researching",
+              "home-catalog-entry-gifting",
+              "home-catalog-entry-replacing",
+              "home-catalog-entry-furnishing",
+              "home-catalog-entry-browsing",
+              "home-catalog-entry-unclear"
+            ],
+            "show": "home-catalog-entry-furnishing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-catalog-entry-title-researching",
+                  "home-catalog-entry-title-gifting",
+                  "home-catalog-entry-title-replacing",
+                  "home-catalog-entry-title-furnishing",
+                  "home-catalog-entry-title-browsing",
+                  "home-catalog-entry-title-unclear"
+                ],
+                "show": "home-catalog-entry-title-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "service-proof",
+          "catalog-entry"
+        ]
+      },
+      "browsing": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero-researching",
+              "home-hero-gifting",
+              "home-hero-replacing",
+              "home-hero-furnishing",
+              "home-hero-browsing",
+              "home-hero-unclear"
+            ],
+            "show": "home-hero-browsing",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-hero-eyebrow-researching",
+                  "home-hero-eyebrow-gifting",
+                  "home-hero-eyebrow-replacing",
+                  "home-hero-eyebrow-furnishing",
+                  "home-hero-eyebrow-browsing",
+                  "home-hero-eyebrow-unclear"
+                ],
+                "show": "home-hero-eyebrow-browsing",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-hero-headline-researching",
+                  "home-hero-headline-gifting",
+                  "home-hero-headline-replacing",
+                  "home-hero-headline-furnishing",
+                  "home-hero-headline-browsing",
+                  "home-hero-headline-unclear"
+                ],
+                "show": "home-hero-headline-browsing",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-hero-body-researching",
+                  "home-hero-body-gifting",
+                  "home-hero-body-replacing",
+                  "home-hero-body-furnishing",
+                  "home-hero-body-browsing",
+                  "home-hero-body-unclear"
+                ],
+                "show": "home-hero-body-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-products-researching",
+              "home-featured-products-gifting",
+              "home-featured-products-replacing",
+              "home-featured-products-furnishing",
+              "home-featured-products-browsing",
+              "home-featured-products-unclear"
+            ],
+            "show": "home-featured-products-browsing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-researching",
+                  "home-featured-products-title-gifting",
+                  "home-featured-products-title-replacing",
+                  "home-featured-products-title-furnishing",
+                  "home-featured-products-title-browsing",
+                  "home-featured-products-title-unclear"
+                ],
+                "show": "home-featured-products-title-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "catalog-entry": {
+            "offered": [
+              "home-catalog-entry-researching",
+              "home-catalog-entry-gifting",
+              "home-catalog-entry-replacing",
+              "home-catalog-entry-furnishing",
+              "home-catalog-entry-browsing",
+              "home-catalog-entry-unclear"
+            ],
+            "show": "home-catalog-entry-browsing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-catalog-entry-title-researching",
+                  "home-catalog-entry-title-gifting",
+                  "home-catalog-entry-title-replacing",
+                  "home-catalog-entry-title-furnishing",
+                  "home-catalog-entry-title-browsing",
+                  "home-catalog-entry-title-unclear"
+                ],
+                "show": "home-catalog-entry-title-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "service-proof",
+          "catalog-entry"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "home-hero-researching",
+              "home-hero-gifting",
+              "home-hero-replacing",
+              "home-hero-furnishing",
+              "home-hero-browsing",
+              "home-hero-unclear"
+            ],
+            "show": "home-hero-unclear",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-hero-eyebrow-researching",
+                  "home-hero-eyebrow-gifting",
+                  "home-hero-eyebrow-replacing",
+                  "home-hero-eyebrow-furnishing",
+                  "home-hero-eyebrow-browsing",
+                  "home-hero-eyebrow-unclear"
+                ],
+                "show": "home-hero-eyebrow-unclear",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-hero-headline-researching",
+                  "home-hero-headline-gifting",
+                  "home-hero-headline-replacing",
+                  "home-hero-headline-furnishing",
+                  "home-hero-headline-browsing",
+                  "home-hero-headline-unclear"
+                ],
+                "show": "home-hero-headline-unclear",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-hero-body-researching",
+                  "home-hero-body-gifting",
+                  "home-hero-body-replacing",
+                  "home-hero-body-furnishing",
+                  "home-hero-body-browsing",
+                  "home-hero-body-unclear"
+                ],
+                "show": "home-hero-body-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-products-researching",
+              "home-featured-products-gifting",
+              "home-featured-products-replacing",
+              "home-featured-products-furnishing",
+              "home-featured-products-browsing",
+              "home-featured-products-unclear"
+            ],
+            "show": "home-featured-products-unclear",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-researching",
+                  "home-featured-products-title-gifting",
+                  "home-featured-products-title-replacing",
+                  "home-featured-products-title-furnishing",
+                  "home-featured-products-title-browsing",
+                  "home-featured-products-title-unclear"
+                ],
+                "show": "home-featured-products-title-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "service-proof": {
+            "offered": [],
+            "show": "home-service-proof",
+            "reason": "default: no eligible option"
+          },
+          "catalog-entry": {
+            "offered": [
+              "home-catalog-entry-researching",
+              "home-catalog-entry-gifting",
+              "home-catalog-entry-replacing",
+              "home-catalog-entry-furnishing",
+              "home-catalog-entry-browsing",
+              "home-catalog-entry-unclear"
+            ],
+            "show": "home-catalog-entry-unclear",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-catalog-entry-title-researching",
+                  "home-catalog-entry-title-gifting",
+                  "home-catalog-entry-title-replacing",
+                  "home-catalog-entry-title-furnishing",
+                  "home-catalog-entry-title-browsing",
+                  "home-catalog-entry-title-unclear"
+                ],
+                "show": "home-catalog-entry-title-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "hero",
+          "featured-products",
+          "service-proof",
+          "catalog-entry"
+        ]
+      }
+    },
+    "category-listing": {
+      "researching": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-listing-product-grid-researching",
+              "category-listing-product-grid-gifting",
+              "category-listing-product-grid-replacing",
+              "category-listing-product-grid-furnishing",
+              "category-listing-product-grid-browsing",
+              "category-listing-product-grid-unclear"
+            ],
+            "show": "category-listing-product-grid-researching",
+            "reason": "provider choice"
+          },
+          "editorial-note": {
+            "offered": [
+              "category-listing-editorial-note-researching",
+              "category-listing-editorial-note-gifting",
+              "category-listing-editorial-note-replacing",
+              "category-listing-editorial-note-furnishing",
+              "category-listing-editorial-note-browsing",
+              "category-listing-editorial-note-unclear"
+            ],
+            "show": "category-listing-editorial-note-researching",
+            "copy": {
+              "title": {
+                "offered": [
+                  "category-listing-editorial-note-title-researching",
+                  "category-listing-editorial-note-title-gifting",
+                  "category-listing-editorial-note-title-replacing",
+                  "category-listing-editorial-note-title-furnishing",
+                  "category-listing-editorial-note-title-browsing",
+                  "category-listing-editorial-note-title-unclear"
+                ],
+                "show": "category-listing-editorial-note-title-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "editorial-note"
+        ]
+      },
+      "gifting": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-listing-product-grid-researching",
+              "category-listing-product-grid-gifting",
+              "category-listing-product-grid-replacing",
+              "category-listing-product-grid-furnishing",
+              "category-listing-product-grid-browsing",
+              "category-listing-product-grid-unclear"
+            ],
+            "show": "category-listing-product-grid-gifting",
+            "reason": "provider choice"
+          },
+          "editorial-note": {
+            "offered": [
+              "category-listing-editorial-note-researching",
+              "category-listing-editorial-note-gifting",
+              "category-listing-editorial-note-replacing",
+              "category-listing-editorial-note-furnishing",
+              "category-listing-editorial-note-browsing",
+              "category-listing-editorial-note-unclear"
+            ],
+            "show": "category-listing-editorial-note-gifting",
+            "copy": {
+              "title": {
+                "offered": [
+                  "category-listing-editorial-note-title-researching",
+                  "category-listing-editorial-note-title-gifting",
+                  "category-listing-editorial-note-title-replacing",
+                  "category-listing-editorial-note-title-furnishing",
+                  "category-listing-editorial-note-title-browsing",
+                  "category-listing-editorial-note-title-unclear"
+                ],
+                "show": "category-listing-editorial-note-title-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "editorial-note"
+        ]
+      },
+      "replacing": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-listing-product-grid-researching",
+              "category-listing-product-grid-gifting",
+              "category-listing-product-grid-replacing",
+              "category-listing-product-grid-furnishing",
+              "category-listing-product-grid-browsing",
+              "category-listing-product-grid-unclear"
+            ],
+            "show": "category-listing-product-grid-replacing",
+            "reason": "provider choice"
+          },
+          "editorial-note": {
+            "offered": [
+              "category-listing-editorial-note-researching",
+              "category-listing-editorial-note-gifting",
+              "category-listing-editorial-note-replacing",
+              "category-listing-editorial-note-furnishing",
+              "category-listing-editorial-note-browsing",
+              "category-listing-editorial-note-unclear"
+            ],
+            "show": "category-listing-editorial-note-replacing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "category-listing-editorial-note-title-researching",
+                  "category-listing-editorial-note-title-gifting",
+                  "category-listing-editorial-note-title-replacing",
+                  "category-listing-editorial-note-title-furnishing",
+                  "category-listing-editorial-note-title-browsing",
+                  "category-listing-editorial-note-title-unclear"
+                ],
+                "show": "category-listing-editorial-note-title-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "editorial-note"
+        ]
+      },
+      "furnishing": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-listing-product-grid-researching",
+              "category-listing-product-grid-gifting",
+              "category-listing-product-grid-replacing",
+              "category-listing-product-grid-furnishing",
+              "category-listing-product-grid-browsing",
+              "category-listing-product-grid-unclear"
+            ],
+            "show": "category-listing-product-grid-furnishing",
+            "reason": "provider choice"
+          },
+          "editorial-note": {
+            "offered": [
+              "category-listing-editorial-note-researching",
+              "category-listing-editorial-note-gifting",
+              "category-listing-editorial-note-replacing",
+              "category-listing-editorial-note-furnishing",
+              "category-listing-editorial-note-browsing",
+              "category-listing-editorial-note-unclear"
+            ],
+            "show": "category-listing-editorial-note-furnishing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "category-listing-editorial-note-title-researching",
+                  "category-listing-editorial-note-title-gifting",
+                  "category-listing-editorial-note-title-replacing",
+                  "category-listing-editorial-note-title-furnishing",
+                  "category-listing-editorial-note-title-browsing",
+                  "category-listing-editorial-note-title-unclear"
+                ],
+                "show": "category-listing-editorial-note-title-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "editorial-note"
+        ]
+      },
+      "browsing": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-listing-product-grid-researching",
+              "category-listing-product-grid-gifting",
+              "category-listing-product-grid-replacing",
+              "category-listing-product-grid-furnishing",
+              "category-listing-product-grid-browsing",
+              "category-listing-product-grid-unclear"
+            ],
+            "show": "category-listing-product-grid-browsing",
+            "reason": "provider choice"
+          },
+          "editorial-note": {
+            "offered": [
+              "category-listing-editorial-note-researching",
+              "category-listing-editorial-note-gifting",
+              "category-listing-editorial-note-replacing",
+              "category-listing-editorial-note-furnishing",
+              "category-listing-editorial-note-browsing",
+              "category-listing-editorial-note-unclear"
+            ],
+            "show": "category-listing-editorial-note-browsing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "category-listing-editorial-note-title-researching",
+                  "category-listing-editorial-note-title-gifting",
+                  "category-listing-editorial-note-title-replacing",
+                  "category-listing-editorial-note-title-furnishing",
+                  "category-listing-editorial-note-title-browsing",
+                  "category-listing-editorial-note-title-unclear"
+                ],
+                "show": "category-listing-editorial-note-title-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "editorial-note"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-listing-product-grid-researching",
+              "category-listing-product-grid-gifting",
+              "category-listing-product-grid-replacing",
+              "category-listing-product-grid-furnishing",
+              "category-listing-product-grid-browsing",
+              "category-listing-product-grid-unclear"
+            ],
+            "show": "category-listing-product-grid-unclear",
+            "reason": "provider choice"
+          },
+          "editorial-note": {
+            "offered": [
+              "category-listing-editorial-note-researching",
+              "category-listing-editorial-note-gifting",
+              "category-listing-editorial-note-replacing",
+              "category-listing-editorial-note-furnishing",
+              "category-listing-editorial-note-browsing",
+              "category-listing-editorial-note-unclear"
+            ],
+            "show": "category-listing-editorial-note-unclear",
+            "copy": {
+              "title": {
+                "offered": [
+                  "category-listing-editorial-note-title-researching",
+                  "category-listing-editorial-note-title-gifting",
+                  "category-listing-editorial-note-title-replacing",
+                  "category-listing-editorial-note-title-furnishing",
+                  "category-listing-editorial-note-title-browsing",
+                  "category-listing-editorial-note-title-unclear"
+                ],
+                "show": "category-listing-editorial-note-title-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "editorial-note"
+        ]
+      }
+    },
+    "product-detail": {
+      "researching": {
+        "zones": {
+          "editorial-note": {
+            "offered": [
+              "product-detail-editorial-note-researching",
+              "product-detail-editorial-note-gifting",
+              "product-detail-editorial-note-replacing",
+              "product-detail-editorial-note-furnishing",
+              "product-detail-editorial-note-browsing",
+              "product-detail-editorial-note-unclear"
+            ],
+            "show": "product-detail-editorial-note-researching",
+            "copy": {
+              "title": {
+                "offered": [
+                  "product-detail-editorial-note-title-researching",
+                  "product-detail-editorial-note-title-gifting",
+                  "product-detail-editorial-note-title-replacing",
+                  "product-detail-editorial-note-title-furnishing",
+                  "product-detail-editorial-note-title-browsing",
+                  "product-detail-editorial-note-title-unclear"
+                ],
+                "show": "product-detail-editorial-note-title-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-detail-related-products-researching",
+              "product-detail-related-products-gifting",
+              "product-detail-related-products-replacing",
+              "product-detail-related-products-furnishing",
+              "product-detail-related-products-browsing",
+              "product-detail-related-products-unclear"
+            ],
+            "show": "product-detail-related-products-researching",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-researching",
+                  "product-detail-related-products-heading-gifting",
+                  "product-detail-related-products-heading-replacing",
+                  "product-detail-related-products-heading-furnishing",
+                  "product-detail-related-products-heading-browsing",
+                  "product-detail-related-products-heading-unclear"
+                ],
+                "show": "product-detail-related-products-heading-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "editorial-note",
+          "related-products"
+        ]
+      },
+      "gifting": {
+        "zones": {
+          "editorial-note": {
+            "offered": [
+              "product-detail-editorial-note-researching",
+              "product-detail-editorial-note-gifting",
+              "product-detail-editorial-note-replacing",
+              "product-detail-editorial-note-furnishing",
+              "product-detail-editorial-note-browsing",
+              "product-detail-editorial-note-unclear"
+            ],
+            "show": "product-detail-editorial-note-gifting",
+            "copy": {
+              "title": {
+                "offered": [
+                  "product-detail-editorial-note-title-researching",
+                  "product-detail-editorial-note-title-gifting",
+                  "product-detail-editorial-note-title-replacing",
+                  "product-detail-editorial-note-title-furnishing",
+                  "product-detail-editorial-note-title-browsing",
+                  "product-detail-editorial-note-title-unclear"
+                ],
+                "show": "product-detail-editorial-note-title-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-detail-related-products-researching",
+              "product-detail-related-products-gifting",
+              "product-detail-related-products-replacing",
+              "product-detail-related-products-furnishing",
+              "product-detail-related-products-browsing",
+              "product-detail-related-products-unclear"
+            ],
+            "show": "product-detail-related-products-gifting",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-researching",
+                  "product-detail-related-products-heading-gifting",
+                  "product-detail-related-products-heading-replacing",
+                  "product-detail-related-products-heading-furnishing",
+                  "product-detail-related-products-heading-browsing",
+                  "product-detail-related-products-heading-unclear"
+                ],
+                "show": "product-detail-related-products-heading-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "editorial-note",
+          "related-products"
+        ]
+      },
+      "replacing": {
+        "zones": {
+          "editorial-note": {
+            "offered": [
+              "product-detail-editorial-note-researching",
+              "product-detail-editorial-note-gifting",
+              "product-detail-editorial-note-replacing",
+              "product-detail-editorial-note-furnishing",
+              "product-detail-editorial-note-browsing",
+              "product-detail-editorial-note-unclear"
+            ],
+            "show": "product-detail-editorial-note-replacing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "product-detail-editorial-note-title-researching",
+                  "product-detail-editorial-note-title-gifting",
+                  "product-detail-editorial-note-title-replacing",
+                  "product-detail-editorial-note-title-furnishing",
+                  "product-detail-editorial-note-title-browsing",
+                  "product-detail-editorial-note-title-unclear"
+                ],
+                "show": "product-detail-editorial-note-title-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-detail-related-products-researching",
+              "product-detail-related-products-gifting",
+              "product-detail-related-products-replacing",
+              "product-detail-related-products-furnishing",
+              "product-detail-related-products-browsing",
+              "product-detail-related-products-unclear"
+            ],
+            "show": "product-detail-related-products-replacing",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-researching",
+                  "product-detail-related-products-heading-gifting",
+                  "product-detail-related-products-heading-replacing",
+                  "product-detail-related-products-heading-furnishing",
+                  "product-detail-related-products-heading-browsing",
+                  "product-detail-related-products-heading-unclear"
+                ],
+                "show": "product-detail-related-products-heading-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "editorial-note",
+          "related-products"
+        ]
+      },
+      "furnishing": {
+        "zones": {
+          "editorial-note": {
+            "offered": [
+              "product-detail-editorial-note-researching",
+              "product-detail-editorial-note-gifting",
+              "product-detail-editorial-note-replacing",
+              "product-detail-editorial-note-furnishing",
+              "product-detail-editorial-note-browsing",
+              "product-detail-editorial-note-unclear"
+            ],
+            "show": "product-detail-editorial-note-furnishing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "product-detail-editorial-note-title-researching",
+                  "product-detail-editorial-note-title-gifting",
+                  "product-detail-editorial-note-title-replacing",
+                  "product-detail-editorial-note-title-furnishing",
+                  "product-detail-editorial-note-title-browsing",
+                  "product-detail-editorial-note-title-unclear"
+                ],
+                "show": "product-detail-editorial-note-title-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-detail-related-products-researching",
+              "product-detail-related-products-gifting",
+              "product-detail-related-products-replacing",
+              "product-detail-related-products-furnishing",
+              "product-detail-related-products-browsing",
+              "product-detail-related-products-unclear"
+            ],
+            "show": "product-detail-related-products-furnishing",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-researching",
+                  "product-detail-related-products-heading-gifting",
+                  "product-detail-related-products-heading-replacing",
+                  "product-detail-related-products-heading-furnishing",
+                  "product-detail-related-products-heading-browsing",
+                  "product-detail-related-products-heading-unclear"
+                ],
+                "show": "product-detail-related-products-heading-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "editorial-note",
+          "related-products"
+        ]
+      },
+      "browsing": {
+        "zones": {
+          "editorial-note": {
+            "offered": [
+              "product-detail-editorial-note-researching",
+              "product-detail-editorial-note-gifting",
+              "product-detail-editorial-note-replacing",
+              "product-detail-editorial-note-furnishing",
+              "product-detail-editorial-note-browsing",
+              "product-detail-editorial-note-unclear"
+            ],
+            "show": "product-detail-editorial-note-browsing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "product-detail-editorial-note-title-researching",
+                  "product-detail-editorial-note-title-gifting",
+                  "product-detail-editorial-note-title-replacing",
+                  "product-detail-editorial-note-title-furnishing",
+                  "product-detail-editorial-note-title-browsing",
+                  "product-detail-editorial-note-title-unclear"
+                ],
+                "show": "product-detail-editorial-note-title-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-detail-related-products-researching",
+              "product-detail-related-products-gifting",
+              "product-detail-related-products-replacing",
+              "product-detail-related-products-furnishing",
+              "product-detail-related-products-browsing",
+              "product-detail-related-products-unclear"
+            ],
+            "show": "product-detail-related-products-browsing",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-researching",
+                  "product-detail-related-products-heading-gifting",
+                  "product-detail-related-products-heading-replacing",
+                  "product-detail-related-products-heading-furnishing",
+                  "product-detail-related-products-heading-browsing",
+                  "product-detail-related-products-heading-unclear"
+                ],
+                "show": "product-detail-related-products-heading-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "editorial-note",
+          "related-products"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "editorial-note": {
+            "offered": [
+              "product-detail-editorial-note-researching",
+              "product-detail-editorial-note-gifting",
+              "product-detail-editorial-note-replacing",
+              "product-detail-editorial-note-furnishing",
+              "product-detail-editorial-note-browsing",
+              "product-detail-editorial-note-unclear"
+            ],
+            "show": "product-detail-editorial-note-unclear",
+            "copy": {
+              "title": {
+                "offered": [
+                  "product-detail-editorial-note-title-researching",
+                  "product-detail-editorial-note-title-gifting",
+                  "product-detail-editorial-note-title-replacing",
+                  "product-detail-editorial-note-title-furnishing",
+                  "product-detail-editorial-note-title-browsing",
+                  "product-detail-editorial-note-title-unclear"
+                ],
+                "show": "product-detail-editorial-note-title-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "related-products": {
+            "offered": [
+              "product-detail-related-products-researching",
+              "product-detail-related-products-gifting",
+              "product-detail-related-products-replacing",
+              "product-detail-related-products-furnishing",
+              "product-detail-related-products-browsing",
+              "product-detail-related-products-unclear"
+            ],
+            "show": "product-detail-related-products-unclear",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-researching",
+                  "product-detail-related-products-heading-gifting",
+                  "product-detail-related-products-heading-replacing",
+                  "product-detail-related-products-heading-furnishing",
+                  "product-detail-related-products-heading-browsing",
+                  "product-detail-related-products-heading-unclear"
+                ],
+                "show": "product-detail-related-products-heading-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "editorial-note",
+          "related-products"
+        ]
+      }
+    },
+    "search": {
+      "researching": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-search-guidance-researching",
+              "search-search-guidance-gifting",
+              "search-search-guidance-replacing",
+              "search-search-guidance-furnishing",
+              "search-search-guidance-browsing",
+              "search-search-guidance-unclear"
+            ],
+            "show": "search-search-guidance-researching",
+            "copy": {
+              "title": {
+                "offered": [
+                  "search-search-guidance-title-researching",
+                  "search-search-guidance-title-gifting",
+                  "search-search-guidance-title-replacing",
+                  "search-search-guidance-title-furnishing",
+                  "search-search-guidance-title-browsing",
+                  "search-search-guidance-title-unclear"
+                ],
+                "show": "search-search-guidance-title-researching",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        }
+      },
+      "gifting": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-search-guidance-researching",
+              "search-search-guidance-gifting",
+              "search-search-guidance-replacing",
+              "search-search-guidance-furnishing",
+              "search-search-guidance-browsing",
+              "search-search-guidance-unclear"
+            ],
+            "show": "search-search-guidance-gifting",
+            "copy": {
+              "title": {
+                "offered": [
+                  "search-search-guidance-title-researching",
+                  "search-search-guidance-title-gifting",
+                  "search-search-guidance-title-replacing",
+                  "search-search-guidance-title-furnishing",
+                  "search-search-guidance-title-browsing",
+                  "search-search-guidance-title-unclear"
+                ],
+                "show": "search-search-guidance-title-gifting",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        }
+      },
+      "replacing": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-search-guidance-researching",
+              "search-search-guidance-gifting",
+              "search-search-guidance-replacing",
+              "search-search-guidance-furnishing",
+              "search-search-guidance-browsing",
+              "search-search-guidance-unclear"
+            ],
+            "show": "search-search-guidance-replacing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "search-search-guidance-title-researching",
+                  "search-search-guidance-title-gifting",
+                  "search-search-guidance-title-replacing",
+                  "search-search-guidance-title-furnishing",
+                  "search-search-guidance-title-browsing",
+                  "search-search-guidance-title-unclear"
+                ],
+                "show": "search-search-guidance-title-replacing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        }
+      },
+      "furnishing": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-search-guidance-researching",
+              "search-search-guidance-gifting",
+              "search-search-guidance-replacing",
+              "search-search-guidance-furnishing",
+              "search-search-guidance-browsing",
+              "search-search-guidance-unclear"
+            ],
+            "show": "search-search-guidance-furnishing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "search-search-guidance-title-researching",
+                  "search-search-guidance-title-gifting",
+                  "search-search-guidance-title-replacing",
+                  "search-search-guidance-title-furnishing",
+                  "search-search-guidance-title-browsing",
+                  "search-search-guidance-title-unclear"
+                ],
+                "show": "search-search-guidance-title-furnishing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        }
+      },
+      "browsing": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-search-guidance-researching",
+              "search-search-guidance-gifting",
+              "search-search-guidance-replacing",
+              "search-search-guidance-furnishing",
+              "search-search-guidance-browsing",
+              "search-search-guidance-unclear"
+            ],
+            "show": "search-search-guidance-browsing",
+            "copy": {
+              "title": {
+                "offered": [
+                  "search-search-guidance-title-researching",
+                  "search-search-guidance-title-gifting",
+                  "search-search-guidance-title-replacing",
+                  "search-search-guidance-title-furnishing",
+                  "search-search-guidance-title-browsing",
+                  "search-search-guidance-title-unclear"
+                ],
+                "show": "search-search-guidance-title-browsing",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        }
+      },
+      "unclear": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-search-guidance-researching",
+              "search-search-guidance-gifting",
+              "search-search-guidance-replacing",
+              "search-search-guidance-furnishing",
+              "search-search-guidance-browsing",
+              "search-search-guidance-unclear"
+            ],
+            "show": "search-search-guidance-unclear",
+            "copy": {
+              "title": {
+                "offered": [
+                  "search-search-guidance-title-researching",
+                  "search-search-guidance-title-gifting",
+                  "search-search-guidance-title-replacing",
+                  "search-search-guidance-title-furnishing",
+                  "search-search-guidance-title-browsing",
+                  "search-search-guidance-title-unclear"
+                ],
+                "show": "search-search-guidance-title-unclear",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        }
+      }
+    }
+  },
+  "productOrder": {},
+  "zoneTests": [],
+  "contentHash": "6c71ee37232667197c27179999ff2536f5bef7ff954b4a7173aaa24205308d1f",
+  "validation": {
+    "structural": {
+      "passedAt": "2026-10-01",
+      "reportRef": "clients/kettlewick/reports/kettlewick-draft-2/structural.json"
+    },
+    "rendered": null
+  }
+}

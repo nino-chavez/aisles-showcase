@@ -1,0 +1,14 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "aisles-release-app-acceptance",
+	"compatibility_date": "2026-09-27",
+	"compatibility_flags": ["nodejs_als"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	"assets": { "binding": "ASSETS", "directory": ".svelte-kit/cloudflare" },
+	// This config is only consumed by scripts/release-app-run.mjs through
+	// Wrangler's in-process local test harness. None of these bindings is remote.
+	"r2_buckets": [{ "binding": "EDGE_R2", "bucket_name": "release-app-edge" }],
+	"kv_namespaces": [{ "binding": "EDGE_KV", "id": "release-app-acceptance" }],
+	"services": [{ "binding": "OPERATOR", "service": "release-app-local-edge", "entrypoint": "OperatorEntrypoint" }, { "binding": "COMPILE", "service": "release-app-local-edge", "entrypoint": "CompileEntrypoint" }],
+	"vars": { "PUBLIC_SUPABASE_URL": "", "PUBLIC_SUPABASE_PUBLISHABLE_KEY": "" }
+}

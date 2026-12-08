@@ -1,0 +1,77 @@
+{
+  "clientId": "synthetic-client",
+  "tableVersion": "publication-fixture-1",
+  "builtFrom": {
+    "manifestVersion": "manifest-1",
+    "configVersion": "config-1",
+    "catalogSnapshot": "catalog-1",
+    "provider": {
+      "id": "synthetic-provider",
+      "version": "provider-1"
+    },
+    "approvedCopySet": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "review": null,
+  "rows": {
+    "home": {
+      "focused": {
+        "zones": {
+          "hero": {
+            "offered": [
+              "hero-a",
+              "hero-b"
+            ],
+            "show": "hero-b",
+            "copy": {
+              "headline": {
+                "offered": [
+                  "copy-a",
+                  "copy-b"
+                ],
+                "show": "copy-b",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          },
+          "pinned": {
+            "offered": [
+              "pinned-a"
+            ],
+            "show": "pinned-a",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "support": {
+            "offered": [
+              "support-a",
+              "support-b"
+            ],
+            "show": "support-b",
+            "reason": "provider choice"
+          },
+          "empty": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          }
+        },
+        "order": [
+          "support",
+          "pinned",
+          "empty"
+        ]
+      }
+    }
+  },
+  "productOrder": {},
+  "zoneTests": [],
+  "validation": {
+    "structural": {
+      "passedAt": "2026-10-01",
+      "reportRef": "clients/synthetic-client/reports/publication-fixture-1/structural.json"
+    },
+    "rendered": null
+  },
+  "contentHash": "d915cdcd77c751f11482e974e224fa4b26f5c6042a757c1f2ad011dc1ae36283"
+}

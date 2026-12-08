@@ -1,0 +1,94 @@
+{
+  // The kit edge (04 section 8; 03, "Kit edge"). Deployed on push to main by Cloudflare Workers Builds (06, slice 3).
+  // Secrets are set outside this file, from your secret store.
+  "name": "aisles-edge",
+  "main": "src/edge/worker.ts",
+  "compatibility_date": "2026-09-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "STATE_SIGNING_ACTIVE_KID": "kibble-edge-2026-09-28"
+  },
+  // Required secrets block a deploy when unset (Wrangler 4.142, seen 2026-09-30). The two order sources are optional by
+  // design, one per store: SHOPIFY_CLIENT_CONNECTORS absent means no webhook-fed stores, WAREHOUSE_ORDER_CLIENTS absent
+  // means no warehouse-fed stores. Neither is listed; every reference store takes its orders from the warehouse today.
+  "secrets": {
+    "required": ["EDGE_CLIENT_KEYS", "STATE_SIGNING_KEYS", "TYPESAFE_API_KEY"]
+  },
+  "triggers": {
+    "crons": ["7 4 * * *", "23 * * * *"]
+  },
+  "kv_namespaces": [
+    {
+      "binding": "EDGE_KV",
+      "id": "<kv-namespace-id>"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "EDGE_R2",
+      "bucket_name": "aisles-edge"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENTS",
+        "queue": "aisles-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "aisles-events",
+        "max_batch_size": 100,
+        "max_batch_timeout": 5,
+        "max_retries": 5,
+        "dead_letter_queue": "aisles-events-dlq"
+      }
+    ]
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "<hyperdrive-id>",
+      "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "REPLAY_GUARD",
+        "class_name": "ReplayGuardObject"
+      },
+      {
+        "name": "SESSION_STATE",
+        "class_name": "SessionStateObject"
+      },
+      {
+        "name": "POINTER",
+        "class_name": "PointerObject"
+      },
+      {
+        "name": "SPEND_COUNTER",
+        "class_name": "SpendCounterObject"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["ReplayGuardObject"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["SessionStateObject"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["PointerObject"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["SpendCounterObject"]
+    }
+  ]
+}

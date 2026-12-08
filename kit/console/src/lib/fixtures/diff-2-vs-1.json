@@ -1,0 +1,53 @@
+{
+  "version": {
+    "previous": "kibble-draft-1",
+    "next": "kibble-draft-2-synthetic",
+    "changed": true
+  },
+  "contentHash": {
+    "previous": "d2fb8bea0445d8f628eae4ac5d75519438f0facc398a3075d58162b82672d81c",
+    "next": "4db219e91eb5e2d07a4cf41f04bd818b1fd5fe6877545051f6e6b31d43b0443c",
+    "changed": true
+  },
+  "zones": [
+    {
+      "pageTypeId": "category-listing",
+      "stateId": "comparing",
+      "zoneId": "marketing-block",
+      "change": "changed",
+      "previous": "category-marketing-compare-current",
+      "next": "category-marketing-routine-builder"
+    },
+    {
+      "pageTypeId": "home",
+      "stateId": "exploring",
+      "zoneId": "catalog-entry",
+      "change": "changed",
+      "previous": "home-catalog-grid-four-column",
+      "next": "home-catalog-grid-two-column"
+    },
+    {
+      "pageTypeId": "product-detail",
+      "stateId": "deciding",
+      "zoneId": "marketing-block",
+      "change": "changed",
+      "previous": "product-marketing-routine-builder",
+      "next": "none"
+    }
+  ],
+  "order": [],
+  "copy": [
+    {
+      "pageTypeId": "home",
+      "stateId": "hesitating",
+      "zoneId": "hero",
+      "slotId": "headline",
+      "previous": "home-hero-headline-compare-with-context",
+      "next": "home-hero-headline-visit-fast-path"
+    }
+  ],
+  "summary": {
+    "changedCells": 4,
+    "totalCells": 20
+  }
+}

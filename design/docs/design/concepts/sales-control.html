@@ -1,0 +1,503 @@
+<title>Aisles for Merchants</title>
+<!--
+  Sales-support page for a merchant e-commerce lead. Every claim maps to the design it summarizes;
+  change this page when any of these change. Paths are relative to the aisles-kit repository.
+  - Intent states, read once on the first page view; "unclear" gets today's page: ADR-0002 (hesitating added 2026-09-26, build plan O9)
+  - Signals used (landing page, referrer, device, search facts; search text never leaves): ADR-0012, docs/05-intent-audit.md step E1, ADR-0002 data rules
+  - Layouts decided ahead of time, checked, reviewed before going live; no content shift: ADR-0002
+  - No text written while a page loads; only approved copy with review-by dates; prices and stock from the store: ADR-0003
+  - Any failure shows today's section; one switch returns every page to today's: ADR-0001, ADR-0002
+  - Kill-switch delay is agreed with the merchant and drilled before launch (target still open, build plan O6): docs/03 "Kill switch"
+  - Visitors without consent see today's page and are not tracked: ADR-0004 "Consent"
+  - Control group for the whole program, one read at a date fixed before launch: ADR-0004
+  - Freedom map per page type; fixed/narrow/medium/wide; checkout always fixed: ADR-0001
+  - Freedom widens one level at a time with merchant approval: ADR-0006 (proposed)
+  - Section numbers shown as signals, not proof; zone switch; zone tests only when traffic allows: ADR-0004, operator/JOB-3
+  - Operator tunes signal meanings (the return-visit example is the persona file's own hypothetical): operator/JOB-2, ADR-0002
+  - Preview of each state's page with a reason per section: ADR-0002, ADR-0010 (proposed)
+  - Fixing a section for one kind of visit (per-state pins): ADR-0012 (proposed; chosen by the owner 2026-09-26)
+  - Trace any visit within five minutes: operator/JOB-1
+  - Images only from the catalog or approved: ADR-0011 (proposed)
+  - Audit: extraction runs in the merchant's BigQuery project; minimized file; three checks; traffic check; go or no-go and a
+    proposed freedom map: docs/05-intent-audit.md, ADR-0009 (proposed). Thresholds set by the owner 2026-09-26 (O2), deliberately
+    not quoted here because the numbers are assumed until two audits have run.
+  - Before launch: data agreement, switch drill, default-page check: docs/05 "Data handling", ADR-0001 "Default-page equivalence"
+  - Fit: headless storefronts first (ADR-0005, proposed); GA4 BigQuery export (ADR-0009); enough traffic (ADR-0004)
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --paper: #f4f5f1;
+    --surface: #ffffff;
+    --ink: #16232a;
+    --muted: #56656b;
+    --rule: #d8ddd8;
+    --sign: #12383e;
+    --on-sign: #f4f5f1;
+    --on-sign-muted: #c3d2ce;
+    --sign-soft: #e6eeec;
+    --tag: #f2c037;
+    --on-tag: #16232a;
+    --wf-page: #f7f8f5;
+    --wf-block: #dfe4e0;
+    --wf-line: #b9c3bf;
+    --wf-ink: #3b4a4f;
+    --font-display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+    --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Overpass Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #0f1618;
+      --surface: #162024;
+      --ink: #e5ebe8;
+      --muted: #9eaeab;
+      --rule: #29373a;
+      --sign: #173c42;
+      --on-sign: #eef2ef;
+      --on-sign-muted: #b5c6c2;
+      --sign-soft: #13292d;
+      --tag: #f0bf3a;
+      --on-tag: #16232a;
+      --wf-page: #e9eeeb;
+      --wf-block: #d3dbd7;
+      --wf-line: #a9b5b1;
+      --wf-ink: #33434a;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0f1618;
+    --surface: #162024;
+    --ink: #e5ebe8;
+    --muted: #9eaeab;
+    --rule: #29373a;
+    --sign: #173c42;
+    --on-sign: #eef2ef;
+    --on-sign-muted: #b5c6c2;
+    --sign-soft: #13292d;
+    --tag: #f0bf3a;
+    --on-tag: #16232a;
+    --wf-page: #e9eeeb;
+    --wf-block: #d3dbd7;
+    --wf-line: #a9b5b1;
+    --wf-ink: #33434a;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+    padding-inline: 20px;
+    padding-block: 28px 56px;
+  }
+  .wrap { max-width: 1040px; margin-inline: auto; display: grid; gap: 64px; }
+  h1, h2, h3 { text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  .tag {
+    display: inline-block;
+    background: var(--tag);
+    color: var(--on-tag);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px 2px;
+    border-radius: 2px;
+  }
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+
+  /* Hero: the aisle sign */
+  .hero {
+    background: var(--sign);
+    color: var(--on-sign);
+    border-radius: 6px;
+    padding: clamp(24px, 4vw, 48px);
+    display: grid;
+    gap: 28px;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.4rem, 4.6vw + 1rem, 4.4rem);
+    line-height: 1.02;
+    letter-spacing: -0.005em;
+    max-width: 16ch;
+  }
+  .hero-head { display: grid; gap: 18px 44px; align-items: end; }
+  .hero-title { display: grid; gap: 18px; justify-items: start; }
+  @media (min-width: 900px) { .hero-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .hero .lede { color: var(--on-sign-muted); font-size: 1.12rem; max-width: 62ch; }
+  .hero .lede strong { color: var(--on-sign); font-weight: 600; }
+
+  .wireframes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(136px, 100%), 1fr));
+    gap: 14px 12px;
+    margin: 0;
+  }
+  .wf { margin: 0; display: grid; gap: 10px; align-content: start; }
+  .wf-page {
+    background: var(--wf-page);
+    border-radius: 4px;
+    padding: 8px;
+    display: grid;
+    gap: 6px;
+    min-height: 212px;
+    align-content: start;
+  }
+  .wf-bar {
+    height: 12px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(135deg, var(--wf-block) 0 4px, var(--wf-page) 4px 7px);
+  }
+  .wf-sec {
+    background: var(--wf-block);
+    border-radius: 2px;
+    padding: 6px;
+    display: grid;
+    gap: 4px;
+  }
+  .wf-sec.promise { background: var(--tag); }
+  .wf-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wf-ink);
+  }
+  .wf-sec.promise .wf-label { color: var(--on-tag); }
+  .wf-row { display: flex; gap: 4px; }
+  .wf-row i { flex: 1; height: 14px; background: var(--wf-line); border-radius: 1px; }
+  .wf-row.tall i { height: 26px; }
+  .wf-row.tiles i { height: 20px; }
+  .wf-lines { display: grid; gap: 3px; }
+  .wf-lines i { height: 3px; background: var(--wf-line); border-radius: 1px; }
+  .wf-lines i:nth-child(2) { width: 70%; }
+  .wf figcaption { display: grid; gap: 2px; }
+  .wf figcaption strong { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.01em; color: var(--on-sign); line-height: 1.1; }
+  .wf figcaption span { color: var(--on-sign-muted); font-size: 0.92rem; line-height: 1.35; }
+  .hero .note { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--on-sign-muted); max-width: 90ch; }
+  .hero .note b { color: var(--on-sign); font-weight: 600; }
+
+  /* Sections */
+  section { display: grid; gap: 22px; }
+  .section-head { display: grid; gap: 10px; justify-items: start; }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 2.4vw + 1rem, 2.6rem);
+    line-height: 1.05;
+  }
+  .intro { color: var(--muted); max-width: 64ch; }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px 24px;
+    counter-reset: step;
+  }
+  .steps li { display: grid; gap: 8px; align-content: start; border-top: 1px solid var(--rule); padding-top: 14px; }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 2.4rem;
+    line-height: 1;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .steps h3, .panel h3 { font-size: 1.08rem; font-weight: 600; line-height: 1.3; }
+  .steps p { color: var(--muted); font-size: 0.97rem; }
+  .states { display: flex; flex-wrap: wrap; gap: 6px; }
+  .states span { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.02em; color: var(--ink); border: 1px solid var(--rule); border-radius: 2px; padding: 2px 7px 1px; }
+
+  .control {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .panel { display: grid; gap: 18px; padding: 24px; border-radius: 6px; }
+  .panel.you { background: var(--surface); border: 1px solid var(--rule); }
+  .panel.op { border: 1px solid var(--rule); border-style: dashed; }
+  .panel-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .panel-head h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; }
+  .panel-head .who { font-family: var(--font-mono); font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+  .items { display: grid; gap: 14px; margin: 0; }
+  .items div { display: grid; gap: 3px; }
+  .items dt { font-weight: 600; }
+  .items dd { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+  .scale {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .scale div { border-top: 3px solid var(--rule); padding-top: 6px; display: grid; gap: 2px; }
+  .scale div:nth-child(2) { border-top-color: var(--wf-line); }
+  .scale div:nth-child(3) { border-top-color: var(--muted); }
+  .scale div:nth-child(4) { border-top-color: var(--ink); }
+  .scale b { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .scale span { font-size: 0.85rem; color: var(--muted); line-height: 1.3; }
+
+  .never {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0 28px;
+  }
+  .never li { border-top: 1px solid var(--rule); padding-block: 12px; }
+
+  .audit {
+    background: var(--sign-soft);
+    border-radius: 6px;
+    padding: clamp(22px, 3.5vw, 40px);
+    display: grid;
+    gap: 22px;
+  }
+  .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+  .audit h3 { font-size: 1.08rem; font-weight: 600; margin-bottom: 10px; }
+  .audit ol, .audit ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+  .audit li { color: var(--ink); }
+  .audit li::marker { color: var(--muted); font-weight: 600; }
+  .audit .intro { color: var(--ink); }
+
+  footer.status {
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    max-width: 78ch;
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; padding-inline: 16px; }
+    .wrap { gap: 48px; }
+    .panel { padding: 18px; }
+    .scale { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  }
+</style>
+
+<div class="wrap">
+  <div class="meta">
+    <span>Aisles</span>
+    <span>For merchant e-commerce leads</span>
+    <span>Design as of September 2026</span>
+  </div>
+
+  <header class="hero">
+    <div class="hero-head">
+      <div class="hero-title">
+        <span class="tag">What Aisles would do</span>
+        <h1>One store, arranged for why each shopper came</h1>
+      </div>
+      <p class="lede">Shoppers arrive for different reasons. Some know what they want, some are comparing, some are close but unsure, and some are just looking. Today they all get the same page. <strong>Aisles would give each kind of visit its own version of your page,</strong> built from your own sections and components, inside limits you approve, and measured against shoppers who keep today's page.</p>
+    </div>
+
+    <div class="wireframes">
+      <figure class="wf">
+        <div class="wf-page" role="img" aria-label="Deciding: a product hero, then a product grid. No delivery and returns section.">
+          <div class="wf-bar" aria-hidden="true"></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Product hero</span><div class="wf-row tall"><i></i><i></i></div></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Product grid</span><div class="wf-row"><i></i><i></i><i></i></div><div class="wf-row"><i></i><i></i><i></i></div></div>
+          <div class="wf-bar" aria-hidden="true"></div>
+        </div>
+        <figcaption><strong>Deciding</strong><span>The product first, with nothing in the way</span></figcaption>
+      </figure>
+
+      <figure class="wf">
+        <div class="wf-page" role="img" aria-label="Comparing: a comparison grid first, then delivery and returns, then a smaller hero.">
+          <div class="wf-bar" aria-hidden="true"></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Side by side</span><div class="wf-row"><i></i><i></i><i></i></div><div class="wf-lines"><i></i><i></i></div></div>
+          <div class="wf-sec promise" aria-hidden="true"><span class="wf-label">Delivery · returns</span><div class="wf-lines"><i></i><i></i></div></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Hero</span><div class="wf-row"><i></i></div></div>
+          <div class="wf-bar" aria-hidden="true"></div>
+        </div>
+        <figcaption><strong>Comparing</strong><span>Options side by side, then delivery and returns</span></figcaption>
+      </figure>
+
+      <figure class="wf">
+        <div class="wf-page" role="img" aria-label="Hesitating: a product hero, then delivery and returns, then a product grid.">
+          <div class="wf-bar" aria-hidden="true"></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Product hero</span><div class="wf-row tall"><i></i><i></i></div></div>
+          <div class="wf-sec promise" aria-hidden="true"><span class="wf-label">Delivery · returns</span><div class="wf-lines"><i></i><i></i></div></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Product grid</span><div class="wf-row"><i></i><i></i><i></i></div></div>
+          <div class="wf-bar" aria-hidden="true"></div>
+        </div>
+        <figcaption><strong>Hesitating</strong><span>Delivery and returns answered up front</span></figcaption>
+      </figure>
+
+      <figure class="wf">
+        <div class="wf-page" role="img" aria-label="Exploring: an editorial hero, then category tiles. No delivery and returns section and no countdowns.">
+          <div class="wf-bar" aria-hidden="true"></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Editorial hero</span><div class="wf-row tall"><i></i></div><div class="wf-lines"><i></i><i></i></div></div>
+          <div class="wf-sec" aria-hidden="true"><span class="wf-label">Category tiles</span><div class="wf-row tiles"><i></i><i></i></div><div class="wf-row tiles"><i></i><i></i></div></div>
+          <div class="wf-bar" aria-hidden="true"></div>
+        </div>
+        <figcaption><strong>Exploring</strong><span>Range and ideas, with no countdowns</span></figcaption>
+      </figure>
+    </div>
+
+    <p class="note"><b>Illustrative.</b> One home page, four visits. This example page is set to the widest setting, the only one that may hide or reorder sections. The striped bars are your header and footer, which never change. Every block is one of your own components, and the yellow blocks are the only places delivery and returns appear.</p>
+  </header>
+
+  <section aria-labelledby="how">
+    <div class="section-head">
+      <span class="tag">How it would work</span>
+      <h2 id="how">Four steps, and today's page is always the fallback</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>It reads the visit once</h3>
+        <p>On the first page of a visit, Aisles would place it in one intent state:</p>
+        <p class="states"><span>deciding</span><span>comparing</span><span>hesitating</span><span>exploring</span><span>unclear</span></p>
+        <p>It reads signals such as the page the shopper landed on, where they came from, their device and what they searched for. The words of a search never leave your storefront. An unclear visit gets today's page.</p>
+      </li>
+      <li>
+        <h3>It uses a layout decided in advance</h3>
+        <p>For each kind of page and each intent state, the layout would be chosen ahead of time from your own components, checked against your rules and reviewed before it goes live. The page arrives complete, with no flicker, and no text is written on the spot.</p>
+      </li>
+      <li>
+        <h3>It falls back to today's page</h3>
+        <p>If anything is slow or fails, that section shows what it shows today. Shoppers who have not agreed to tracking see today's page and are not counted.</p>
+      </li>
+      <li>
+        <h3>It measures against a control group</h3>
+        <p>A share of visitors keeps today's page for the whole program. The two groups are compared once, on a date fixed before launch, so the result cannot be picked after the fact.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="control">
+    <div class="section-head">
+      <span class="tag">Who does what</span>
+      <h2 id="control">You set the limits. Your Aisles operator works inside them.</h2>
+    </div>
+    <div class="control">
+      <div class="panel you">
+        <div class="panel-head"><h3>You</h3><span class="who">the merchant</span></div>
+        <dl class="items">
+          <div>
+            <dt>Approve where it may act</dt>
+            <dd>A one-page freedom map for each kind of page says which sections may change, and how much. Checkout never changes.</dd>
+            <dd class="scale" aria-label="The four freedom settings">
+              <div><b>Fixed</b><span>never changes</span></div>
+              <div><b>Narrow</b><span>one section may change</span></div>
+              <div><b>Medium</b><span>several may change</span></div>
+              <div><b>Wide</b><span>may also hide or reorder</span></div>
+            </dd>
+          </div>
+          <div>
+            <dt>Approve every word</dt>
+            <dd>Only copy your team has approved would appear, each piece with a date by which you review it again. Prices and stock always come from your store.</dd>
+          </div>
+          <div>
+            <dt>Hold the switch</dt>
+            <dd>One switch returns every page to today's version at the storefront's next refresh, a delay agreed with you and tested before launch.</dd>
+          </div>
+          <div>
+            <dt>Read the results</dt>
+            <dd>A monthly report compares shoppers who got Aisles with shoppers who kept today's page. Numbers for single sections come labeled "not causal".</dd>
+          </div>
+          <div>
+            <dt>Before launch</dt>
+            <dd>You sign a data agreement and run the audit's query in your own BigQuery project. Before Aisles goes live, you take part in a drill of the switch and a check that your pages with Aisles off match today's exactly.</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="panel op">
+        <div class="panel-head"><h3>Your Aisles operator</h3><span class="who">runs it for you</span></div>
+        <dl class="items">
+          <div>
+            <dt>Tunes what signals mean for your catalog</dt>
+            <dd>A return visit might mean "ready to reorder" in a category people restock and "still comparing" in a considered purchase. The operator says which, in plain words.</dd>
+          </div>
+          <div>
+            <dt>Reviews every layout before it goes live</dt>
+            <dd>With a preview of each intent state's page and the reason for each section.</dd>
+          </div>
+          <div>
+            <dt>Can fix a section for one kind of visit</dt>
+            <dd>When you want hesitating shoppers, say, to always see the same delivery and returns block, that section can be fixed for that state alone.</dd>
+          </div>
+          <div>
+            <dt>Traces any visit within five minutes</dt>
+            <dd>What Aisles read, the state it chose, and what each section showed and why.</dd>
+          </div>
+          <div>
+            <dt>Switches off what isn't helping</dt>
+            <dd>A section that looks flat can be switched off on its own, without touching the rest of the page. It is tested on its own only when your traffic can prove the result, and freedom widens one step at a time, after you approve the new map.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="never">
+    <div class="section-head">
+      <span class="tag">Limits built in</span>
+      <h2 id="never">What Aisles would never do</h2>
+    </div>
+    <ul class="never">
+      <li>Write text while a page loads</li>
+      <li>Use names, email addresses or the words a shopper typed</li>
+      <li>Change your checkout</li>
+      <li>Show an image that is not from your catalog or approved by you</li>
+      <li>Show a section your freedom map does not allow</li>
+      <li>Claim a result it has not measured</li>
+    </ul>
+  </section>
+
+  <section class="audit" aria-labelledby="audit">
+    <div class="section-head">
+      <span class="tag">The first step</span>
+      <h2 id="audit">Start with an intent audit of your own visits</h2>
+      <p class="intro">Before anything is installed, we would replay your recent visits to see whether intent is worth acting on in your store. The query runs in your own BigQuery project, and only a minimized file with no names, emails or search text leaves it.</p>
+    </div>
+    <div class="audit-grid">
+      <div>
+        <h3>What it answers</h3>
+        <ol>
+          <li>Do the intent states convert differently in your store, by a clear gap set before we look at your data?</li>
+          <li>Do they tell us more than the kind of page a shopper landed on?</li>
+          <li>Does a person reading visits blind agree with how Aisles reads them?</li>
+          <li>How long would your traffic take to prove a result?</li>
+        </ol>
+        <p class="intro" style="margin-top:12px">You get a go or no-go, and a first freedom map to approve.</p>
+      </div>
+      <div>
+        <h3>Is it a fit?</h3>
+        <ul>
+          <li>A headless storefront, for example on SvelteKit or Next.js. Theme-based stores are not supported in the first version.</li>
+          <li>Google Analytics 4 exporting to BigQuery, so past visits can be replayed.</li>
+          <li>Enough traffic for a control group to show a result within a pilot. The audit tells you how long.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="status">Aisles is in development. This page describes its design as of September 2026, and details may change. Nothing here has been measured on a live store yet. The audit is how we would find out whether it fits yours.</footer>
+</div>

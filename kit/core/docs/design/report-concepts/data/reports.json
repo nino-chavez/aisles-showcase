@@ -1,0 +1,3292 @@
+{
+  "store": "Kibble & Co.",
+  "seed": 23091991,
+  "config": {
+    "holdoutShare": 0.1,
+    "conversionWindowDays": 7,
+    "refundWindowDays": 30,
+    "horizon": "2026-05-01"
+  },
+  "reports": {
+    "running": {
+      "asOf": "2026-03-01T00:00:00.000Z",
+      "cutoff": "2026-01-30T00:00:00.000Z",
+      "status": "not_yet_decided",
+      "arms": {
+        "control": {
+          "n": 29700,
+          "converters": 600,
+          "revenueSum": 28200,
+          "revenueSumSquares": 1345000,
+          "orderCountSum": 600,
+          "orderCountSumSquares": 600,
+          "revenueOrderSumOfProducts": 28200
+        },
+        "kit": {
+          "n": 267300,
+          "converters": 6164,
+          "revenueSum": 308193,
+          "revenueSumSquares": 15610641,
+          "orderCountSum": 6164,
+          "orderCountSumSquares": 6164,
+          "revenueOrderSumOfProducts": 308193
+        }
+      },
+      "srm": {
+        "pValue": 1,
+        "threshold": 0.00025,
+        "passed": true
+      },
+      "metrics": {
+        "conversion": {
+          "expected": 0.14148148148148137,
+          "ci": [
+            0.04678412265368424,
+            0.2361788403092785
+          ],
+          "pValue": 0.0034096447530760354,
+          "stddev": 0.04831431226735033,
+          "errorMessage": null
+        },
+        "revenuePerVisitor": {
+          "expected": 0.2143144208037826,
+          "ci": [
+            0.11282357599915777,
+            0.31580526560840744
+          ],
+          "pValue": 0.0000349694387011823,
+          "stddev": 0.051780375407984754,
+          "errorMessage": null
+        },
+        "averageOrderValue": {
+          "expected": 0.06380562497411184,
+          "ci": [
+            0.05301797300464628,
+            0.0745932769435774
+          ],
+          "pValue": 0,
+          "stddev": 0.005503818721643025,
+          "errorMessage": null
+        }
+      },
+      "unjoinedBound": {
+        "orders": 0,
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": 0.14148148148148137,
+            "ci": [
+              0.04678412265368424,
+              0.2361788403092785
+            ],
+            "pValue": 0.0034096447530760354,
+            "stddev": 0.04831431226735033,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "controlExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": 0.14148148148148137,
+            "ci": [
+              0.04678412265368424,
+              0.2361788403092785
+            ],
+            "pValue": 0.0034096447530760354,
+            "stddev": 0.04831431226735033,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "blocked": false
+      },
+      "diagnostics": {
+        "visitorsExcludedMixedGroup": 0,
+        "visitorsWindowStillOpen": 98000,
+        "ordersAnotherCurrency": 0,
+        "ordersGroupMismatch": 0,
+        "joinedOrdersByArm": {
+          "control": 600,
+          "kit": 6164
+        },
+        "unjoinedOrdersInRange": 0,
+        "unjoinedOrdersOutOfRange": 0
+      }
+    },
+    "blocked-split": {
+      "asOf": "2026-06-01T00:00:00.000Z",
+      "cutoff": "2026-05-01T00:00:00.000Z",
+      "status": "blocked_srm",
+      "arms": {
+        "control": {
+          "n": 1400,
+          "converters": 35,
+          "revenueSum": 1638,
+          "revenueSumSquares": 77784,
+          "orderCountSum": 35,
+          "orderCountSumSquares": 35,
+          "revenueOrderSumOfProducts": 1638
+        },
+        "kit": {
+          "n": 9000,
+          "converters": 225,
+          "revenueSum": 11250,
+          "revenueSumSquares": 569850,
+          "orderCountSum": 225,
+          "orderCountSumSquares": 225,
+          "revenueOrderSumOfProducts": 11250
+        }
+      },
+      "srm": {
+        "pValue": 5.776337650087019e-32,
+        "threshold": 0.00025,
+        "passed": false
+      },
+      "metrics": null,
+      "unjoinedBound": null,
+      "diagnostics": {
+        "visitorsExcludedMixedGroup": 0,
+        "visitorsWindowStillOpen": 0,
+        "ordersAnotherCurrency": 0,
+        "ordersGroupMismatch": 0,
+        "joinedOrdersByArm": {
+          "control": 35,
+          "kit": 225
+        },
+        "unjoinedOrdersInRange": 0,
+        "unjoinedOrdersOutOfRange": 0
+      }
+    },
+    "read-positive": {
+      "asOf": "2026-05-31T00:00:00.000Z",
+      "cutoff": "2026-05-01T00:00:00.000Z",
+      "status": "read",
+      "arms": {
+        "control": {
+          "n": 38800,
+          "converters": 780,
+          "revenueSum": 36660,
+          "revenueSumSquares": 1748500,
+          "orderCountSum": 780,
+          "orderCountSumSquares": 780,
+          "revenueOrderSumOfProducts": 36660
+        },
+        "kit": {
+          "n": 349200,
+          "converters": 8050,
+          "revenueSum": 402500,
+          "revenueSumSquares": 20387934,
+          "orderCountSum": 8050,
+          "orderCountSumSquares": 8050,
+          "revenueOrderSumOfProducts": 402500
+        }
+      },
+      "srm": {
+        "pValue": 1,
+        "threshold": 0.00025,
+        "passed": true
+      },
+      "metrics": {
+        "conversion": {
+          "expected": 0.1467236467236467,
+          "ci": [
+            0.06330078158082163,
+            0.23014651186647178
+          ],
+          "pValue": 0.0005667807716838169,
+          "stddev": 0.042562421187720405,
+          "errorMessage": null
+        },
+        "revenuePerVisitor": {
+          "expected": 0.2199187731102624,
+          "ci": [
+            0.13050955518079238,
+            0.3093279910397324
+          ],
+          "pValue": 0.0000014324341635063575,
+          "stddev": 0.04561669538203671,
+          "errorMessage": null
+        },
+        "averageOrderValue": {
+          "expected": 0.06382978723404226,
+          "ci": [
+            0.05437003120408521,
+            0.07328954326399931
+          ],
+          "pValue": 0,
+          "stddev": 0.004826369551501135,
+          "errorMessage": null
+        }
+      },
+      "unjoinedBound": {
+        "orders": 0,
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": 0.1467236467236467,
+            "ci": [
+              0.06330078158082163,
+              0.23014651186647178
+            ],
+            "pValue": 0.0005667807716838169,
+            "stddev": 0.042562421187720405,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "controlExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": 0.1467236467236467,
+            "ci": [
+              0.06330078158082163,
+              0.23014651186647178
+            ],
+            "pValue": 0.0005667807716838169,
+            "stddev": 0.042562421187720405,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "blocked": false
+      },
+      "diagnostics": {
+        "visitorsExcludedMixedGroup": 0,
+        "visitorsWindowStillOpen": 7000,
+        "ordersAnotherCurrency": 0,
+        "ordersGroupMismatch": 0,
+        "joinedOrdersByArm": {
+          "control": 780,
+          "kit": 8050
+        },
+        "unjoinedOrdersInRange": 0,
+        "unjoinedOrdersOutOfRange": 0
+      }
+    },
+    "read-null": {
+      "asOf": "2026-05-31T00:00:00.000Z",
+      "cutoff": "2026-05-01T00:00:00.000Z",
+      "status": "read",
+      "arms": {
+        "control": {
+          "n": 38800,
+          "converters": 780,
+          "revenueSum": 36660,
+          "revenueSumSquares": 1748500,
+          "orderCountSum": 780,
+          "orderCountSumSquares": 780,
+          "revenueOrderSumOfProducts": 36660
+        },
+        "kit": {
+          "n": 349200,
+          "converters": 7000,
+          "revenueSum": 350000,
+          "revenueSumSquares": 17728634,
+          "orderCountSum": 7000,
+          "orderCountSumSquares": 7000,
+          "revenueOrderSumOfProducts": 350000
+        }
+      },
+      "srm": {
+        "pValue": 1,
+        "threshold": 0.00025,
+        "passed": true
+      },
+      "metrics": {
+        "conversion": {
+          "expected": -0.0028490028490028387,
+          "ci": [
+            -0.0758796177325558,
+            0.07018161203455012
+          ],
+          "pValue": 0.9390516746320305,
+          "stddev": 0.037260259133398824,
+          "errorMessage": null
+        },
+        "revenuePerVisitor": {
+          "expected": 0.06079893313935869,
+          "ci": [
+            -0.01747132354737066,
+            0.13906918982608804
+          ],
+          "pValue": 0.12788967038573906,
+          "stddev": 0.03993355250862054,
+          "errorMessage": null
+        },
+        "averageOrderValue": {
+          "expected": 0.0638297872340424,
+          "ci": [
+            0.054314265034156935,
+            0.07334530943392786
+          ],
+          "pValue": 0,
+          "stddev": 0.0048548246954029034,
+          "errorMessage": null
+        }
+      },
+      "unjoinedBound": {
+        "orders": 0,
+        "observedConclusion": 0,
+        "kitExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": -0.0028490028490028387,
+            "ci": [
+              -0.0758796177325558,
+              0.07018161203455012
+            ],
+            "pValue": 0.9390516746320305,
+            "stddev": 0.037260259133398824,
+            "errorMessage": null
+          },
+          "conclusion": 0
+        },
+        "controlExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": -0.0028490028490028387,
+            "ci": [
+              -0.0758796177325558,
+              0.07018161203455012
+            ],
+            "pValue": 0.9390516746320305,
+            "stddev": 0.037260259133398824,
+            "errorMessage": null
+          },
+          "conclusion": 0
+        },
+        "blocked": false
+      },
+      "diagnostics": {
+        "visitorsExcludedMixedGroup": 0,
+        "visitorsWindowStillOpen": 7000,
+        "ordersAnotherCurrency": 0,
+        "ordersGroupMismatch": 0,
+        "joinedOrdersByArm": {
+          "control": 780,
+          "kit": 7000
+        },
+        "unjoinedOrdersInRange": 0,
+        "unjoinedOrdersOutOfRange": 0
+      }
+    },
+    "blocked-unmatched": {
+      "asOf": "2026-06-01T00:00:00.000Z",
+      "cutoff": "2026-05-01T00:00:00.000Z",
+      "status": "blocked_unjoined",
+      "arms": {
+        "control": {
+          "n": 36000,
+          "converters": 720,
+          "revenueSum": 33840,
+          "revenueSumSquares": 1614000,
+          "orderCountSum": 720,
+          "orderCountSumSquares": 720,
+          "revenueOrderSumOfProducts": 33840
+        },
+        "kit": {
+          "n": 324000,
+          "converters": 7452,
+          "revenueSum": 372600,
+          "revenueSumSquares": 18873432,
+          "orderCountSum": 7452,
+          "orderCountSumSquares": 7452,
+          "revenueOrderSumOfProducts": 372600
+        }
+      },
+      "srm": {
+        "pValue": 1,
+        "threshold": 0.00025,
+        "passed": true
+      },
+      "metrics": {
+        "conversion": {
+          "expected": 0.14999999999999997,
+          "ci": [
+            0.06292902426603102,
+            0.2370709757339689
+          ],
+          "pValue": 0.0007345335366286676,
+          "stddev": 0.044423606226008445,
+          "errorMessage": null
+        },
+        "revenuePerVisitor": {
+          "expected": 0.2234042553191489,
+          "ci": [
+            0.1300851045597986,
+            0.3167234060784992
+          ],
+          "pValue": 0.0000027099372075234385,
+          "stddev": 0.04761146032377041,
+          "errorMessage": null
+        },
+        "averageOrderValue": {
+          "expected": 0.06382978723404255,
+          "ci": [
+            0.05398478973874666,
+            0.07367478472933843
+          ],
+          "pValue": 0,
+          "stddev": 0.00502290962201609,
+          "errorMessage": null
+        }
+      },
+      "unjoinedBound": {
+        "orders": 500,
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 500,
+          "result": {
+            "expected": 0.22716049382716044,
+            "ci": [
+              0.13451048980714977,
+              0.3198104978471711
+            ],
+            "pValue": 0.000001547774936216939,
+            "stddev": 0.047270044113510656,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "controlExtreme": {
+          "addedConverters": 500,
+          "result": {
+            "expected": -0.3213114754098361,
+            "ci": [
+              -0.3617254984478166,
+              -0.28089745237185565
+            ],
+            "pValue": 0,
+            "stddev": 0.020619179500237256,
+            "errorMessage": null
+          },
+          "conclusion": -1
+        },
+        "blocked": true
+      },
+      "diagnostics": {
+        "visitorsExcludedMixedGroup": 0,
+        "visitorsWindowStillOpen": 0,
+        "ordersAnotherCurrency": 0,
+        "ordersGroupMismatch": 0,
+        "joinedOrdersByArm": {
+          "control": 720,
+          "kit": 7452
+        },
+        "unjoinedOrdersInRange": 500,
+        "unjoinedOrdersOutOfRange": 0
+      }
+    }
+  },
+  "series": {
+    "positive": [
+      {
+        "asOf": "2025-06-01T00:00:00.000Z",
+        "cutoff": "2025-05-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 2400,
+            "converters": 60,
+            "revenueSum": 2820,
+            "revenueSumSquares": 134500,
+            "orderCountSum": 60,
+            "orderCountSumSquares": 60,
+            "revenueOrderSumOfProducts": 2820
+          },
+          "kit": {
+            "n": 21600,
+            "converters": 506,
+            "revenueSum": 25293,
+            "revenueSumSquares": 1280813,
+            "orderCountSum": 506,
+            "orderCountSumSquares": 506,
+            "revenueOrderSumOfProducts": 25293
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.062962962962963,
+            "ci": [
+              -0.3106946639209335,
+              0.18476873799500745
+            ],
+            "pValue": 0.6182771946817303,
+            "stddev": 0.126343689943818,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": -0.0034278959810874394,
+            "ci": [
+              -0.26891250658221955,
+              0.26205671462004465
+            ],
+            "pValue": 0.9798038101405537,
+            "stddev": 0.13539903253163085,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06353544697670511,
+            "ci": [
+              0.029119072542885364,
+              0.09795182141052486
+            ],
+            "pValue": 0.0002998069038344653,
+            "stddev": 0.017552603726124282,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.062962962962963,
+              "ci": [
+                -0.3106946639209335,
+                0.18476873799500745
+              ],
+              "pValue": 0.6182771946817303,
+              "stddev": 0.126343689943818,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.062962962962963,
+              "ci": [
+                -0.3106946639209335,
+                0.18476873799500745
+              ],
+              "pValue": 0.6182771946817303,
+              "stddev": 0.126343689943818,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 371000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 60,
+            "kit": 506
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-07-01T00:00:00.000Z",
+        "cutoff": "2025-06-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 5400,
+            "converters": 120,
+            "revenueSum": 5640,
+            "revenueSumSquares": 269000,
+            "orderCountSum": 120,
+            "orderCountSumSquares": 120,
+            "revenueOrderSumOfProducts": 5640
+          },
+          "kit": {
+            "n": 48600,
+            "converters": 1127,
+            "revenueSum": 56343,
+            "revenueSumSquares": 2853599,
+            "orderCountSum": 1127,
+            "orderCountSumSquares": 1127,
+            "revenueOrderSumOfProducts": 56343
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.04351851851851853,
+            "ci": [
+              -0.1507071524079652,
+              0.23774418944500228
+            ],
+            "pValue": 0.6605076450225686,
+            "stddev": 0.09907868160666992,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.10998817966903059,
+            "ci": [
+              -0.0981650492191292,
+              0.31814140855719036
+            ],
+            "pValue": 0.3003191889261694,
+            "stddev": 0.10618392406747658,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06369763446544187,
+            "ci": [
+              0.039483522548167234,
+              0.08791174638271651
+            ],
+            "pValue": 2.584820604223381e-7,
+            "stddev": 0.012352100405188726,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.04351851851851853,
+              "ci": [
+                -0.1507071524079652,
+                0.23774418944500228
+              ],
+              "pValue": 0.6605076450225686,
+              "stddev": 0.09907868160666992,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.04351851851851853,
+              "ci": [
+                -0.1507071524079652,
+                0.23774418944500228
+              ],
+              "pValue": 0.6605076450225686,
+              "stddev": 0.09907868160666992,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 341000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 120,
+            "kit": 1127
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-08-01T00:00:00.000Z",
+        "cutoff": "2025-07-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 8500,
+            "converters": 180,
+            "revenueSum": 8460,
+            "revenueSumSquares": 403500,
+            "orderCountSum": 180,
+            "orderCountSumSquares": 180,
+            "revenueOrderSumOfProducts": 8460
+          },
+          "kit": {
+            "n": 76500,
+            "converters": 1771,
+            "revenueSum": 88550,
+            "revenueSumSquares": 4485320,
+            "orderCountSum": 1771,
+            "orderCountSumSquares": 1771,
+            "revenueOrderSumOfProducts": 88550
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.09320987654320996,
+            "ci": [
+              -0.07263261622853141,
+              0.25905236931495135
+            ],
+            "pValue": 0.2706168215488054,
+            "stddev": 0.08460547046597872,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.16298923036511706,
+            "ci": [
+              -0.014761722161774044,
+              0.34074018289200814
+            ],
+            "pValue": 0.07230078174485266,
+            "stddev": 0.09068091555865639,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.0638297872340427,
+            "ci": [
+              0.04409747785584525,
+              0.08356209661224015
+            ],
+            "pValue": 2.3814239469288623e-10,
+            "stddev": 0.010066506872675475,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.09320987654320996,
+              "ci": [
+                -0.07263261622853141,
+                0.25905236931495135
+              ],
+              "pValue": 0.2706168215488054,
+              "stddev": 0.08460547046597872,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.09320987654320996,
+              "ci": [
+                -0.07263261622853141,
+                0.25905236931495135
+              ],
+              "pValue": 0.2706168215488054,
+              "stddev": 0.08460547046597872,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 310000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 180,
+            "kit": 1771
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-09-01T00:00:00.000Z",
+        "cutoff": "2025-08-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 11600,
+            "converters": 240,
+            "revenueSum": 11280,
+            "revenueSumSquares": 538000,
+            "orderCountSum": 240,
+            "orderCountSumSquares": 240,
+            "revenueOrderSumOfProducts": 11280
+          },
+          "kit": {
+            "n": 104400,
+            "converters": 2415,
+            "revenueSum": 120750,
+            "revenueSumSquares": 6116390,
+            "orderCountSum": 2415,
+            "orderCountSumSquares": 2415,
+            "revenueOrderSumOfProducts": 120750
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.11805555555555551,
+            "ci": [
+              -0.028710862932164974,
+              0.264821974043276
+            ],
+            "pValue": 0.11489062972214059,
+            "stddev": 0.074876005267561,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.18942080378250592,
+            "ci": [
+              0.03211805706361823,
+              0.3467235505013936
+            ],
+            "pValue": 0.018270925564263907,
+            "stddev": 0.08025151981723465,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.046757140872447374,
+              0.08090243359563773
+            ],
+            "pValue": 2.4558133304708463e-13,
+            "stddev": 0.0087099410225362,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.11805555555555551,
+              "ci": [
+                -0.028710862932164974,
+                0.264821974043276
+              ],
+              "pValue": 0.11489062972214059,
+              "stddev": 0.074876005267561,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.11805555555555551,
+              "ci": [
+                -0.028710862932164974,
+                0.264821974043276
+              ],
+              "pValue": 0.11489062972214059,
+              "stddev": 0.074876005267561,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 279000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 240,
+            "kit": 2415
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-10-01T00:00:00.000Z",
+        "cutoff": "2025-09-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 14600,
+            "converters": 300,
+            "revenueSum": 14100,
+            "revenueSumSquares": 672500,
+            "orderCountSum": 300,
+            "orderCountSumSquares": 300,
+            "revenueOrderSumOfProducts": 14100
+          },
+          "kit": {
+            "n": 131400,
+            "converters": 3036,
+            "revenueSum": 151800,
+            "revenueSumSquares": 7689176,
+            "orderCountSum": 3036,
+            "orderCountSumSquares": 3036,
+            "revenueOrderSumOfProducts": 151800
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.1244444444444445,
+            "ci": [
+              -0.0075503265097009165,
+              0.25643921539858994
+            ],
+            "pValue": 0.06462239671924697,
+            "stddev": 0.06734108612300699,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.19621749408983466,
+            "ci": [
+              0.05474801729715162,
+              0.3376869708825177
+            ],
+            "pValue": 0.006561165605743824,
+            "stddev": 0.07217502231114396,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.04856344581521283,
+              0.07909612865287226
+            ],
+            "pValue": 2.220446049250313e-16,
+            "stddev": 0.007788557395147156,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1244444444444445,
+              "ci": [
+                -0.0075503265097009165,
+                0.25643921539858994
+              ],
+              "pValue": 0.06462239671924697,
+              "stddev": 0.06734108612300699,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1244444444444445,
+              "ci": [
+                -0.0075503265097009165,
+                0.25643921539858994
+              ],
+              "pValue": 0.06462239671924697,
+              "stddev": 0.06734108612300699,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 249000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 300,
+            "kit": 3036
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-11-01T00:00:00.000Z",
+        "cutoff": "2025-10-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 17700,
+            "converters": 360,
+            "revenueSum": 16920,
+            "revenueSumSquares": 807000,
+            "orderCountSum": 360,
+            "orderCountSumSquares": 360,
+            "revenueOrderSumOfProducts": 16920
+          },
+          "kit": {
+            "n": 159300,
+            "converters": 3680,
+            "revenueSum": 183993,
+            "revenueSumSquares": 9319497,
+            "orderCountSum": 3680,
+            "orderCountSumSquares": 3680,
+            "revenueOrderSumOfProducts": 183993
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.1358024691358026,
+            "ci": [
+              0.014135343882497806,
+              0.2574695943891074
+            ],
+            "pValue": 0.02869507331763299,
+            "stddev": 0.06207284951971283,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.20825453112687148,
+            "ci": [
+              0.07785976661478736,
+              0.3386492956389556
+            ],
+            "pValue": 0.0017476347676694814,
+            "stddev": 0.06652566816544134,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06378931544865861,
+            "ci": [
+              0.049859519550143866,
+              0.07771911134717335
+            ],
+            "pValue": 0,
+            "stddev": 0.0071067656069056725,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1358024691358026,
+              "ci": [
+                0.014135343882497806,
+                0.2574695943891074
+              ],
+              "pValue": 0.02869507331763299,
+              "stddev": 0.06207284951971283,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1358024691358026,
+              "ci": [
+                0.014135343882497806,
+                0.2574695943891074
+              ],
+              "pValue": 0.02869507331763299,
+              "stddev": 0.06207284951971283,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 218000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 360,
+            "kit": 3680
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-12-01T00:00:00.000Z",
+        "cutoff": "2025-11-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 20700,
+            "converters": 420,
+            "revenueSum": 19740,
+            "revenueSumSquares": 941500,
+            "orderCountSum": 420,
+            "orderCountSumSquares": 420,
+            "revenueOrderSumOfProducts": 19740
+          },
+          "kit": {
+            "n": 186300,
+            "converters": 4301,
+            "revenueSum": 215043,
+            "revenueSumSquares": 10892283,
+            "orderCountSum": 4301,
+            "orderCountSumSquares": 4301,
+            "revenueOrderSumOfProducts": 215043
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.13783068783068791,
+            "ci": [
+              0.024994843640342657,
+              0.2506665320210332
+            ],
+            "pValue": 0.016662003846992235,
+            "stddev": 0.057567706598730846,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.21041877744005416,
+            "ci": [
+              0.08948858652458876,
+              0.3313489683555196
+            ],
+            "pValue": 0.0006494025991239383,
+            "stddev": 0.061697440093977624,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06379515896847328,
+            "ci": [
+              0.05089966815379983,
+              0.07669064978314673
+            ],
+            "pValue": 0,
+            "stddev": 0.006579133279194604,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.13783068783068791,
+              "ci": [
+                0.024994843640342657,
+                0.2506665320210332
+              ],
+              "pValue": 0.016662003846992235,
+              "stddev": 0.057567706598730846,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.13783068783068791,
+              "ci": [
+                0.024994843640342657,
+                0.2506665320210332
+              ],
+              "pValue": 0.016662003846992235,
+              "stddev": 0.057567706598730846,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 188000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 420,
+            "kit": 4301
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-01-01T00:00:00.000Z",
+        "cutoff": "2025-12-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 23800,
+            "converters": 480,
+            "revenueSum": 22560,
+            "revenueSumSquares": 1076000,
+            "orderCountSum": 480,
+            "orderCountSumSquares": 480,
+            "revenueOrderSumOfProducts": 22560
+          },
+          "kit": {
+            "n": 214200,
+            "converters": 4945,
+            "revenueSum": 247250,
+            "revenueSumSquares": 12524004,
+            "orderCountSum": 4945,
+            "orderCountSumSquares": 4945,
+            "revenueOrderSumOfProducts": 247250
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.14467592592592593,
+            "ci": [
+              0.03851547745186924,
+              0.25083637439998263
+            ],
+            "pValue": 0.007563136049204777,
+            "stddev": 0.054162315964452284,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.21774034672970838,
+            "ci": [
+              0.10396107992047127,
+              0.3315196135389455
+            ],
+            "pValue": 0.00017648881666909588,
+            "stddev": 0.05804944908585518,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404256,
+            "ci": [
+              0.051769815530876645,
+              0.07588975893720848
+            ],
+            "pValue": 0,
+            "stddev": 0.006152899560896894,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14467592592592593,
+              "ci": [
+                0.03851547745186924,
+                0.25083637439998263
+              ],
+              "pValue": 0.007563136049204777,
+              "stddev": 0.054162315964452284,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14467592592592593,
+              "ci": [
+                0.03851547745186924,
+                0.25083637439998263
+              ],
+              "pValue": 0.007563136049204777,
+              "stddev": 0.054162315964452284,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 157000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 480,
+            "kit": 4945
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-02-01T00:00:00.000Z",
+        "cutoff": "2026-01-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 26900,
+            "converters": 540,
+            "revenueSum": 25380,
+            "revenueSumSquares": 1210500,
+            "orderCountSum": 540,
+            "orderCountSumSquares": 540,
+            "revenueOrderSumOfProducts": 25380
+          },
+          "kit": {
+            "n": 242100,
+            "converters": 5589,
+            "revenueSum": 279450,
+            "revenueSumSquares": 14155074,
+            "orderCountSum": 5589,
+            "orderCountSumSquares": 5589,
+            "revenueOrderSumOfProducts": 279450
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.1499999999999999,
+            "ci": [
+              0.049462061430216475,
+              0.25053793856978335
+            ],
+            "pValue": 0.0034543752608384715,
+            "stddev": 0.05129398991062745,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.22340425531914904,
+            "ci": [
+              0.11565125783563486,
+              0.3311572528026632
+            ],
+            "pValue": 0.00004839908116416325,
+            "stddev": 0.05497513451163575,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.05246160600543637,
+              0.07519796846264873
+            ],
+            "pValue": 0,
+            "stddev": 0.005799981791316134,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1499999999999999,
+              "ci": [
+                0.049462061430216475,
+                0.25053793856978335
+              ],
+              "pValue": 0.0034543752608384715,
+              "stddev": 0.05129398991062745,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1499999999999999,
+              "ci": [
+                0.049462061430216475,
+                0.25053793856978335
+              ],
+              "pValue": 0.0034543752608384715,
+              "stddev": 0.05129398991062745,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 126000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 540,
+            "kit": 5589
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-03-01T00:00:00.000Z",
+        "cutoff": "2026-01-30T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 29700,
+            "converters": 600,
+            "revenueSum": 28200,
+            "revenueSumSquares": 1345000,
+            "orderCountSum": 600,
+            "orderCountSumSquares": 600,
+            "revenueOrderSumOfProducts": 28200
+          },
+          "kit": {
+            "n": 267300,
+            "converters": 6164,
+            "revenueSum": 308193,
+            "revenueSumSquares": 15610641,
+            "orderCountSum": 6164,
+            "orderCountSumSquares": 6164,
+            "revenueOrderSumOfProducts": 308193
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.14148148148148137,
+            "ci": [
+              0.04678412265368424,
+              0.2361788403092785
+            ],
+            "pValue": 0.0034096447530760354,
+            "stddev": 0.04831431226735033,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.2143144208037826,
+            "ci": [
+              0.11282357599915777,
+              0.31580526560840744
+            ],
+            "pValue": 0.0000349694387011823,
+            "stddev": 0.051780375407984754,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06380562497411184,
+            "ci": [
+              0.05301797300464628,
+              0.0745932769435774
+            ],
+            "pValue": 0,
+            "stddev": 0.005503818721643025,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14148148148148137,
+              "ci": [
+                0.04678412265368424,
+                0.2361788403092785
+              ],
+              "pValue": 0.0034096447530760354,
+              "stddev": 0.04831431226735033,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14148148148148137,
+              "ci": [
+                0.04678412265368424,
+                0.2361788403092785
+              ],
+              "pValue": 0.0034096447530760354,
+              "stddev": 0.04831431226735033,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 98000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 600,
+            "kit": 6164
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-04-01T00:00:00.000Z",
+        "cutoff": "2026-03-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 32800,
+            "converters": 660,
+            "revenueSum": 31020,
+            "revenueSumSquares": 1479500,
+            "orderCountSum": 660,
+            "orderCountSumSquares": 660,
+            "revenueOrderSumOfProducts": 31020
+          },
+          "kit": {
+            "n": 295200,
+            "converters": 6808,
+            "revenueSum": 340400,
+            "revenueSumSquares": 17242362,
+            "orderCountSum": 6808,
+            "orderCountSumSquares": 6808,
+            "revenueOrderSumOfProducts": 340400
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.14612794612794605,
+            "ci": [
+              0.05548319359377957,
+              0.23677269866211254
+            ],
+            "pValue": 0.0015802310285020216,
+            "stddev": 0.046246826353730314,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.21928504907228305,
+            "ci": [
+              0.12213550011129672,
+              0.3164345980332694
+            ],
+            "pValue": 0.000009706708507195572,
+            "stddev": 0.049565605013192654,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.0638297872340424,
+            "ci": [
+              0.05354567533105897,
+              0.07411389913702582
+            ],
+            "pValue": 0,
+            "stddev": 0.005246931194502254,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14612794612794605,
+              "ci": [
+                0.05548319359377957,
+                0.23677269866211254
+              ],
+              "pValue": 0.0015802310285020216,
+              "stddev": 0.046246826353730314,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14612794612794605,
+              "ci": [
+                0.05548319359377957,
+                0.23677269866211254
+              ],
+              "pValue": 0.0015802310285020216,
+              "stddev": 0.046246826353730314,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 67000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 660,
+            "kit": 6808
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-05-01T00:00:00.000Z",
+        "cutoff": "2026-04-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 35800,
+            "converters": 720,
+            "revenueSum": 33840,
+            "revenueSumSquares": 1614000,
+            "orderCountSum": 720,
+            "orderCountSumSquares": 720,
+            "revenueOrderSumOfProducts": 33840
+          },
+          "kit": {
+            "n": 322200,
+            "converters": 7429,
+            "revenueSum": 371450,
+            "revenueSumSquares": 18815148,
+            "orderCountSum": 7429,
+            "orderCountSumSquares": 7429,
+            "revenueOrderSumOfProducts": 371450
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.14645061728395067,
+            "ci": [
+              0.05964129648034672,
+              0.23325993808755463
+            ],
+            "pValue": 0.0009450157536394777,
+            "stddev": 0.0442901025439962,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.219628316259522,
+            "ci": [
+              0.12658954261690966,
+              0.3126670899021343
+            ],
+            "pValue": 0.0000037229759375367877,
+            "stddev": 0.0474684040789528,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.05398364127856706,
+              0.07367593318951804
+            ],
+            "pValue": 0,
+            "stddev": 0.005023494852880833,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14645061728395067,
+              "ci": [
+                0.05964129648034672,
+                0.23325993808755463
+              ],
+              "pValue": 0.0009450157536394777,
+              "stddev": 0.0442901025439962,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.14645061728395067,
+              "ci": [
+                0.05964129648034672,
+                0.23325993808755463
+              ],
+              "pValue": 0.0009450157536394777,
+              "stddev": 0.0442901025439962,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 37000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 720,
+            "kit": 7429
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-05-31T00:00:00.000Z",
+        "cutoff": "2026-05-01T00:00:00.000Z",
+        "status": "read",
+        "arms": {
+          "control": {
+            "n": 38800,
+            "converters": 780,
+            "revenueSum": 36660,
+            "revenueSumSquares": 1748500,
+            "orderCountSum": 780,
+            "orderCountSumSquares": 780,
+            "revenueOrderSumOfProducts": 36660
+          },
+          "kit": {
+            "n": 349200,
+            "converters": 8050,
+            "revenueSum": 402500,
+            "revenueSumSquares": 20387934,
+            "orderCountSum": 8050,
+            "orderCountSumSquares": 8050,
+            "revenueOrderSumOfProducts": 402500
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0.1467236467236467,
+            "ci": [
+              0.06330078158082163,
+              0.23014651186647178
+            ],
+            "pValue": 0.0005667807716838169,
+            "stddev": 0.042562421187720405,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.2199187731102624,
+            "ci": [
+              0.13050955518079238,
+              0.3093279910397324
+            ],
+            "pValue": 0.0000014324341635063575,
+            "stddev": 0.04561669538203671,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404226,
+            "ci": [
+              0.05437003120408521,
+              0.07328954326399931
+            ],
+            "pValue": 0,
+            "stddev": 0.004826369551501135,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 1,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1467236467236467,
+              "ci": [
+                0.06330078158082163,
+                0.23014651186647178
+              ],
+              "pValue": 0.0005667807716838169,
+              "stddev": 0.042562421187720405,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0.1467236467236467,
+              "ci": [
+                0.06330078158082163,
+                0.23014651186647178
+              ],
+              "pValue": 0.0005667807716838169,
+              "stddev": 0.042562421187720405,
+              "errorMessage": null
+            },
+            "conclusion": 1
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 7000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 780,
+            "kit": 8050
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      }
+    ],
+    "null": [
+      {
+        "asOf": "2025-06-01T00:00:00.000Z",
+        "cutoff": "2025-05-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 2400,
+            "converters": 60,
+            "revenueSum": 2820,
+            "revenueSumSquares": 134500,
+            "orderCountSum": 60,
+            "orderCountSumSquares": 60,
+            "revenueOrderSumOfProducts": 2820
+          },
+          "kit": {
+            "n": 21600,
+            "converters": 440,
+            "revenueSum": 21993,
+            "revenueSumSquares": 1113657,
+            "orderCountSum": 440,
+            "orderCountSumSquares": 440,
+            "revenueOrderSumOfProducts": 21993
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.18518518518518517,
+            "ci": [
+              -0.40235544678347407,
+              0.03198507641310372
+            ],
+            "pValue": 0.09463246480502385,
+            "stddev": 0.11075617749830698,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": -0.1334515366430261,
+            "ci": [
+              -0.3661710148895045,
+              0.09926794160345231
+            ],
+            "pValue": 0.26093758344466034,
+            "stddev": 0.11868728147924544,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.0634912959381043,
+            "ci": [
+              0.028833157074839424,
+              0.09814943480136919
+            ],
+            "pValue": 0.0003333602366162314,
+            "stddev": 0.017676123250420738,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.18518518518518517,
+              "ci": [
+                -0.40235544678347407,
+                0.03198507641310372
+              ],
+              "pValue": 0.09463246480502385,
+              "stddev": 0.11075617749830698,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.18518518518518517,
+              "ci": [
+                -0.40235544678347407,
+                0.03198507641310372
+              ],
+              "pValue": 0.09463246480502385,
+              "stddev": 0.11075617749830698,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 371000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 60,
+            "kit": 440
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-07-01T00:00:00.000Z",
+        "cutoff": "2025-06-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 5400,
+            "converters": 120,
+            "revenueSum": 5640,
+            "revenueSumSquares": 269000,
+            "orderCountSum": 120,
+            "orderCountSumSquares": 120,
+            "revenueOrderSumOfProducts": 5640
+          },
+          "kit": {
+            "n": 48600,
+            "converters": 980,
+            "revenueSum": 48993,
+            "revenueSumSquares": 2481297,
+            "orderCountSum": 980,
+            "orderCountSumSquares": 980,
+            "revenueOrderSumOfProducts": 48993
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.09259259259259263,
+            "ci": [
+              -0.2627275002840032,
+              0.07754231509881794
+            ],
+            "pValue": 0.28607014519971763,
+            "stddev": 0.08678904862612283,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": -0.03481087470449187,
+            "ci": [
+              -0.21713984172392406,
+              0.1475180923149403
+            ],
+            "pValue": 0.7082147312510534,
+            "stddev": 0.09300986602124792,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06367781155015177,
+            "ci": [
+              0.039308696935448015,
+              0.08804692616485553
+            ],
+            "pValue": 3.0997667344045965e-7,
+            "stddev": 0.012431233820900849,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.09259259259259263,
+              "ci": [
+                -0.2627275002840032,
+                0.07754231509881794
+              ],
+              "pValue": 0.28607014519971763,
+              "stddev": 0.08678904862612283,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.09259259259259263,
+              "ci": [
+                -0.2627275002840032,
+                0.07754231509881794
+              ],
+              "pValue": 0.28607014519971763,
+              "stddev": 0.08678904862612283,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 341000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 120,
+            "kit": 980
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-08-01T00:00:00.000Z",
+        "cutoff": "2025-07-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 8500,
+            "converters": 180,
+            "revenueSum": 8460,
+            "revenueSumSquares": 403500,
+            "orderCountSum": 180,
+            "orderCountSumSquares": 180,
+            "revenueOrderSumOfProducts": 8460
+          },
+          "kit": {
+            "n": 76500,
+            "converters": 1540,
+            "revenueSum": 77000,
+            "revenueSumSquares": 3900274,
+            "orderCountSum": 1540,
+            "orderCountSumSquares": 1540,
+            "revenueOrderSumOfProducts": 77000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.049382716049382644,
+            "ci": [
+              -0.19461010753205715,
+              0.09584467543329188
+            ],
+            "pValue": 0.5050818405460764,
+            "stddev": 0.07408832806184311,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.011294982926188628,
+            "ci": [
+              -0.14435849398015288,
+              0.16694845983253015
+            ],
+            "pValue": 0.8868924763656887,
+            "stddev": 0.07940745909152415,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.04397611297958204,
+              0.08368346148850306
+            ],
+            "pValue": 3.0546676299536557e-10,
+            "stddev": 0.010128453393807238,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.049382716049382644,
+              "ci": [
+                -0.19461010753205715,
+                0.09584467543329188
+              ],
+              "pValue": 0.5050818405460764,
+              "stddev": 0.07408832806184311,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.049382716049382644,
+              "ci": [
+                -0.19461010753205715,
+                0.09584467543329188
+              ],
+              "pValue": 0.5050818405460764,
+              "stddev": 0.07408832806184311,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 310000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 180,
+            "kit": 1540
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-09-01T00:00:00.000Z",
+        "cutoff": "2025-08-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 11600,
+            "converters": 240,
+            "revenueSum": 11280,
+            "revenueSumSquares": 538000,
+            "orderCountSum": 240,
+            "orderCountSumSquares": 240,
+            "revenueOrderSumOfProducts": 11280
+          },
+          "kit": {
+            "n": 104400,
+            "converters": 2100,
+            "revenueSum": 105000,
+            "revenueSumSquares": 5318600,
+            "orderCountSum": 2100,
+            "orderCountSumSquares": 2100,
+            "revenueOrderSumOfProducts": 105000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.027777777777777776,
+            "ci": [
+              -0.15628173277488527,
+              0.10072617721932971
+            ],
+            "pValue": 0.671785620981266,
+            "stddev": 0.06555886782621498,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.034278959810874816,
+            "ci": [
+              -0.10344848606133425,
+              0.17200640568308387
+            ],
+            "pValue": 0.6256594682043928,
+            "stddev": 0.07026456290321713,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.04665413665551471,
+              0.08100543781257039
+            ],
+            "pValue": 3.3995029014022293e-13,
+            "stddev": 0.008762510486075084,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.027777777777777776,
+              "ci": [
+                -0.15628173277488527,
+                0.10072617721932971
+              ],
+              "pValue": 0.671785620981266,
+              "stddev": 0.06555886782621498,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.027777777777777776,
+              "ci": [
+                -0.15628173277488527,
+                0.10072617721932971
+              ],
+              "pValue": 0.671785620981266,
+              "stddev": 0.06555886782621498,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 279000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 240,
+            "kit": 2100
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-10-01T00:00:00.000Z",
+        "cutoff": "2025-09-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 14600,
+            "converters": 300,
+            "revenueSum": 14100,
+            "revenueSumSquares": 672500,
+            "orderCountSum": 300,
+            "orderCountSumSquares": 300,
+            "revenueOrderSumOfProducts": 14100
+          },
+          "kit": {
+            "n": 131400,
+            "converters": 2640,
+            "revenueSum": 132000,
+            "revenueSumSquares": 6686240,
+            "orderCountSum": 2640,
+            "orderCountSumSquares": 2640,
+            "revenueOrderSumOfProducts": 132000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.02222222222222219,
+            "ci": [
+              -0.1377883549915995,
+              0.09334391054715512
+            ],
+            "pValue": 0.7062471009379869,
+            "stddev": 0.058959413908980816,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.04018912529550824,
+            "ci": [
+              -0.08367086705247315,
+              0.16404911764348962
+            ],
+            "pValue": 0.5247871206758237,
+            "stddev": 0.06319087187920275,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.04847181102316582,
+              0.07918776344491928
+            ],
+            "pValue": 4.440892098500626e-16,
+            "stddev": 0.007835321544286653,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.02222222222222219,
+              "ci": [
+                -0.1377883549915995,
+                0.09334391054715512
+              ],
+              "pValue": 0.7062471009379869,
+              "stddev": 0.058959413908980816,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.02222222222222219,
+              "ci": [
+                -0.1377883549915995,
+                0.09334391054715512
+              ],
+              "pValue": 0.7062471009379869,
+              "stddev": 0.058959413908980816,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 249000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 300,
+            "kit": 2640
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-11-01T00:00:00.000Z",
+        "cutoff": "2025-10-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 17700,
+            "converters": 360,
+            "revenueSum": 16920,
+            "revenueSumSquares": 807000,
+            "orderCountSum": 360,
+            "orderCountSumSquares": 360,
+            "revenueOrderSumOfProducts": 16920
+          },
+          "kit": {
+            "n": 159300,
+            "converters": 3200,
+            "revenueSum": 159993,
+            "revenueSumSquares": 8103817,
+            "orderCountSum": 3200,
+            "orderCountSumSquares": 3200,
+            "revenueOrderSumOfProducts": 159993
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.012345679012345536,
+            "ci": [
+              -0.11886282172835369,
+              0.09417146370366261
+            ],
+            "pValue": 0.8202868815240909,
+            "stddev": 0.05434345787761483,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.050650118203309606,
+            "ci": [
+              -0.06350580556022342,
+              0.16480604196684262
+            ],
+            "pValue": 0.38449104022048974,
+            "stddev": 0.05824073036186547,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06378324468085096,
+            "ci": [
+              0.04977068889770247,
+              0.07779580046399946
+            ],
+            "pValue": 0,
+            "stddev": 0.0071489989189213845,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.012345679012345536,
+              "ci": [
+                -0.11886282172835369,
+                0.09417146370366261
+              ],
+              "pValue": 0.8202868815240909,
+              "stddev": 0.05434345787761483,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.012345679012345536,
+              "ci": [
+                -0.11886282172835369,
+                0.09417146370366261
+              ],
+              "pValue": 0.8202868815240909,
+              "stddev": 0.05434345787761483,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 218000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 360,
+            "kit": 3200
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2025-12-01T00:00:00.000Z",
+        "cutoff": "2025-11-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 20700,
+            "converters": 420,
+            "revenueSum": 19740,
+            "revenueSumSquares": 941500,
+            "orderCountSum": 420,
+            "orderCountSumSquares": 420,
+            "revenueOrderSumOfProducts": 19740
+          },
+          "kit": {
+            "n": 186300,
+            "converters": 3740,
+            "revenueSum": 186993,
+            "revenueSumSquares": 9471457,
+            "orderCountSum": 3740,
+            "orderCountSumSquares": 3740,
+            "revenueOrderSumOfProducts": 186993
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.010582010582010425,
+            "ci": [
+              -0.10936640925800913,
+              0.08820238809398827
+            ],
+            "pValue": 0.8336960445598414,
+            "stddev": 0.050398734152040964,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.05253292806484306,
+            "ci": [
+              -0.05333597997908023,
+              0.15840183610876635
+            ],
+            "pValue": 0.3307643480126017,
+            "stddev": 0.05401323814101994,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.0637899647286378,
+            "ci": [
+              0.05081796920249382,
+              0.07676196025478177
+            ],
+            "pValue": 0,
+            "stddev": 0.006618173420419055,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.010582010582010425,
+              "ci": [
+                -0.10936640925800913,
+                0.08820238809398827
+              ],
+              "pValue": 0.8336960445598414,
+              "stddev": 0.050398734152040964,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.010582010582010425,
+              "ci": [
+                -0.10936640925800913,
+                0.08820238809398827
+              ],
+              "pValue": 0.8336960445598414,
+              "stddev": 0.050398734152040964,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 188000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 420,
+            "kit": 3740
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-01-01T00:00:00.000Z",
+        "cutoff": "2025-12-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 23800,
+            "converters": 480,
+            "revenueSum": 22560,
+            "revenueSumSquares": 1076000,
+            "orderCountSum": 480,
+            "orderCountSumSquares": 480,
+            "revenueOrderSumOfProducts": 22560
+          },
+          "kit": {
+            "n": 214200,
+            "converters": 4300,
+            "revenueSum": 215000,
+            "revenueSumSquares": 10890434,
+            "orderCountSum": 4300,
+            "orderCountSumSquares": 4300,
+            "revenueOrderSumOfProducts": 215000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.004629629629629613,
+            "ci": [
+              -0.09756642767574168,
+              0.08830716841648246
+            ],
+            "pValue": 0.9222194005301536,
+            "stddev": 0.047415647218386064,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.058904649330181275,
+            "ci": [
+              -0.040700699145767044,
+              0.1585099978061296
+            ],
+            "pValue": 0.24641203039073867,
+            "stddev": 0.05081794332603307,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404271,
+            "ci": [
+              0.05169862155754943,
+              0.075960952910536
+            ],
+            "pValue": 0,
+            "stddev": 0.0061892288725838305,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.004629629629629613,
+              "ci": [
+                -0.09756642767574168,
+                0.08830716841648246
+              ],
+              "pValue": 0.9222194005301536,
+              "stddev": 0.047415647218386064,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.004629629629629613,
+              "ci": [
+                -0.09756642767574168,
+                0.08830716841648246
+              ],
+              "pValue": 0.9222194005301536,
+              "stddev": 0.047415647218386064,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 157000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 480,
+            "kit": 4300
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-02-01T00:00:00.000Z",
+        "cutoff": "2026-01-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 26900,
+            "converters": 540,
+            "revenueSum": 25380,
+            "revenueSumSquares": 1210500,
+            "orderCountSum": 540,
+            "orderCountSumSquares": 540,
+            "revenueOrderSumOfProducts": 25380
+          },
+          "kit": {
+            "n": 242100,
+            "converters": 4860,
+            "revenueSum": 243000,
+            "revenueSumSquares": 12308760,
+            "orderCountSum": 4860,
+            "orderCountSumSquares": 4860,
+            "revenueOrderSumOfProducts": 243000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": 0,
+            "ci": [
+              -0.08801209729641464,
+              0.08801209729641464
+            ],
+            "pValue": 1,
+            "stddev": 0.04490331750503594,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.06382978723404242,
+            "ci": [
+              -0.030497288004944,
+              0.15815686247302885
+            ],
+            "pValue": 0.18474035060655325,
+            "stddev": 0.04812523069493751,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.0638297872340424,
+            "ci": [
+              0.05239475172137442,
+              0.07526482274671037
+            ],
+            "pValue": 0,
+            "stddev": 0.005834096061343134,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0,
+              "ci": [
+                -0.08801209729641464,
+                0.08801209729641464
+              ],
+              "pValue": 1,
+              "stddev": 0.04490331750503594,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": 0,
+              "ci": [
+                -0.08801209729641464,
+                0.08801209729641464
+              ],
+              "pValue": 1,
+              "stddev": 0.04490331750503594,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 126000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 540,
+            "kit": 4860
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-03-01T00:00:00.000Z",
+        "cutoff": "2026-01-30T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 29700,
+            "converters": 600,
+            "revenueSum": 28200,
+            "revenueSumSquares": 1345000,
+            "orderCountSum": 600,
+            "orderCountSumSquares": 600,
+            "revenueOrderSumOfProducts": 28200
+          },
+          "kit": {
+            "n": 267300,
+            "converters": 5360,
+            "revenueSum": 267993,
+            "revenueSumSquares": 13574377,
+            "orderCountSum": 5360,
+            "orderCountSumSquares": 5360,
+            "revenueOrderSumOfProducts": 267993
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.0074074074074074415,
+            "ci": [
+              -0.0903104016192499,
+              0.07549558680443501
+            ],
+            "pValue": 0.8609791097994215,
+            "stddev": 0.042296823038687356,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.05592198581560294,
+            "ci": [
+              -0.032926967339317034,
+              0.1447709389705229
+            ],
+            "pValue": 0.21734064436488953,
+            "stddev": 0.045330468265750164,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06380200063512256,
+            "ci": [
+              0.052950514215871027,
+              0.0746534870543741
+            ],
+            "pValue": 0,
+            "stddev": 0.005536391644582201,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.0074074074074074415,
+              "ci": [
+                -0.0903104016192499,
+                0.07549558680443501
+              ],
+              "pValue": 0.8609791097994215,
+              "stddev": 0.042296823038687356,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.0074074074074074415,
+              "ci": [
+                -0.0903104016192499,
+                0.07549558680443501
+              ],
+              "pValue": 0.8609791097994215,
+              "stddev": 0.042296823038687356,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 98000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 600,
+            "kit": 5360
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-04-01T00:00:00.000Z",
+        "cutoff": "2026-03-02T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 32800,
+            "converters": 660,
+            "revenueSum": 31020,
+            "revenueSumSquares": 1479500,
+            "orderCountSum": 660,
+            "orderCountSumSquares": 660,
+            "revenueOrderSumOfProducts": 31020
+          },
+          "kit": {
+            "n": 295200,
+            "converters": 5920,
+            "revenueSum": 296000,
+            "revenueSumSquares": 14993354,
+            "orderCountSum": 5920,
+            "orderCountSumSquares": 5920,
+            "revenueOrderSumOfProducts": 296000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.003367003367003351,
+            "ci": [
+              -0.08272012331672629,
+              0.07598611658271959
+            ],
+            "pValue": 0.9337207463916009,
+            "stddev": 0.04048581700075666,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.06024786875850701,
+            "ci": [
+              -0.024798685542621733,
+              0.14529442305963575
+            ],
+            "pValue": 0.16499244720646766,
+            "stddev": 0.043390629323883406,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.05348502489710366,
+              0.07417454957098144
+            ],
+            "pValue": 0,
+            "stddev": 0.005277879069849037,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.003367003367003351,
+              "ci": [
+                -0.08272012331672629,
+                0.07598611658271959
+              ],
+              "pValue": 0.9337207463916009,
+              "stddev": 0.04048581700075666,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.003367003367003351,
+              "ci": [
+                -0.08272012331672629,
+                0.07598611658271959
+              ],
+              "pValue": 0.9337207463916009,
+              "stddev": 0.04048581700075666,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 67000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 660,
+            "kit": 5920
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-05-01T00:00:00.000Z",
+        "cutoff": "2026-04-01T00:00:00.000Z",
+        "status": "not_yet_decided",
+        "arms": {
+          "control": {
+            "n": 35800,
+            "converters": 720,
+            "revenueSum": 33840,
+            "revenueSumSquares": 1614000,
+            "orderCountSum": 720,
+            "orderCountSumSquares": 720,
+            "revenueOrderSumOfProducts": 33840
+          },
+          "kit": {
+            "n": 322200,
+            "converters": 6460,
+            "revenueSum": 323000,
+            "revenueSumSquares": 16360994,
+            "orderCountSum": 6460,
+            "orderCountSumSquares": 6460,
+            "revenueOrderSumOfProducts": 323000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.0030864197530864165,
+            "ci": [
+              -0.0790817477378043,
+              0.07290890823163146
+            ],
+            "pValue": 0.9365535643091856,
+            "stddev": 0.03877277504586166,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.060546361964801676,
+            "ci": [
+              -0.02090139223159293,
+              0.14199411616119628
+            ],
+            "pValue": 0.14511489582220305,
+            "stddev": 0.04155462846412451,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.06382978723404255,
+            "ci": [
+              0.05392558650707466,
+              0.07373398796101044
+            ],
+            "pValue": 0,
+            "stddev": 0.005053117991795384,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.0030864197530864165,
+              "ci": [
+                -0.0790817477378043,
+                0.07290890823163146
+              ],
+              "pValue": 0.9365535643091856,
+              "stddev": 0.03877277504586166,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.0030864197530864165,
+              "ci": [
+                -0.0790817477378043,
+                0.07290890823163146
+              ],
+              "pValue": 0.9365535643091856,
+              "stddev": 0.03877277504586166,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 37000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 720,
+            "kit": 6460
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      },
+      {
+        "asOf": "2026-05-31T00:00:00.000Z",
+        "cutoff": "2026-05-01T00:00:00.000Z",
+        "status": "read",
+        "arms": {
+          "control": {
+            "n": 38800,
+            "converters": 780,
+            "revenueSum": 36660,
+            "revenueSumSquares": 1748500,
+            "orderCountSum": 780,
+            "orderCountSumSquares": 780,
+            "revenueOrderSumOfProducts": 36660
+          },
+          "kit": {
+            "n": 349200,
+            "converters": 7000,
+            "revenueSum": 350000,
+            "revenueSumSquares": 17728634,
+            "orderCountSum": 7000,
+            "orderCountSumSquares": 7000,
+            "revenueOrderSumOfProducts": 350000
+          }
+        },
+        "srm": {
+          "pValue": 1,
+          "threshold": 0.00025,
+          "passed": true
+        },
+        "metrics": {
+          "conversion": {
+            "expected": -0.0028490028490028387,
+            "ci": [
+              -0.0758796177325558,
+              0.07018161203455012
+            ],
+            "pValue": 0.9390516746320305,
+            "stddev": 0.037260259133398824,
+            "errorMessage": null
+          },
+          "revenuePerVisitor": {
+            "expected": 0.06079893313935869,
+            "ci": [
+              -0.01747132354737066,
+              0.13906918982608804
+            ],
+            "pValue": 0.12788967038573906,
+            "stddev": 0.03993355250862054,
+            "errorMessage": null
+          },
+          "averageOrderValue": {
+            "expected": 0.0638297872340424,
+            "ci": [
+              0.054314265034156935,
+              0.07334530943392786
+            ],
+            "pValue": 0,
+            "stddev": 0.0048548246954029034,
+            "errorMessage": null
+          }
+        },
+        "unjoinedBound": {
+          "orders": 0,
+          "observedConclusion": 0,
+          "kitExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.0028490028490028387,
+              "ci": [
+                -0.0758796177325558,
+                0.07018161203455012
+              ],
+              "pValue": 0.9390516746320305,
+              "stddev": 0.037260259133398824,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "controlExtreme": {
+            "addedConverters": 0,
+            "result": {
+              "expected": -0.0028490028490028387,
+              "ci": [
+                -0.0758796177325558,
+                0.07018161203455012
+              ],
+              "pValue": 0.9390516746320305,
+              "stddev": 0.037260259133398824,
+              "errorMessage": null
+            },
+            "conclusion": 0
+          },
+          "blocked": false
+        },
+        "diagnostics": {
+          "visitorsExcludedMixedGroup": 0,
+          "visitorsWindowStillOpen": 7000,
+          "ordersAnotherCurrency": 0,
+          "ordersGroupMismatch": 0,
+          "joinedOrdersByArm": {
+            "control": 780,
+            "kit": 7000
+          },
+          "unjoinedOrdersInRange": 0,
+          "unjoinedOrdersOutOfRange": 0
+        }
+      }
+    ]
+  },
+  "generatedViews": {
+    "delivery": {
+      "eligible": 0.984,
+      "fallback": 0.016,
+      "latency": 143,
+      "cache": 0.862
+    },
+    "cost": {
+      "decisions": 482,
+      "delivery": 318,
+      "cache": 74,
+      "review": 126
+    },
+    "trust": {
+      "explanations": 438,
+      "incidents": 2,
+      "pauses": 1,
+      "restores": 1
+    }
+  }
+}

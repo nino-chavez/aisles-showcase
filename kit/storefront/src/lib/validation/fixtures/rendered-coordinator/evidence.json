@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "complete": true,
+  "kind": "compiled-draft-render-validation",
+  "checkedAt": "2026-10-06T02:13:24.852Z",
+  "source": {
+    "clientId": "kibble-and-co",
+    "tableVersion": "kibble-draft-6",
+    "contentHash": "3fda6ce22eb904e3e0ff998383924feb0bc04dd88530d287edd9f7166deee775",
+    "sha256": "b64ff1542bb7a4d0f43a607381ddb1dde13f1e306e0048d3ecc37645956db4e5"
+  },
+  "report": {
+    "path": "rendered.json",
+    "sha256": "8920fb964506b5e474797e73f8d22f91a4a78a40ae07ac8c781b32d8e0839199"
+  },
+  "index": {
+    "path": "previews/index.json",
+    "sha256": "10d67dcbc51fc3622be02673498c3f3508e03a2f7d7c2184a444a6142436e483"
+  },
+  "previewPages": [
+    {
+      "path": "previews/pages/home/deciding/arm-dGFibGU.html",
+      "sha256": "e4351b50ac869f489ac3f3223eba51b95928cd723d869d9a7d141b6c4bdf2533"
+    },
+    {
+      "path": "previews/pages/home/comparing/arm-dGFibGU.html",
+      "sha256": "10e01b72f799b39506c29b8d1ac8f8ab385891975838de4ffabd3293bb8a9d10"
+    },
+    {
+      "path": "previews/pages/home/hesitating/arm-dGFibGU.html",
+      "sha256": "ae0b8280e80dc1140c5345c66126e5a04d89499c8f23dd5df41d8299b7b06080"
+    },
+    {
+      "path": "previews/pages/home/exploring/arm-dGFibGU.html",
+      "sha256": "b4ff069840c1d4bbefb82d89281fa76f1d738d33f64b4628c597d884fb606f20"
+    },
+    {
+      "path": "previews/pages/home/unclear/arm-dGFibGU.html",
+      "sha256": "b4ff069840c1d4bbefb82d89281fa76f1d738d33f64b4628c597d884fb606f20"
+    },
+    {
+      "path": "previews/pages/category-listing/deciding/arm-dGFibGU.html",
+      "sha256": "00f9a032131ea0a07dad26c5261c392d939250b3648bda9389dce7dac61b9b74"
+    },
+    {
+      "path": "previews/pages/category-listing/comparing/arm-dGFibGU.html",
+      "sha256": "acd0841f049154eab4b6f7836d459721dd50ecac9384e1a34511e08805a4de9f"
+    },
+    {
+      "path": "previews/pages/category-listing/hesitating/arm-dGFibGU.html",
+      "sha256": "acd0841f049154eab4b6f7836d459721dd50ecac9384e1a34511e08805a4de9f"
+    },
+    {
+      "path": "previews/pages/category-listing/exploring/arm-dGFibGU.html",
+      "sha256": "00f9a032131ea0a07dad26c5261c392d939250b3648bda9389dce7dac61b9b74"
+    },
+    {
+      "path": "previews/pages/category-listing/unclear/arm-dGFibGU.html",
+      "sha256": "0b7213c5248a31db2c2b27e014eb4795344e9ace06b84b4bf6f520e66570f8a6"
+    },
+    {
+      "path": "previews/pages/product-detail/deciding/arm-dGFibGU.html",
+      "sha256": "fc2e87e24709b1c1245ade5fb1f3599ad354f9037e166d1a0174f32c904f2722"
+    },
+    {
+      "path": "previews/pages/product-detail/comparing/arm-dGFibGU.html",
+      "sha256": "ef68bd9c73919afb8c6dfa520857483f95d072a821dd978b6546be68b2bde0f3"
+    },
+    {
+      "path": "previews/pages/product-detail/hesitating/arm-dGFibGU.html",
+      "sha256": "f3e051ff507c0cd4de67c00d686895fd07de92f385dbd0c359718c281610e2dc"
+    },
+    {
+      "path": "previews/pages/product-detail/exploring/arm-dGFibGU.html",
+      "sha256": "30579f60d8e8791839817a173402494b9a78aa9a7870b96cc2944b644e09216a"
+    },
+    {
+      "path": "previews/pages/product-detail/unclear/arm-dGFibGU.html",
+      "sha256": "e11aa04f1504b6420e13f33bfb7b1bc29bccb7a48586f344e962e15f0baf61b4"
+    },
+    {
+      "path": "previews/pages/search/deciding/arm-cmVzdWx0cw.html",
+      "sha256": "3ad849d50621cec555689b8d3de4d07237aed75a79958acdbbdcc2d3c08b2fcd"
+    },
+    {
+      "path": "previews/pages/search/deciding/arm-ZW1wdHk.html",
+      "sha256": "4facdca5f9274679c662c478de83747117faeb6255bb1bde5713b57dc83b9148"
+    },
+    {
+      "path": "previews/pages/search/comparing/arm-cmVzdWx0cw.html",
+      "sha256": "3ad849d50621cec555689b8d3de4d07237aed75a79958acdbbdcc2d3c08b2fcd"
+    },
+    {
+      "path": "previews/pages/search/comparing/arm-ZW1wdHk.html",
+      "sha256": "4facdca5f9274679c662c478de83747117faeb6255bb1bde5713b57dc83b9148"
+    },
+    {
+      "path": "previews/pages/search/hesitating/arm-cmVzdWx0cw.html",
+      "sha256": "3ad849d50621cec555689b8d3de4d07237aed75a79958acdbbdcc2d3c08b2fcd"
+    },
+    {
+      "path": "previews/pages/search/hesitating/arm-ZW1wdHk.html",
+      "sha256": "4facdca5f9274679c662c478de83747117faeb6255bb1bde5713b57dc83b9148"
+    },
+    {
+      "path": "previews/pages/search/exploring/arm-cmVzdWx0cw.html",
+      "sha256": "3ad849d50621cec555689b8d3de4d07237aed75a79958acdbbdcc2d3c08b2fcd"
+    },
+    {
+      "path": "previews/pages/search/exploring/arm-ZW1wdHk.html",
+      "sha256": "4facdca5f9274679c662c478de83747117faeb6255bb1bde5713b57dc83b9148"
+    },
+    {
+      "path": "previews/pages/search/unclear/arm-cmVzdWx0cw.html",
+      "sha256": "3ad849d50621cec555689b8d3de4d07237aed75a79958acdbbdcc2d3c08b2fcd"
+    },
+    {
+      "path": "previews/pages/search/unclear/arm-ZW1wdHk.html",
+      "sha256": "4facdca5f9274679c662c478de83747117faeb6255bb1bde5713b57dc83b9148"
+    }
+  ],
+  "limitations": [
+    "axe color-contrast is disabled because jsdom has no layout engine"
+  ]
+}

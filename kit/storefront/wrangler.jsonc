@@ -1,0 +1,44 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// The reference storefront (06, slice 3): Kibble & Co., a fictional brand, on the kit's host adapter. Deployed on push to
+	// main by Cloudflare Workers Builds at an unlisted workers.dev address (the owner, 2026-09-28).
+	"name": "aisles-storefront",
+	"compatibility_date": "2026-09-27",
+	// global_fetch_strictly_public: the kit edge is another Worker on the same workers.dev zone, and Cloudflare refuses a
+	// same-zone fetch by public URL (error 1042). This sends the call over the public internet, as a client's own domain would.
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"main": ".svelte-kit/cloudflare/_worker.js",
+	// One hostname per brand (ADR-0016 amendment); the brand resolver reads the Host header (src/lib/brands/registry.server.ts).
+	// aisles-storefront.biq.workers.dev keeps serving Kibble; workers_dev and preview_urls below stay pinned on.
+	"routes": [
+		{ "pattern": "kibble.signalx.studio", "custom_domain": true },
+		{ "pattern": "kettlewick.signalx.studio", "custom_domain": true },
+		{ "pattern": "openhour.signalx.studio", "custom_domain": true }
+	],
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"workers_dev": true,
+	"preview_urls": true,
+	"vars": {
+		"AISLES_CLIENT_ID": "kibble-and-co",
+		"AISLES_EDGE_URL": "https://aisles-edge.biq.workers.dev",
+		"AISLES_KEY_ID": "kibble-storefront-1",
+		"AISLES_SYNTHETIC_KEY_ID": "kibble-suite-1",
+		"AISLES_SIMULATED_KEY_ID": "kibble-sim-1",
+		"SHOPIFY_STORE_DOMAIN": "kibble-and-co.myshopify.com",
+		"AISLES_KETTLEWICK_EDGE_URL": "https://aisles-edge.biq.workers.dev",
+		"AISLES_KETTLEWICK_KEY_ID": "kettlewick-storefront-1",
+		"AISLES_KETTLEWICK_SYNTHETIC_KEY_ID": "kettlewick-suite-1",
+		"AISLES_KETTLEWICK_SIMULATED_KEY_ID": "kettlewick-sim-1",
+		"SHOPIFY_KETTLEWICK_STORE_DOMAIN": "aisles-lifestyle.myshopify.com",
+		"AISLES_OPENHOUR_EDGE_URL": "https://aisles-edge.biq.workers.dev",
+		"AISLES_OPENHOUR_KEY_ID": "openhour-storefront-1",
+		"AISLES_OPENHOUR_SYNTHETIC_KEY_ID": "openhour-suite-1",
+		"AISLES_OPENHOUR_SIMULATED_KEY_ID": "openhour-sim-1",
+		"SHOPIFY_OPENHOUR_STORE_DOMAIN": "aisles-trade.myshopify.com"
+	}
+	// Secrets set outside this file: AISLES_SIGNING_SECRET, AISLES_ASSIGNMENT_SALT, AISLES_SYNTHETIC_SECRET, AISLES_SIMULATED_SECRET, AISLES_TRAITS_TOKEN (from your secret store), SHOPIFY_STOREFRONT_PRIVATE_TOKEN.
+	// Per brand (from your secret store): AISLES_<BRAND>_SIGNING_SECRET, _ASSIGNMENT_SALT, _SYNTHETIC_SECRET, _SIMULATED_SECRET, _TRAITS_TOKEN, SHOPIFY_<BRAND>_STOREFRONT_PRIVATE_TOKEN.
+}

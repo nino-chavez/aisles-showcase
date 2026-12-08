@@ -1,0 +1,984 @@
+{
+  "clientId": "openhour",
+  "tableVersion": "openhour-draft-2",
+  "builtFrom": {
+    "manifestVersion": "openhour-reference-2",
+    "configVersion": "openhour-reference-2",
+    "catalogSnapshot": "synthetic-catalog-1",
+    "provider": {
+      "id": "jev",
+      "version": "jev-latest"
+    },
+    "approvedCopySet": "openhour-copy-1"
+  },
+  "review": null,
+  "rows": {
+    "home": {
+      "reordering": {
+        "zones": {
+          "top-banner": {
+            "offered": [
+              "home-top-banner"
+            ],
+            "show": "home-top-banner",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-top-banner-eyebrow-1",
+                  "home-top-banner-eyebrow-2",
+                  "home-top-banner-eyebrow-3"
+                ],
+                "show": "home-top-banner-eyebrow-1",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-top-banner-headline-1",
+                  "home-top-banner-headline-2",
+                  "home-top-banner-headline-3"
+                ],
+                "show": "home-top-banner-headline-2",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-top-banner-body-1",
+                  "home-top-banner-body-2",
+                  "home-top-banner-body-3"
+                ],
+                "show": "home-top-banner-body-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-shelf"
+            ],
+            "show": "home-featured-shelf",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-1",
+                  "home-featured-products-title-2",
+                  "home-featured-products-title-3"
+                ],
+                "show": "home-featured-products-title-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-promises": {
+            "offered": [],
+            "show": "home-service-promises",
+            "reason": "default: no eligible option"
+          },
+          "category-entry": {
+            "offered": [
+              "home-category-grid-focused"
+            ],
+            "show": "home-category-grid-focused",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-category-entry-title-1",
+                  "home-category-entry-title-2",
+                  "home-category-entry-title-3"
+                ],
+                "show": "home-category-entry-title-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "top-banner",
+          "featured-products",
+          "service-promises",
+          "category-entry"
+        ]
+      },
+      "specifying": {
+        "zones": {
+          "top-banner": {
+            "offered": [
+              "home-top-banner"
+            ],
+            "show": "home-top-banner",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-top-banner-eyebrow-1",
+                  "home-top-banner-eyebrow-2",
+                  "home-top-banner-eyebrow-3"
+                ],
+                "show": "home-top-banner-eyebrow-1",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-top-banner-headline-1",
+                  "home-top-banner-headline-2",
+                  "home-top-banner-headline-3"
+                ],
+                "show": "home-top-banner-headline-2",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-top-banner-body-1",
+                  "home-top-banner-body-2",
+                  "home-top-banner-body-3"
+                ],
+                "show": "home-top-banner-body-3",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-shelf"
+            ],
+            "show": "home-featured-shelf",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-1",
+                  "home-featured-products-title-2",
+                  "home-featured-products-title-3"
+                ],
+                "show": "home-featured-products-title-3",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-promises": {
+            "offered": [],
+            "show": "home-service-promises",
+            "reason": "default: no eligible option"
+          },
+          "category-entry": {
+            "offered": [
+              "home-category-grid",
+              "home-category-grid-focused"
+            ],
+            "show": "home-category-grid",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-category-entry-title-1",
+                  "home-category-entry-title-2",
+                  "home-category-entry-title-3"
+                ],
+                "show": "home-category-entry-title-2",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "top-banner",
+          "featured-products",
+          "service-promises",
+          "category-entry"
+        ]
+      },
+      "first-order": {
+        "zones": {
+          "top-banner": {
+            "offered": [
+              "home-top-banner"
+            ],
+            "show": "home-top-banner",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-top-banner-eyebrow-1",
+                  "home-top-banner-eyebrow-2",
+                  "home-top-banner-eyebrow-3"
+                ],
+                "show": "home-top-banner-eyebrow-2",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-top-banner-headline-1",
+                  "home-top-banner-headline-2",
+                  "home-top-banner-headline-3"
+                ],
+                "show": "home-top-banner-headline-1",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-top-banner-body-1",
+                  "home-top-banner-body-2",
+                  "home-top-banner-body-3"
+                ],
+                "show": "home-top-banner-body-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-shelf"
+            ],
+            "show": "home-featured-shelf",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-1",
+                  "home-featured-products-title-2",
+                  "home-featured-products-title-3"
+                ],
+                "show": "home-featured-products-title-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-promises": {
+            "offered": [],
+            "show": "home-service-promises",
+            "reason": "default: no eligible option"
+          },
+          "category-entry": {
+            "offered": [
+              "home-category-grid",
+              "home-category-grid-focused"
+            ],
+            "show": "home-category-grid",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-category-entry-title-1",
+                  "home-category-entry-title-2",
+                  "home-category-entry-title-3"
+                ],
+                "show": "home-category-entry-title-1",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "top-banner",
+          "featured-products",
+          "service-promises",
+          "category-entry"
+        ]
+      },
+      "stocking-up": {
+        "zones": {
+          "top-banner": {
+            "offered": [
+              "home-top-banner"
+            ],
+            "show": "home-top-banner",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-top-banner-eyebrow-1",
+                  "home-top-banner-eyebrow-2",
+                  "home-top-banner-eyebrow-3"
+                ],
+                "show": "home-top-banner-eyebrow-3",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-top-banner-headline-1",
+                  "home-top-banner-headline-2",
+                  "home-top-banner-headline-3"
+                ],
+                "show": "home-top-banner-headline-3",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-top-banner-body-1",
+                  "home-top-banner-body-2",
+                  "home-top-banner-body-3"
+                ],
+                "show": "home-top-banner-body-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-shelf"
+            ],
+            "show": "home-featured-shelf",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-1",
+                  "home-featured-products-title-2",
+                  "home-featured-products-title-3"
+                ],
+                "show": "home-featured-products-title-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-promises": {
+            "offered": [],
+            "show": "home-service-promises",
+            "reason": "default: no eligible option"
+          },
+          "category-entry": {
+            "offered": [
+              "home-category-grid",
+              "home-category-grid-focused"
+            ],
+            "show": "home-category-grid",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-category-entry-title-1",
+                  "home-category-entry-title-2",
+                  "home-category-entry-title-3"
+                ],
+                "show": "home-category-entry-title-3",
+                "reason": "provider choice"
+              }
+            },
+            "reason": "provider choice"
+          }
+        },
+        "order": [
+          "top-banner",
+          "featured-products",
+          "service-promises",
+          "category-entry"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "top-banner": {
+            "offered": [
+              "home-top-banner"
+            ],
+            "show": "home-top-banner",
+            "copy": {
+              "eyebrow": {
+                "offered": [
+                  "home-top-banner-eyebrow-1",
+                  "home-top-banner-eyebrow-2",
+                  "home-top-banner-eyebrow-3"
+                ],
+                "show": "home-top-banner-eyebrow-1",
+                "reason": "provider choice"
+              },
+              "headline": {
+                "offered": [
+                  "home-top-banner-headline-1",
+                  "home-top-banner-headline-2",
+                  "home-top-banner-headline-3"
+                ],
+                "show": "home-top-banner-headline-1",
+                "reason": "provider choice"
+              },
+              "body": {
+                "offered": [
+                  "home-top-banner-body-1",
+                  "home-top-banner-body-2",
+                  "home-top-banner-body-3"
+                ],
+                "show": "home-top-banner-body-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-products": {
+            "offered": [
+              "home-featured-shelf"
+            ],
+            "show": "home-featured-shelf",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-featured-products-title-1",
+                  "home-featured-products-title-2",
+                  "home-featured-products-title-3"
+                ],
+                "show": "home-featured-products-title-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "service-promises": {
+            "offered": [],
+            "show": "home-service-promises",
+            "reason": "default: no eligible option"
+          },
+          "category-entry": {
+            "offered": [
+              "home-category-grid"
+            ],
+            "show": "home-category-grid",
+            "copy": {
+              "title": {
+                "offered": [
+                  "home-category-entry-title-1",
+                  "home-category-entry-title-2",
+                  "home-category-entry-title-3"
+                ],
+                "show": "home-category-entry-title-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "top-banner",
+          "featured-products",
+          "service-promises",
+          "category-entry"
+        ]
+      }
+    },
+    "category-listing": {
+      "reordering": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-filtered-shelf"
+            ],
+            "show": "category-filtered-shelf",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-message": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "featured-message"
+        ]
+      },
+      "specifying": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-filtered-shelf"
+            ],
+            "show": "category-filtered-shelf",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-message": {
+            "offered": [
+              "category-specify-message"
+            ],
+            "show": "category-specify-message",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "featured-message"
+        ]
+      },
+      "first-order": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-filtered-shelf"
+            ],
+            "show": "category-filtered-shelf",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-message": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "featured-message"
+        ]
+      },
+      "stocking-up": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-filtered-shelf"
+            ],
+            "show": "category-filtered-shelf",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-message": {
+            "offered": [
+              "category-stock-message"
+            ],
+            "show": "category-stock-message",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "featured-message"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "category-header": {
+            "offered": [],
+            "show": "category-header",
+            "reason": "default: no eligible option"
+          },
+          "product-grid": {
+            "offered": [
+              "category-filtered-shelf"
+            ],
+            "show": "category-filtered-shelf",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "featured-message": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          }
+        },
+        "order": [
+          "category-header",
+          "product-grid",
+          "featured-message"
+        ]
+      }
+    },
+    "product-detail": {
+      "reordering": {
+        "zones": {
+          "featured-message": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-shelf"
+            ],
+            "show": "product-related-shelf",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-1",
+                  "product-detail-related-products-heading-2",
+                  "product-detail-related-products-heading-3"
+                ],
+                "show": "product-detail-related-products-heading-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "featured-message",
+          "related-products"
+        ]
+      },
+      "specifying": {
+        "zones": {
+          "featured-message": {
+            "offered": [
+              "product-compare-message"
+            ],
+            "show": "product-compare-message",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-shelf"
+            ],
+            "show": "product-related-shelf",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-1",
+                  "product-detail-related-products-heading-2",
+                  "product-detail-related-products-heading-3"
+                ],
+                "show": "product-detail-related-products-heading-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "featured-message",
+          "related-products"
+        ]
+      },
+      "first-order": {
+        "zones": {
+          "featured-message": {
+            "offered": [
+              "product-first-order-message"
+            ],
+            "show": "product-first-order-message",
+            "pinned": true,
+            "reason": "pinned"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-shelf"
+            ],
+            "show": "product-related-shelf",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-1",
+                  "product-detail-related-products-heading-2",
+                  "product-detail-related-products-heading-3"
+                ],
+                "show": "product-detail-related-products-heading-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "featured-message",
+          "related-products"
+        ]
+      },
+      "stocking-up": {
+        "zones": {
+          "featured-message": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-shelf"
+            ],
+            "show": "product-related-shelf",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-1",
+                  "product-detail-related-products-heading-2",
+                  "product-detail-related-products-heading-3"
+                ],
+                "show": "product-detail-related-products-heading-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "featured-message",
+          "related-products"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "featured-message": {
+            "offered": [],
+            "show": "none",
+            "reason": "default: no eligible option"
+          },
+          "related-products": {
+            "offered": [
+              "product-related-shelf"
+            ],
+            "show": "product-related-shelf",
+            "copy": {
+              "heading": {
+                "offered": [
+                  "product-detail-related-products-heading-1",
+                  "product-detail-related-products-heading-2",
+                  "product-detail-related-products-heading-3"
+                ],
+                "show": "product-detail-related-products-heading-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "featured-message",
+          "related-products"
+        ]
+      }
+    },
+    "search": {
+      "reordering": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-reorder-guidance"
+            ],
+            "show": "search-reorder-guidance",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        }
+      },
+      "specifying": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-specify-guidance"
+            ],
+            "show": "search-specify-guidance",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        }
+      },
+      "first-order": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-first-order-guidance"
+            ],
+            "show": "search-first-order-guidance",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        }
+      },
+      "stocking-up": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-stock-guidance"
+            ],
+            "show": "search-stock-guidance",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        }
+      },
+      "unclear": {
+        "zones": {
+          "search-guidance": {
+            "offered": [
+              "search-unclear-guidance"
+            ],
+            "show": "search-unclear-guidance",
+            "pinned": true,
+            "reason": "pinned"
+          }
+        }
+      }
+    },
+    "quick-order": {
+      "reordering": {
+        "zones": {
+          "order-list": {
+            "offered": [
+              "quick-order-known-skus"
+            ],
+            "show": "quick-order-known-skus",
+            "copy": {
+              "title": {
+                "offered": [
+                  "quick-order-order-list-title-1",
+                  "quick-order-order-list-title-2",
+                  "quick-order-order-list-title-3"
+                ],
+                "show": "quick-order-order-list-title-2",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "order-list"
+        ]
+      },
+      "specifying": {
+        "zones": {
+          "order-list": {
+            "offered": [
+              "quick-order-known-skus"
+            ],
+            "show": "quick-order-known-skus",
+            "copy": {
+              "title": {
+                "offered": [
+                  "quick-order-order-list-title-1",
+                  "quick-order-order-list-title-2",
+                  "quick-order-order-list-title-3"
+                ],
+                "show": "quick-order-order-list-title-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "order-list"
+        ]
+      },
+      "first-order": {
+        "zones": {
+          "order-list": {
+            "offered": [
+              "quick-order-known-skus"
+            ],
+            "show": "quick-order-known-skus",
+            "copy": {
+              "title": {
+                "offered": [
+                  "quick-order-order-list-title-1",
+                  "quick-order-order-list-title-2",
+                  "quick-order-order-list-title-3"
+                ],
+                "show": "quick-order-order-list-title-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "order-list"
+        ]
+      },
+      "stocking-up": {
+        "zones": {
+          "order-list": {
+            "offered": [
+              "quick-order-bulk-list"
+            ],
+            "show": "quick-order-bulk-list",
+            "copy": {
+              "title": {
+                "offered": [
+                  "quick-order-order-list-title-1",
+                  "quick-order-order-list-title-2",
+                  "quick-order-order-list-title-3"
+                ],
+                "show": "quick-order-order-list-title-3",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "order-list"
+        ]
+      },
+      "unclear": {
+        "zones": {
+          "order-list": {
+            "offered": [
+              "quick-order-known-skus"
+            ],
+            "show": "quick-order-known-skus",
+            "copy": {
+              "title": {
+                "offered": [
+                  "quick-order-order-list-title-1",
+                  "quick-order-order-list-title-2",
+                  "quick-order-order-list-title-3"
+                ],
+                "show": "quick-order-order-list-title-1",
+                "reason": "provider choice"
+              }
+            },
+            "pinned": true,
+            "reason": "pinned"
+          }
+        },
+        "order": [
+          "order-list"
+        ]
+      }
+    }
+  },
+  "productOrder": {},
+  "zoneTests": [],
+  "contentHash": "ee5b9f0d6e390f105d13ac61e5d285726987f71f9f5f2147894dbe6a5aa2ef66",
+  "validation": {
+    "structural": {
+      "passedAt": "2026-10-01",
+      "reportRef": "clients/openhour/reports/openhour-draft-2/structural.json"
+    },
+    "rendered": null
+  }
+}

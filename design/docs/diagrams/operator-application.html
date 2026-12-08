@@ -1,0 +1,911 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aisles — application journeys and states</title>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f5f5;color:#2d3142;font:16px/1.6 Geist,system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:48px 32px 80px}h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.15}h1{font-size:48px;max-width:820px;margin:16px 0}h2{font-size:32px;margin:0 0 12px}h3{font-size:20px}p{max-width:860px}a{color:#2e5aa8;text-underline-offset:3px}.eyebrow,.meta{font-size:12px;letter-spacing:.08em;color:#4f5d75}.eyebrow{text-transform:uppercase}.notice{border-left:4px solid #eb6c36;padding-left:20px}.nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding:20px 0;border-block:1px solid #ccd0d6}.nav a{white-space:nowrap}.diagram{padding:44px 0;border-bottom:1px solid #ccd0d6;scroll-margin:24px}.scroll{overflow:auto}svg{display:block;min-width:900px;width:100%;font-family:Geist,system-ui,sans-serif}.caption{font-size:14px;color:#4f5d75}details{margin:20px 0}summary{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid #2e5aa8;outline-offset:4px}.map{display:grid;grid-template-columns:1fr 1fr;gap:16px}.map section{border:1px solid #adb4c0;padding:16px 24px;border-radius:8px}.map h3{margin:0 0 8px}.map p{margin:0}code{font-size:.9em}@media(max-width:650px){main{padding:24px 20px}h1{font-size:36px}.map{grid-template-columns:1fr}h2{font-size:28px}}@media print{nav{display:none}.diagram{break-inside:avoid}body{background:white}main{max-width:none;padding:0}svg{min-width:0}}</style>
+</head>
+<body>
+<main>
+<header>
+<p class="eyebrow">Aisles · proposed application definition · ADR-0018</p>
+<h1>What people do, and what changes.</h1>
+<p>Review the operator application before choosing its screens. These diagrams connect each job to its actions, saved result and safe return.</p>
+<p class="notice">
+<strong>Proposed application, decided target rules.</strong> ADR-0018 owns O1–O8. No operator has been observed and no merchant interviewed. These are intended flows, not evidence of working console actions; missing services and future participant evidence remain explicit.</p>
+<p>
+<a href="../design/operator-application-definition.md">Definition index</a> · <a href="../design/operator-application-journeys.md">Full written journeys</a> · <a href="../design/operator-application-interactions.md">All interactions and states</a>
+</p>
+</header>
+<nav class="nav" aria-label="Diagram sections">
+<a href="#map">Application map</a>
+<a href="#program">Program and run</a>
+<a href="#publish">Draft and publication</a>
+<a href="#copy">Copy approval</a>
+<a href="#test">Zone test</a>
+<a href="#J01">J01</a>
+<a href="#J02">J02</a>
+<a href="#J03">J03</a>
+<a href="#J04">J04</a>
+<a href="#J05">J05</a>
+<a href="#J06">J06</a>
+<a href="#J07">J07</a>
+<a href="#J08">J08</a>
+<a href="#J09">J09</a>
+<a href="#J10">J10</a>
+<a href="#J11">J11</a>
+<a href="#J12">J12</a>
+</nav>
+<section id="map" class="diagram">
+<p class="eyebrow">Application map · scope, not a selected menu</p>
+<h2>Every action stays inside one store.</h2>
+<p>P21 resolves identity and recovery. P01 lists only memberships. P02 is the accepted store-home IA baseline; P03 program control remains reachable while inspecting that store. P22 stays in the inventory as a deferred access-support route, not a first-version membership editor.</p>
+<div class="map">
+<section>
+<h3>Changes</h3>
+<p>P04 Changes → P05 Draft review → P07 Preview. P06 Version history offers rollback.</p>
+</section>
+<section>
+<h3>Sections and meanings</h3>
+<p>P08 Sections → P09 Section detail. P10 Test definition → P11 Test run. P12 Shopper meanings.</p>
+</section>
+<section>
+<h3>Copy approval</h3>
+<p>P13 Copy queue → P14 Exact copy, slot, policies and review-by date.</p>
+</section>
+<section>
+<h3>Runs and evidence</h3>
+<p>P15 Runs → P16 Run detail → P17 Report. P18 Sessions → P19 Trace. P20 Activity.</p>
+</section>
+</div>
+<p class="caption">Grouping is for coverage. The owner adopted the store-home navigation baseline; visual concepts remain unselected. Storefront shopping, developer provisioning and general agency administration are outside this application inventory.</p>
+</section>
+<section class="diagram" id="program">
+<p class="eyebrow">State relationship · proposed target and source limits</p>
+<h2>Off is not the end of a run.</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 512" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="program-title program-desc">
+<title id="program-title">Program permission and the measured run</title>
+<desc id="program-desc">Program off preserves the run. After merchant off, merchant approval is required before activation. Explicit stop and close each abort active zone tests and remove their references; close also requires a saved final report reviewed by the principal.</desc>
+<defs>
+<marker id="program-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="program-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="program-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">Program state · Program permission and the measured run</text>
+<text x="432" y="56" font-size="12" fill="#4f5d75">I28 · stop while off</text>
+<text x="328" y="424" font-size="12" fill="#4f5d75">I27 · close while off; saved report required</text>
+<g fill="none" stroke="#4f5d75" marker-end="url(#program-arrow)">
+<path d="M432 252 H256"/>
+<path d="M256 292 H432"/>
+<path d="M656 248 H728 Q736 248 736 240 V128 Q736 120 744 120 H824"/>
+<path d="M656 280 H752 Q760 280 760 288 V400 Q760 408 768 408 H824"/>
+<path d="M144 224 V64 H936 V80"/>
+<path d="M144 312 V432 H824"/>
+</g>
+<g fill="#f5f5f5">
+<rect x="280" y="224" width="128" height="20"/>
+<rect x="272" y="304" width="144" height="20"/>
+<rect x="568" y="168" width="160" height="24"/>
+<rect x="584" y="348" width="168" height="24"/>
+</g>
+<g font-size="12" fill="#4f5d75">
+<text x="344" y="240" text-anchor="middle">I22 · program off</text>
+<text x="344" y="320" text-anchor="middle">I23 · approval check</text>
+<text x="568" y="184">I28 · stop + test cleanup</text>
+<text x="576" y="364">I27 · saved report + close</text>
+</g>
+<g fill="#fff" stroke="#4f5d75">
+<rect x="32" y="224" width="224" height="88" rx="8"/>
+<rect x="432" y="224" width="224" height="88" rx="8"/>
+<rect x="824" y="80" width="224" height="88" rx="8"/>
+<rect x="824" y="368" width="224" height="88" rx="8"/>
+</g>
+<g text-anchor="middle" fill="#2d3142" font-size="16" font-weight="600">
+<text x="144" y="256">Program off</text>
+<text x="544" y="256">Program on</text>
+<text x="936" y="112">Run aborted</text>
+<text x="936" y="400">Run read</text>
+</g>
+<g text-anchor="middle" fill="#4f5d75" font-size="12">
+<text x="144" y="280">Run still running</text>
+<text x="544" y="280">Run running</text>
+<text x="936" y="136">Program off</text>
+<text x="936" y="424">Tests cleaned; program off</text>
+</g>
+<text x="32" y="464" font-size="12" fill="#4f5d75">O1.2: merchant off requires merchant approval before any on or new launch.</text>
+<text x="32" y="488" font-size="12" fill="#4f5d75">Stop and close abort active tests and remove references. Full service wiring remains incomplete; local repairs have separate evidence.</text>
+</svg>
+</div>
+<p>I23 resumes only with an existing run and any required merchant approval. Ended zone tests never resume. I28 and I27 are P-only coordinated target operations: each aborts still-running tests, removes active references, preserves terminal tests, turns the program off and clears the run pointer. I27 also requires P to review an immutable saved final report; an honest no-estimate report may qualify, but absence may not. Current code implements neither cleanup nor the report gate. Manual off-and-verify is an interim limitation, not the target flow.</p>
+</section>
+<section class="diagram" id="publish">
+<p class="eyebrow">State relationship · proposed target and source limits</p>
+<h2>Review does not make a version live.</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 240" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="publish-title publish-desc">
+<title id="publish-title">Review does not make a version live.</title>
+<desc id="publish-desc">A draft is validated and reviewed before a publish attempt. A published object and a live pointer are distinct.</desc>
+<defs>
+<marker id="publish-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="publish-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="publish-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">Publish state · Review does not make a version live.</text>
+<path d="M256 112 H296" stroke="#4f5d75" fill="none" marker-end="url(#publish-arrow)"/>
+<rect x="256" y="84" width="40" height="20" fill="#f5f5f5"/>
+<text x="276" y="100" text-anchor="middle" font-size="12" fill="#4f5d75">I06</text>
+<path d="M520 112 H560" stroke="#4f5d75" fill="none" marker-end="url(#publish-arrow)"/>
+<rect x="520" y="84" width="40" height="20" fill="#f5f5f5"/>
+<text x="540" y="100" text-anchor="middle" font-size="12" fill="#4f5d75">I07</text>
+<path d="M784 112 H824" stroke="#4f5d75" fill="none" marker-end="url(#publish-arrow)"/>
+<rect x="784" y="84" width="40" height="20" fill="#f5f5f5"/>
+<text x="804" y="100" text-anchor="middle" font-size="12" fill="#4f5d75">LIVE</text>
+<rect x="32" y="72" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Draft exists</text>
+<text x="144" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Review / checks missing</text>
+<rect x="296" y="72" width="224" height="80" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="408" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Publishable draft</text>
+<text x="408" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Review + rendered checks</text>
+<rect x="560" y="72" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Published object</text>
+<text x="672" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">May not be live</text>
+<rect x="824" y="72" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Live pointer</text>
+<text x="936" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Names exact version</text>
+<text x="32" y="208" font-size="12" fill="#4f5d75">Read the boundary note below before treating any arrow as an implemented transition.</text>
+</svg>
+</div>
+<p>Collapsed prerequisites: structural validation, same-store identity and active-test compatibility. R2/KV writes can succeed before pointer refusal. First publication without a run leaves the program off and shoppers on the default experience; J09 is a separate principal launch decision. I08 rollback selects an earlier published version and ends tests; it does not undo publication history.</p>
+</section>
+<section class="diagram" id="copy">
+<p class="eyebrow">State relationship · proposed target and source limits</p>
+<h2>Approval, expiry and publication are separate.</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 240" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="copy-title copy-desc">
+<title id="copy-title">Approval, expiry and publication are separate.</title>
+<desc id="copy-desc">Draft copy can be approved with policy dependencies and a UTC calendar review-by date. It remains valid through that date and expires at the start of the next UTC date unless a dependency changes first.</desc>
+<defs>
+<marker id="copy-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="copy-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="copy-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">Copy state · Approval, expiry and publication are separate.</text>
+<path d="M256 112 H296" stroke="#4f5d75" fill="none" marker-end="url(#copy-arrow)"/>
+<rect x="256" y="84" width="40" height="20" fill="#f5f5f5"/>
+<text x="276" y="100" text-anchor="middle" font-size="12" fill="#4f5d75">I19</text>
+<path d="M520 112 H560" stroke="#4f5d75" fill="none" marker-end="url(#copy-arrow)"/>
+<rect x="520" y="84" width="40" height="20" fill="#f5f5f5"/>
+<text x="540" y="100" text-anchor="middle" font-size="12" fill="#4f5d75">I21</text>
+<path d="M784 112 H824" stroke="#4f5d75" fill="none" marker-end="url(#copy-arrow)"/>
+<rect x="784" y="84" width="40" height="20" fill="#f5f5f5"/>
+<text x="804" y="100" text-anchor="middle" font-size="12" fill="#4f5d75">APPLY</text>
+<rect x="32" y="72" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Copy draft</text>
+<text x="144" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Exact text and slot</text>
+<rect x="296" y="72" width="224" height="80" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="408" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Approved copy</text>
+<text x="408" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Valid through UTC reviewBy</text>
+<rect x="560" y="72" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Expired copy</text>
+<text x="672" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Next UTC day or policy change</text>
+<rect x="824" y="72" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="104" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Recompute / default</text>
+<text x="936" y="128" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">New generation required</text>
+<text x="32" y="208" font-size="12" fill="#4f5d75">Read the boundary note below before treating any arrow as an implemented transition.</text>
+</svg>
+</div>
+<p>I20 rejection is a separate terminal outcome for that proposed text. Retired copy is also ineligible. This overview collapses rejected and retired branches; the full inventory preserves them. Approval never publishes a table. Current structural and runtime checks disagree on the same-day boundary, so the decided UTC rule is not yet implemented consistently.</p>
+</section>
+<section class="diagram" id="test">
+<p class="eyebrow">State relationship · proposed target and source limits</p>
+<h2>A terminal test status is not a result.</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 408" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="test-title test-desc">
+<title id="test-title">A terminal test status is not a result.</title>
+<desc id="test-desc">The running test has two separate stop paths. Before the horizon it becomes aborted, a terminal path with no causal result. At or after the horizon it receives read status, which permits inspecting a separately stored result that may still be absent.</desc>
+<defs>
+<marker id="test-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">Test state · A terminal test status is not a result.</text>
+<path d="M256 196 H296" stroke="#4f5d75" fill="none"  marker-end="url(#test-arrow)"/>
+<text x="265" y="184" font-size="12" fill="#4f5d75">I14</text>
+<path d="M520 196 H540 V92 H560" stroke="#4f5d75" fill="none"  marker-end="url(#test-arrow)"/>
+<text x="557" y="40" font-size="12" fill="#4f5d75">I15: before horizon</text>
+<path d="M540 196 V300 H560" stroke="#4f5d75" fill="none"  marker-end="url(#test-arrow)"/>
+<text x="557" y="368" font-size="12" fill="#4f5d75">I15: horizon reached</text>
+<path d="M784 300 H824" stroke="#4f5d75" fill="none"  marker-end="url(#test-arrow)"/>
+<rect x="32" y="156" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="188" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Reviewed definition</text>
+<text x="144" y="212" text-anchor="middle" font-size="12" fill="#4f5d75">Published arms + hashes</text>
+<rect x="296" y="156" width="224" height="80" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="408" y="188" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Running test</text>
+<text x="408" y="212" text-anchor="middle" font-size="12" fill="#4f5d75">Own check; unique ID</text>
+<rect x="560" y="52" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="84" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Aborted</text>
+<text x="672" y="108" text-anchor="middle" font-size="12" fill="#4f5d75">Terminal; no causal result</text>
+<rect x="560" y="260" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="292" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read status</text>
+<text x="672" y="316" text-anchor="middle" font-size="12" fill="#4f5d75">Status alone is not evidence</text>
+<rect x="824" y="260" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="292" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Inspect stored result</text>
+<text x="936" y="316" text-anchor="middle" font-size="12" fill="#4f5d75">May be absent; no invented winner</text>
+</svg>
+</div>
+<p>Before horizon, stop aborts. At or after horizon, current code marks read. Program off, zone off and rollback abort active tests. ADR-0018 O4 also requires stop and close of a program run to abort every running test and remove active references in one coordinated operation; current program-end code does not. Start and result services remain missing.</p>
+</section>
+<section class="diagram" id="J01">
+<p class="eyebrow">J01 · proposed · Operator, merchant or principal</p>
+<h2>Enter and switch stores</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J01-title J01-desc">
+<title id="J01-title">Enter and switch stores</title>
+<desc id="J01-desc">Proposed journey: Resolve identity; Choose a membership; Load the chosen store; Work in that store. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J01-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J01-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J01-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J01 · Enter and switch stores</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J01-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J01-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J01-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J01-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Resolve identity</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P21 · I01</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Choose a membership</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P01 · I02</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Load the chosen store</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P02 · I03</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Work in that store</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Cancel old confirmations</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Revoked access clears restricted content. A store change cancels pending actions; it never carries a confirmation to a different store.</p>
+<p>
+<strong>Boundary.</strong> Sign-in, return-path and session behavior need explicit production proof.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J01 journey and I-identified interactions retain their exact behavior.</p>
+</section>
+<section class="diagram" id="J02">
+<p class="eyebrow">J02 · proposed · Operator or principal</p>
+<h2>Review and publish</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J02-title J02-desc">
+<title id="J02-title">Review and publish</title>
+<desc id="J02-desc">Proposed journey: Open the exact draft; Preview and return; Review, then publish; Check the live pointer. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J02-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J02-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J02-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J02 · Review and publish</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J02-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J02-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J02-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J02-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Open the exact draft</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P04–P05 · I04</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Preview and return</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P07 · I05</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Review, then publish</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I06 → I07</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check the live pointer</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P02 · I03</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> A missing review, validation, permission or test-compatibility check blocks publication. Unknown outcome means check current state before retry.</p>
+<p>
+<strong>Boundary.</strong> Review persistence and authenticated writes remain open. A published object can exist without becoming live. First publication with no run selects a version but leaves the program off; hand the principal to J09. Publication never launches a run automatically.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J02 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J03">
+<p class="eyebrow">J03 · proposed · Operator or principal</p>
+<h2>Restore a published version</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J03-title J03-desc">
+<title id="J03-title">Restore a published version</title>
+<desc id="J03-desc">Proposed journey: Find prior publication; Inspect exact version; Confirm rollback; Check pointer and tests. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J03-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J03-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J03-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J03 · Restore a published version</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J03-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J03-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J03-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J03-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Find prior publication</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P06 · I31</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Inspect exact version</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P07 · I05</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Confirm rollback</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I08 · tests will end</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check pointer and tests</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P02 / P11 · I03</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Only a previously published version in the same store qualifies. Refusal preserves the current view; a timeout is not proof of failure.</p>
+<p>
+<strong>Boundary.</strong> Rollback ends zone tests. Restoring a version cannot revive them.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J03 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J04">
+<p class="eyebrow">J04 · proposed surface · M/O/P zone controls decided</p>
+<h2>Respond to a suspect section</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 392" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J04-title J04-desc">
+<title id="J04-title">Respond to a suspect section</title>
+<desc id="J04-desc">Proposed journey: Inspect section evidence; Choose a bounded action; Switch or propose, or inspect and stop a test; Check the result. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J04-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J04-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J04-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J04 · Respond to a suspect section</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J04-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J04-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J04-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J04-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Inspect section evidence</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P08–P09</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Choose a bounded action</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">M/O/P I09/I10; O/P I11</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Switch or propose</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">New freedom needs I12</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check the result</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Pointer, proposal or test</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+<path d="M408 152 V224" stroke="#4f5d75" fill="none" marker-end="url(#J04-arrow)"/>
+<path d="M408 296 V352 H936 V152" stroke="#4f5d75" fill="none" marker-end="url(#J04-arrow)"/>
+<rect x="296" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Inspect or stop test</text>
+<text x="408" y="280" text-anchor="middle" font-size="12" fill="#4f5d75">J06 · I15; result may be absent</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Delivery diagnostics do not prove harm or a winner. Invalid zone identity blocks a write. An expanded freedom map needs merchant approval and a new version.</p>
+<p>
+<strong>Boundary.</strong> Merchant zone off creates a merchant restoration hold for that store/zone/off action; program and zone holds are independent. Valid-zone enforcement, hold storage, test start and result storage remain service gaps. Proposing more freedom does not activate it.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J04 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J05">
+<p class="eyebrow">J05 · proposed · Authorized operator, merchant or principal; merchant approval decided in O1.2</p>
+<h2>Turn the program off and resume</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J05-title J05-desc">
+<title id="J05-title">Turn the program off and resume</title>
+<desc id="J05-desc">Proposed journey: Identify the store; Read the consequence; Request program off; Check receipt and coverage. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J05-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J05-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J05-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J05 · Turn the program off and resume</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J05-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J05-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J05-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J05-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Identify the store</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Any store surface</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read the consequence</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P03 · known tests or unknown</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Request program off</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I22</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check receipt and coverage</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I03 · observation separate</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> A stale or failed pointer read does not prevent the initial emergency-off request with verified current authority. Revoked or unverified authority always refuses it. No receipt means outcome unknown. Resume uses I23 only with a surviving run and current merchant approval when required; ended tests stay ended.</p>
+<p>
+<strong>Boundary.</strong> Program off preserves the program run and aborts zone tests. One storefront observation proves only its named coverage.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J05 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+<h3>Merchant approval controls the return to on</h3>
+<div class="scroll">
+<svg viewBox="0 0 1080 380" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J05-resume-title J05-resume-desc">
+<title id="J05-resume-title">J05: merchant approval before program resume</title>
+<desc id="J05-resume-desc">While the program is off, check whether merchant approval is required. If required, a merchant must approve this store and off action. Without approval stay off. An authorized actor can resume only with an active run and current approval where required. A new launch cannot bypass merchant approval.</desc>
+<defs>
+<marker id="J05-resume-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="24" font-size="12" fill="#4f5d75">J05 · RESUME AFTER OFF · O1.2 DECIDED; SERVICE NOT IMPLEMENTED</text>
+<g stroke="#4f5d75" fill="none" marker-end="url(#J05-resume-arrow)">
+<path d="M256 112 H320"/>
+<path d="M560 112 H824"/>
+<path d="M440 180 V240"/>
+<path d="M560 280 H928 Q936 280 936 272 V148"/>
+</g>
+<g fill="#f5f5f5">
+<rect x="648" y="80" width="80" height="24"/>
+<rect x="452" y="194" width="84" height="22"/>
+<rect x="640" y="248" width="172" height="24"/>
+</g>
+<g fill="#4f5d75" font-size="12">
+<text x="664" y="96">No</text>
+<text x="464" y="210">Yes</text>
+<text x="648" y="264">Current approval</text>
+</g>
+<rect x="32" y="76" width="224" height="72" rx="20" fill="#fff" stroke="#4f5d75"/>
+<polygon points="320,112 440,44 560,112 440,180" fill="#fff3ed" stroke="#eb6c36"/>
+<rect x="320" y="240" width="240" height="76" rx="8" fill="#fff" stroke="#4f5d75"/>
+<rect x="824" y="76" width="224" height="72" rx="20" fill="#fff" stroke="#4f5d75"/>
+<g text-anchor="middle" fill="#2d3142" font-size="16" font-weight="600">
+<text x="144" y="104">Program is off</text>
+<text x="440" y="104">Merchant approval</text>
+<text x="440" y="128">required?</text>
+<text x="440" y="268">Merchant approves</text>
+<text x="936" y="104">Resume under I23</text>
+</g>
+<g text-anchor="middle" fill="#4f5d75" font-size="12">
+<text x="144" y="128">Read current off/approval state</text>
+<text x="440" y="292">This store and off action</text>
+<text x="936" y="128">Program hold clear; zone holds remain</text>
+</g>
+<text x="32" y="344" font-size="12" fill="#4f5d75">Without required approval, or if its state is unknown, stay off. Approval alone does not turn the program on.</text>
+<text x="32" y="368" font-size="12" fill="#4f5d75">Recheck authority and current state before activation. A new launch cannot bypass merchant approval.</text>
+</svg>
+</div>
+<p class="caption">This detail adds the O1.2 approval handoff. It does not add a new route or require a separate approval screen. A merchant may approve and resume together; separate approval leaves the program off. Off-command failure and observation remain in the overview above.</p>
+</section>
+<section class="diagram" id="J06">
+<p class="eyebrow">J06 · proposed · Operator or principal</p>
+<h2>Define and run a zone test</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J06-title J06-desc">
+<title id="J06-title">Define and run a zone test</title>
+<desc id="J06-desc">Proposed journey: Define bounded arms; Review a new version; Start eligible test; Read or stop the run. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J06-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J06-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J06-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J06 · Define and run a zone test</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J06-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J06-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J06-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J06-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Define bounded arms</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P10 · I13</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Review a new version</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I17 → I06 → I07</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Start eligible test</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I14 · check and hashes</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read or stop the run</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P11 · I15</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Start needs published matching arms, rendered hashes, its own sample check, a unique run ID and no other test on the page. An early stop has no causal read.</p>
+<p>
+<strong>Boundary.</strong> Start has no operator entrypoint yet. Terminal read status is separate from a computed result.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J06 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J07">
+<p class="eyebrow">J07 · proposed · Operator or principal</p>
+<h2>Change shopper meanings</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J07-title J07-desc">
+<title id="J07-title">Change shopper meanings</title>
+<desc id="J07-desc">Proposed journey: Explain a past session; Propose a meaning change; Compile and review; Check the new version. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J07-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J07-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J07-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J07 · Change shopper meanings</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J07-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J07-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J07-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J07-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Explain a past session</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P18–P19 · I29 / I30</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Propose a meaning change</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P12 · I16</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Compile and review</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I17 → I06 → I07</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check the new version</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Past traces stay unchanged</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> State-set or first-view signal changes require replay. Missing replay data or services blocks activation; a draft save never implies publication.</p>
+<p>
+<strong>Boundary.</strong> Configuration editing and activation remain service gaps.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J07 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J08">
+<p class="eyebrow">J08 · proposed · Operator or principal submits; merchant approves</p>
+<h2>Approve copy for a slot</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 376" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J08-title J08-desc">
+<title id="J08-title">Approve or reject copy for a slot</title>
+<desc id="J08-desc">Only approval I19 leads to eligible copy in a new checked version. Approval remains valid through its UTC review-by date and expires at the start of the next UTC date unless a dependency changes first. Rejection I20 ends at rejected, revise. Approval is not publication.</desc>
+<defs>
+<marker id="J08-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J08 · Approve or reject copy for a slot</text>
+<path d="M256 104 H296" stroke="#4f5d75" fill="none"  marker-end="url(#J08-arrow)"/>
+<path d="M520 104 H560" stroke="#4f5d75" fill="none"  marker-end="url(#J08-arrow)"/>
+<text x="527" y="90" font-size="12" fill="#4f5d75">I19</text>
+<path d="M784 104 H824" stroke="#4f5d75" fill="none"  marker-end="url(#J08-arrow)"/>
+<path d="M408 144 V256" stroke="#4f5d75" fill="none"  marker-end="url(#J08-arrow)"/>
+<text x="422" y="199" font-size="12" fill="#4f5d75">I20: reject</text>
+<path d="M672 144 V256" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J08-arrow)"/>
+<text x="686" y="199" font-size="12" fill="#4f5d75">UNKNOWN</text>
+<rect x="32" y="64" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read exact text and slot</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75">P13–P14 · I18</text>
+<rect x="296" y="64" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check policies and date</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75">UTC reviewBy · approve or reject</text>
+<rect x="560" y="64" width="224" height="80" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Use approved copy</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75">Valid through UTC reviewBy</text>
+<rect x="824" y="64" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Recheck after expiry</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75">I21 · next UTC day or dependency</text>
+<rect x="296" y="256" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="288" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Rejected; revise</text>
+<text x="408" y="312" text-anchor="middle" font-size="12" fill="#4f5d75">Ineligible; no route to publication</text>
+<rect x="560" y="256" width="224" height="80" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="288" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check saved status</text>
+<text x="672" y="312" text-anchor="middle" font-size="12" fill="#4f5d75">No invented approval or retry</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Rejecting or expiring copy makes it ineligible; it does not authorize replacement. Approving copy is not publication. The review-by field is a UTC calendar date, valid through that date.</p>
+<p>
+<strong>Boundary.</strong> Copy queue and approval persistence are not complete console services.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J08 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J09">
+<p class="eyebrow">J09 · proposed · Principal</p>
+<h2>Check and launch a program run</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J09-title J09-desc">
+<title id="J09-title">Check and launch a program run</title>
+<desc id="J09-desc">Proposed journey: Read sample-size options; Choose frozen settings; Confirm launch; Verify run and program. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J09-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J09-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J09-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J09 · Check and launch a program run</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J09-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J09-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J09-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J09-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read sample-size options</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P16 · I24</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Choose frozen settings</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Check stored and scoped</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Confirm launch</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I25 · validated prerequisites</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Verify run and program</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P16 / P02 · I03</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> A published table, active configuration, stored check and valid join/consent proof are prerequisites. An existing run blocks a new launch.</p>
+<p>
+<strong>Boundary.</strong> Current entrypoint trusts caller identity and supplied join flags; these are implementation gaps, not satisfied requirements.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J09 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J10">
+<p class="eyebrow">J10 · proposed surface · O/M/P read; P closes</p>
+<h2>Read the result and close a run</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J10-title J10-desc">
+<title id="J10-title">Read the result and close a run</title>
+<desc id="J10-desc">Proposed journey: Check the fixed horizon; Read a saved result; Decide whether to close; Check terminal state. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J10-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J10-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J10-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J10 · Read the result and close a run</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J10-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J10-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J10-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J10-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check the fixed horizon</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P16</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read a saved result</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P17 · I26</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">P reviews, then closes</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I27 · saved final report + cleanup</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check terminal state</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Run read; program off</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Date-ready does not mean estimable. A no-estimate result stays explicit. A result must not disappear because close fails; inspect partial status before retry.</p>
+<p>
+<strong>Boundary.</strong> Close requires an immutable saved final report reviewed by P. An honest no-estimate report may close; report absence may not. The coordinated target aborts and removes every still-running test while preserving terminal tests. Current code enforces neither the report gate nor this cleanup; manual off-and-verify is only an interim limitation.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J10 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J11">
+<p class="eyebrow">J11 · proposed · Principal</p>
+<h2>End a program run</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J11-title J11-desc">
+<title id="J11-title">End a program run</title>
+<desc id="J11-desc">Proposed journey: Identify the active run; Check tests and loss; Confirm explicit stop; Check run and pointer. Refusal or uncertainty stops the path and requires recovery.</desc>
+<defs>
+<marker id="J11-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J11-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J11-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J11 · End a program run</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J11-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J11-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J11-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J11-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Identify the active run</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P16</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check tests and loss</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Name every test and lost read</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Confirm stop + cleanup</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I28 · coordinated target</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check run and pointer</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">Aborted; program off</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> Cancel leaves the run untouched. Failure between status and pointer writes must show the disagreement and preserve the first terminal status and end time through every retry. The immutable launch record alone cannot establish current status.</p>
+<p>
+<strong>Boundary.</strong> Stopping is different from pausing the program. The target stop aborts every running test, removes active references, preserves terminal tests, aborts the run and turns the program off in one coordinated operation. Current code retains test references; manual off-and-verify is only a disclosed interim limitation.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J11 journey and I-identified interactions retain their exact behavior. At any step, revoked access clears restricted state and returns to P21; no new submission or retry is allowed. An already-sent write may require reconciliation by an authorized actor.</p>
+</section>
+<section class="diagram" id="J12">
+<p class="eyebrow">J12 · deferred membership UI · first-version support route</p>
+<h2>Request access support for one store</h2>
+<div class="scroll">
+<svg viewBox="0 0 1080 336" xmlns="http://www.w3.org/2000/svg" style="font-family:Geist,Arial,sans-serif" role="img" aria-labelledby="J12-title J12-desc">
+<title id="J12-title">Request access support for one store</title>
+<desc id="J12-desc">Deferred membership journey: Identify the store and access problem; read the scoped support handoff; do not claim a sent/saved request or membership change. Later controlled provisioning requires merchant authorization for merchant grants and protects the last principal.</desc>
+<defs>
+<marker id="J12-arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#4f5d75"/>
+</marker>
+<marker id="J12-arrow-accent" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#eb6c36"/>
+</marker>
+<marker id="J12-arrow-link" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto">
+<path d="M0 0 L8 4 L0 8 Z" fill="#2e5aa8"/>
+</marker>
+</defs>
+<rect width="100%" height="100%" fill="#f5f5f5"/>
+<text x="32" y="32" font-size="20" font-weight="600" fill="#2d3142">J12 · Request access support</text>
+<path d="M256 108 H296" stroke="#4f5d75" fill="none" marker-end="url(#J12-arrow)"/>
+<path d="M520 108 H560" stroke="#4f5d75" fill="none" marker-end="url(#J12-arrow)"/>
+<path d="M784 108 H824" stroke="#4f5d75" fill="none" marker-end="url(#J12-arrow)"/>
+<path d="M672 152 V224" stroke="#4f5d75" fill="none" stroke-dasharray="4,4" marker-end="url(#J12-arrow)"/>
+<rect x="688" y="172" width="176" height="24" fill="#f5f5f5"/>
+<text x="696" y="188" font-size="12" fill="#4f5d75">REFUSED / UNKNOWN</text>
+<rect x="32" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="144" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Identify access issue</text>
+<text x="144" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">P21 / deferred P22</text>
+<rect x="296" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="408" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Check support availability</text>
+<text x="408" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No self-service role mutation</text>
+<rect x="560" y="64" width="224" height="88" rx="8" fill="#fff3ed" stroke="#eb6c36"/>
+<text x="672" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Read support instructions</text>
+<text x="672" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No request sent or saved</text>
+<rect x="824" y="64" width="224" height="88" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="936" y="96" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Return to allowed access</text>
+<text x="936" y="120" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">I01 / I33 recovery</text>
+<rect x="560" y="224" width="224" height="72" rx="8" fill="#fff" stroke="#4f5d75"/>
+<text x="672" y="256" text-anchor="middle" font-size="16" fill="#2d3142" font-weight="600">Stop or check status</text>
+<text x="672" y="280" text-anchor="middle" font-size="12" fill="#4f5d75" font-weight="400">No invented success</text>
+</svg>
+</div>
+<p>
+<strong>Failure and return.</strong> No self-role change or self-removal. Denied or revoked authority clears restricted content; do not expose another store while explaining the denial.</p>
+<p>
+<strong>Boundary.</strong> Membership UI is deferred, not absent from the inventory. Any later provisioning must keep one role per person/store, require recorded merchant authorization for M grants, forbid agency self-approval and protect the last principal. Current database policy is not that complete workflow.</p>
+<p class="caption">Simplified to the main decision path. Prerequisite checks and repeated loading, denial, stale-state, cancellation and retry branches are consolidated here; the written J12 journey and I-identified interactions retain their exact behavior.</p>
+</section>
+<section class="diagram" id="provenance">
+<h2>What these diagrams preserve</h2>
+<p>All twelve journey IDs and all twenty-two logical surfaces are represented. Main actions, actor handoffs and result distinctions come from the application brief and the shared definition identifiers. The diagrams compress checks and failure branches; they do not replace the interaction inventory.</p>
+<p>ADR-0018 owns the adopted O1–O8 target. Missing services and future participant observations remain explicit. No invented figure or runtime receipt appears here. Synthetic scenario data remains in the separately labeled fixture. The copy, publication, program/run and test figures keep approval, delivery, measurement and terminal records separate.</p>
+<p class="caption">Format: self-contained static HTML with accessible inline SVG. Size: fit, 1080-wide diagrams. Detail: simplified journey overviews with full written references. Audience: owner, designer and implementer. Palette and type families follow the kit’s existing docs/diagrams/change-speeds.html. Offline system/Georgia fallbacks are deliberate; no external fonts or scripts are required. No shared Diagram Design profile was changed.</p>
+</section>
+</main>
+</body>
+</html>

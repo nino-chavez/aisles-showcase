@@ -1,0 +1,23 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	"name": "aisles-renderer-durable-runtime-fixture",
+	"main": "worker.ts",
+	"compatibility_date": "2026-09-27",
+	"compatibility_flags": ["nodejs_compat"],
+	"durable_objects": {
+		"bindings": [
+			{ "name": "RENDER_COORDINATOR", "class_name": "SyntheticRenderAttemptObject" },
+			{ "name": "PRODUCTION_RENDER_COORDINATOR", "class_name": "RenderAttemptObject" }
+		]
+	},
+	"r2_buckets": [
+		{ "binding": "RENDER_BUCKET", "bucket_name": "aisles-renderer-runtime-fixture" }
+	],
+	"workflows": [
+		{ "binding": "RENDER_WORKFLOW", "name": "aisles-renderer-runtime-fixture", "class_name": "SyntheticRendererWorkflow" }
+	],
+	"services": [
+		{ "binding": "RENDERER_PRIVATE", "service": "aisles-renderer-durable-runtime-fixture", "entrypoint": "SyntheticRendererEntrypoint" }
+	],
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["SyntheticRenderAttemptObject", "RenderAttemptObject"] }]
+}

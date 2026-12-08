@@ -1,0 +1,57 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { normalizeTrustedCopyImport } from '../copy-import.js';
+import { copyImportFixture } from './copy-import-fixture.js';
+import { createTestDatabase, type TestDatabase } from './testing.js';
+import { kibbleDeclaredFacts } from 'aisles-core/reference/kibble';
+
+const users={operator:'73000000-0000-4000-8000-000000000001',principal:'73000000-0000-4000-8000-000000000002',merchant:'73000000-0000-4000-8000-000000000003',support:'73000000-0000-4000-8000-000000000004',outsider:'73000000-0000-4000-8000-000000000005'} as const;
+const sessions=Object.fromEntries(Object.entries(users).map(([k,v])=>[k,v.replace('7300','7400')])) as Record<keyof typeof users,string>;
+const store='compile-store', other='compile-other'; let database:TestDatabase; let importId:string; let inputId:string; let submissionId:string;
+type Who=keyof typeof users;
+async function call(who:Who,name:string,args:unknown[]){const db=database.db;await db.exec('begin');try{await db.exec('set local role authenticated');await db.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:users[who],session_id:sessions[who],role:'authenticated'})]);const result=await db.query<Record<string,unknown>>(`select * from public.${name}(${args.map((_,i)=>`$${i+1}`).join(',')})`,args);await db.exec('commit');return result.rows;}catch(error){await db.exec('rollback');throw error;}}
+async function changed(sql:string,params:unknown[]=[]){const db=database.db;await db.exec('begin');try{await db.query(sql,params);await db.exec('set local role authenticated');await db.query("select set_config('request.jwt.claims',$1,true)",[JSON.stringify({sub:users.operator,session_id:sessions.operator,role:'authenticated'})]);return (await db.query<Record<string,unknown>>('select * from public.read_copy_compile_input($1,$2)',[store,inputId])).rows[0]!;}finally{await db.exec('rollback');}}
+
+beforeAll(async()=>{
+ database=await createTestDatabase(); const db=database.db; const importedSource=copyImportFixture(store); importedSource.declaredFacts=[...kibbleDeclaredFacts]; const normalized=await normalizeTrustedCopyImport(importedSource); const payload=JSON.parse(normalized.payloadJson);
+ await db.exec(`insert into auth.users(id) values ${Object.values(users).map(id=>`('${id}')`).join(',')}; insert into auth.sessions(id,user_id) values ${Object.entries(sessions).map(([k,id])=>`('${id}','${users[k as Who]}')`).join(',')}; insert into public.clients(id,name) values ('${store}','Synthetic compile store'),('${other}','Other'); insert into public.memberships(client_id,user_id,role) values ('${store}','${users.operator}','operator'),('${store}','${users.principal}','principal'),('${other}','${users.outsider}','operator');`);
+ await db.exec(`insert into private.merchant_people(person_id,affiliation_status,source_reference) values ('${users.merchant}','independent','synthetic'),('${users.support}','independent','synthetic'),('${users.principal}','agency','synthetic'); insert into private.merchant_person_accounts(user_id,person_id,source_reference) values ('${users.merchant}','${users.merchant}','synthetic'),('${users.support}','${users.support}','synthetic'),('${users.principal}','${users.principal}','synthetic'); insert into private.support_verifier_capabilities(user_id,source_reference) values ('${users.support}','synthetic');`);
+ await call('support','record_support_merchant_verification',[store,users.merchant,'synthetic evidence','verify']); await call('principal','bootstrap_verified_merchant',[store,users.merchant,null,'bootstrap']);
+ await db.query("insert into private.copy_import_authorizations(client_id,payload_hash,expected_import_id,source_reference,evidence_reference,reviewer_reference) values($1,$2,null,$3,$4,'synthetic reviewer')",[store,normalized.payloadHash,payload.sourceReference,payload.evidenceReference]);
+ await db.exec('create role pglite_copy_import login inherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls; grant anon, authenticated, aisles_copy_import to pglite_copy_import; grant usage on schema auth, private to pglite_copy_import; grant all privileges on all tables in schema auth, private to pglite_copy_import; grant all privileges on all sequences in schema private to pglite_copy_import;');
+ await db.query("insert into private.copy_import_bindings(connection_identity,role_oid,client_id,source_reference) select 'pglite_copy_import',oid,$1,$2 from pg_roles where rolname='pglite_copy_import'",[store,payload.sourceReference]);
+ await db.exec('set session authorization pglite_copy_import');
+ try { importId=String((await db.query<{import_id:string}>('select * from private.import_trusted_copy_context($1,$2,$3)',[normalized.requestId,normalized.expectedImportId,normalized.payloadJson])).rows[0]!.import_id); }
+ // PGlite does not restore the bootstrap session after SET SESSION AUTHORIZATION.
+ // These grants are only the test harness's administrative mutation surface;
+ // calls under authenticated/anon still exercise the production grants.
+ finally { await db.exec('reset session authorization'); }
+ const submitted=(await call('operator','submit_copy_for_approval',[store,'submit',0,copyImportFixture(store).variants[0]!]))[0]!; submissionId=String(submitted.submission_id); await call('merchant','decide_copy_approval',[store,submissionId,'approve',1,'approve','2999-01-01']);
+ const prepared=(await call('operator','prepare_copy_compile_input',[store,'prepare',importId]))[0]!; inputId=String(prepared.input_id);
+},30_000);
+afterAll(async()=>database?.db.close());
+
+describe('compile preparation PostgreSQL boundary',()=>{
+ it('stores an immutable Core-shaped snapshot and replays the exact actor request',async()=>{const [first]=await call('operator','read_copy_compile_input',[store,inputId]);expect(first).toMatchObject({client_id:store,source_import_id:importId,current:true,stale_reason:null});expect((first!.snapshot as any).copyVariants).toHaveLength(1);expect((first!.snapshot as any).declaredFacts).toEqual(kibbleDeclaredFacts);expect(JSON.parse((first!.snapshot as any).sourceInput.payloadJson).declaredFacts).toEqual(kibbleDeclaredFacts);expect(await call('operator','prepare_copy_compile_input',[store,'prepare',importId])).toEqual([first]);await expect(call('operator','prepare_copy_compile_input',[store,'prepare','75000000-0000-4000-8000-000000000099'])).rejects.toThrow(/replay conflict/);});
+ it('rejects malformed or duplicate facts in a direct reviewed SQL payload and refuses a changed unreviewed digest',async()=>{
+  const db=database.db; const [stored]=(await db.query<{payload_json:string}>('select payload_json from private.copy_import_requests where import_id=$1',[importId])).rows; const base=JSON.parse(stored!.payload_json);
+  const attempt=async(requestId:string,declaredFacts:unknown,authorize:boolean,extra:Record<string,unknown>={})=>{
+   const payload={...base,...extra,declaredFacts}; const payloadJson=JSON.stringify(payload);
+   if(authorize) { const [{digest}]=(await db.query<{digest:string}>("select encode(sha256(convert_to($1,'UTF8')),'hex') as digest",[payloadJson])).rows; await db.query("insert into private.copy_import_authorizations(client_id,payload_hash,expected_import_id,source_reference,evidence_reference,reviewer_reference) values($1,$2,$3,$4,$5,'direct SQL test')",[store,digest,importId,base.sourceReference,base.evidenceReference]); }
+   return db.query('select * from private.import_trusted_copy_context($1,$2,$3)',[requestId,importId,payloadJson]);
+  };
+  await expect(attempt('duplicate-facts',['result-count','result-count'],true)).rejects.toThrow(/duplicate declared facts/);
+  await expect(attempt('malformed-facts',['invented-fact'],true)).rejects.toThrow(/invalid declared facts/);
+  await expect(attempt('caller-availability',['result-count'],true,{available:true})).rejects.toThrow(/invalid trusted copy envelope/);
+  await expect(attempt('changed-facts',['result-count'],false)).rejects.toThrow(/separate reviewed digest authorization required/);
+ });
+ it('allows O/P and refuses merchant, anonymous authority, wrong store, expired session and direct DML',async()=>{expect((await call('principal','prepare_copy_compile_input',[store,'principal-prepare',importId]))[0]).toMatchObject({current:true});await expect(call('merchant','read_copy_compile_input',[store,inputId])).rejects.toThrow(/authority/);await expect(call('outsider','read_copy_compile_input',[store,inputId])).rejects.toThrow(/authority/);await expect(call('operator','read_copy_compile_input',[other,inputId])).rejects.toThrow(/authority/);await database.as({role:'anon'},db=>expect(db.query('select * from public.read_copy_compile_input($1,$2)',[store,inputId])).rejects.toThrow());await database.db.query("update auth.sessions set not_after=clock_timestamp()-interval '1 second' where id=$1",[sessions.operator]);await expect(call('operator','read_copy_compile_input',[store,inputId])).rejects.toThrow(/authority/);await database.db.query('update auth.sessions set not_after=null where id=$1',[sessions.operator]);await database.as({role:'authenticated',userId:users.operator,sessionId:sessions.operator},db=>expect(db.query('delete from private.copy_compile_inputs')).rejects.toThrow(/permission/));});
+ it('revalidates source head, context, validation, approval version and UTC expiry without mutating history',async()=>{
+  const head=await changed("with copied as (insert into private.copy_import_requests(import_id,client_id,request_id,expected_import_id,payload_hash,payload_json,source_manifest_version,source_config_version,source_manifest_hash,source_config_hash,connection_identity,role_oid,authorization_id,receipt) select $1,client_id,'new-head',import_id,payload_hash,payload_json,source_manifest_version,source_config_version,source_manifest_hash,source_config_hash,connection_identity,role_oid,authorization_id,receipt from private.copy_import_requests where import_id=$2 returning import_id) update private.copy_import_heads set import_id=(select import_id from copied) where client_id=$3",['75000000-0000-4000-8000-000000000002',importId,store]);expect(head).toMatchObject({current:false,stale_reason:'source_head_changed'});
+  const context=await changed("update private.copy_approval_contexts set policy_revisions='{\"tone\":\"r2\"}' where client_id=$1",[store]);expect(context).toMatchObject({current:false,stale_reason:'copy_evidence_changed'});
+  const validation=await changed('delete from private.copy_approval_validations where client_id=$1',[store]);expect(validation).toMatchObject({current:false,stale_reason:'copy_evidence_changed'});
+  const version=await changed('update private.copy_approval_submissions set state_version=state_version+1 where submission_id=$1',[submissionId]);expect(version).toMatchObject({current:false,stale_reason:'copy_evidence_changed'});
+  const expiry=await changed("update private.copy_approval_submissions set review_by='2000-01-01' where submission_id=$1",[submissionId]);expect(expiry).toMatchObject({current:false,stale_reason:'copy_evidence_changed'});
+  const facts=await changed("update private.copy_import_requests set payload_json=jsonb_set(payload_json::jsonb,'{declaredFacts}','[\"result-count\"]'::jsonb)::text where import_id=$1",[importId]);expect(facts).toMatchObject({current:false,stale_reason:'copy_evidence_changed'});
+  expect((await database.db.query('select count(*)::int as n from private.copy_compile_inputs where input_id=$1',[inputId])).rows[0]).toEqual({n:1});
+ });
+});

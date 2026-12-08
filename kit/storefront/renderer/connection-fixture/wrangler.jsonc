@@ -1,0 +1,12 @@
+{
+	"name": "aisles-disposable-renderer-connection-fixture",
+	"main": "worker.ts",
+	"compatibility_date": "2026-09-27",
+	"compatibility_flags": ["nodejs_compat"],
+	"durable_objects": { "bindings": [{ "name": "RENDER_ATTEMPT", "class_name": "ConnectedRenderAttemptObject" }] },
+	"r2_buckets": [{ "binding": "RENDER_BUCKET", "bucket_name": "aisles-disposable-renderer-connection-fixture" }],
+	"workflows": [{ "binding": "RENDER_WORKFLOW", "name": "aisles-disposable-renderer-connection-fixture", "class_name": "RendererWorkflow" }],
+	"services": [{ "binding": "RENDERER_PRIVATE", "service": "aisles-disposable-renderer-connection-fixture", "entrypoint": "RendererEntrypoint" }],
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["ConnectedRenderAttemptObject"] }],
+	"containers": [{ "name": "aisles-disposable-renderer-connection-fixture", "class_name": "ConnectedRenderAttemptObject", "scheduling_policy": "durable_object", "images": { "renderer": { "dockerfile": "../Dockerfile", "build_context": "../.." }, "rebound": { "dockerfile": "../Dockerfile", "build_context": "../.." } } }]
+}

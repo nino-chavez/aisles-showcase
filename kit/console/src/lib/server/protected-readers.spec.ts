@@ -1,0 +1,19 @@
+import {describe,it,expect,vi} from 'vitest';
+import type {SupabaseClient} from '@supabase/supabase-js';
+import {handleProtectedReader} from './protected-readers';
+const userId='10000000-0000-4000-8000-000000000001',sessionId='20000000-0000-4000-8000-000000000001';
+function fixture(){let live=true,role='operator';const rpc=vi.fn(async()=>({data:live?[{client_id:'store',user_id:userId,session_id:sessionId,role}]:[],error:null}));const supabase={auth:{getClaims:async()=>({data:{claims:{sub:userId,session_id:sessionId}},error:null})},rpc} as unknown as SupabaseClient;return {supabase,rpc,revoke:()=>live=false,role:(value:string)=>role=value};}
+const request=(query='')=>new Request(`https://console.example/api/stores/store/reader${query}`);
+const profile={ok:true,eligibility:'eligible',profile:{profileId:'profile',digest:'a'.repeat(64)}};
+const id='30000000-0000-4000-8000-000000000001';
+const entry={publicationId:id,action:'publish',targetPublicationId:null,appliedAt:'2026-10-06T00:00:00Z',source:{clientId:'store',compileJobId:id,tableVersion:'table',contentHash:'b'.repeat(64),sourceDigest:'c'.repeat(64),artifactKey:'clients/store/drafts/table.json',rawSourceSha256:'d'.repeat(64)},review:{reviewId:id,renderRequestId:id,evidenceDigest:'e'.repeat(64)}};
+describe('protected workflow selectors',()=>{
+ it('reads saved profile only under current operator authority before and after I/O',async()=>{const f=fixture();const reader={currentMeasurementInput:vi.fn(async()=>profile)};const response=await handleProtectedReader(request(),'store','currentMeasurementInput',f.supabase,reader);expect(response.status).toBe(200);expect(f.rpc).toHaveBeenCalledTimes(2);reader.currentMeasurementInput.mockImplementationOnce(async()=>{f.revoke();return profile;});expect((await handleProtectedReader(request(),'store','currentMeasurementInput',f.supabase,reader)).status).toBe(403);});
+ it('rejects caller identity injection, merchants and nonprincipal readiness before Core',async()=>{const f=fixture();const read=vi.fn(async()=>profile);const binding={currentMeasurementInput:read,protectedLaunchReadiness:read};expect((await handleProtectedReader(request('?profileId=injected'),'store','currentMeasurementInput',f.supabase,binding)).status).toBe(400);expect((await handleProtectedReader(request('?sampleCalculationRequestId=saved'),'store','protectedLaunchReadiness',f.supabase,binding)).status).toBe(403);f.role('merchant');expect((await handleProtectedReader(request(),'store','currentMeasurementInput',f.supabase,binding)).status).toBe(403);expect(read).not.toHaveBeenCalled();});
+ it('rejects malformed and foreign publication history and mismatched selection',async()=>{const f=fixture();const binding={publicationHistory:vi.fn(async()=>({ok:true,eligibility:'eligible',entries:[entry],selected:null,nextCursor:null}))};expect((await handleProtectedReader(request(),'store','publicationHistory',f.supabase,binding)).status).toBe(200);
+  binding.publicationHistory.mockResolvedValueOnce({ok:true,eligibility:'eligible',entries:[{...entry,source:{...entry.source,clientId:'other',artifactKey:'clients/other/drafts/table.json'}}],selected:null,nextCursor:null});expect((await handleProtectedReader(request(),'store','publicationHistory',f.supabase,binding)).status).toBe(503);
+  expect((await handleProtectedReader(request(`?selectedPublicationId=${id}`),'store','publicationHistory',f.supabase,binding)).status).toBe(503);
+  binding.publicationHistory.mockResolvedValueOnce({ok:true,eligibility:'eligible',entries:[entry,entry],selected:null,nextCursor:null});expect((await handleProtectedReader(request(),'store','publicationHistory',f.supabase,binding)).status).toBe(503);
+  expect((await handleProtectedReader(request('?cursor=1&cursor=2'),'store','publicationHistory',f.supabase,binding)).status).toBe(400);
+ });
+});

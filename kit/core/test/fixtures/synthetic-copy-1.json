@@ -1,0 +1,1606 @@
+{
+  "clientId": "kibble-and-co",
+  "approvedCopySet": "synthetic-copy-1",
+  "variants": [
+    {
+      "id": "home-hero-eyebrow-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "The brands on your shelf · kept in view",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-headline-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "The brands worth trusting, organized around your routine.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-body-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Harborhound, Meadowline Kitchen, Trailmark Gear, and Nestwell Home — organized around food, wellness, care, gear, and repeat-purchase routines.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-eyebrow-visit-fast-path",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "A clearer path through the catalog",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-headline-visit-fast-path",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Start with the shelf that fits this visit.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-body-visit-fast-path",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Explore current products across dog food, wellness, treats, care, gear, and bundles.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-eyebrow-compare-with-context",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Shop with the full shelf in view",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-headline-compare-with-context",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Compare what matters, then keep the routine moving.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-hero-body-compare-with-context",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Browse current catalog options across food, wellness, care, gear, and bundles.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-eyebrow-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Catalog",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-title-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "title"
+      },
+      "locale": "en-US",
+      "text": "Featured",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-browse-label-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "browse-label"
+      },
+      "locale": "en-US",
+      "text": "Browse Dog Food",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-eyebrow-visit-start",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "For this visit",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-title-visit-start",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "title"
+      },
+      "locale": "en-US",
+      "text": "A shelf to start with",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-browse-label-visit-start",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "browse-label"
+      },
+      "locale": "en-US",
+      "text": "Browse all dog food",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-eyebrow-compare-current",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Current catalog",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-title-compare-current",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "title"
+      },
+      "locale": "en-US",
+      "text": "Compare these first",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-featured-browse-label-compare-current",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "featured-products",
+        "slotId": "browse-label"
+      },
+      "locale": "en-US",
+      "text": "See the full dog food shelf",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-catalog-eyebrow-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "catalog-entry",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Browse",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-catalog-title-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "catalog-entry",
+        "slotId": "title"
+      },
+      "locale": "en-US",
+      "text": "Shop by category",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-catalog-eyebrow-routine-builder",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "catalog-entry",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "The routine",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-catalog-title-routine-builder",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "catalog-entry",
+        "slotId": "title"
+      },
+      "locale": "en-US",
+      "text": "Build out the rest of the routine",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-catalog-eyebrow-compare-categories",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "catalog-entry",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Browse",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "home-catalog-title-compare-categories",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "catalog-entry",
+        "slotId": "title"
+      },
+      "locale": "en-US",
+      "text": "Compare the catalog by category",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-related-heading-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "related-products",
+        "slotId": "heading"
+      },
+      "locale": "en-US",
+      "text": "You may also like",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-related-heading-continue-routine",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "related-products",
+        "slotId": "heading"
+      },
+      "locale": "en-US",
+      "text": "Continue the routine",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-related-heading-compare-related",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "related-products",
+        "slotId": "heading"
+      },
+      "locale": "en-US",
+      "text": "Compare related options",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-eyebrow-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "No matches",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-headline-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Nothing matched that search",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-body-merchant-baseline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Try a different keyword, or browse all categories.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-eyebrow-broaden-search",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Try a broader path",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-headline-broaden-search",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Search by routine instead.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-body-broaden-search",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Try food, wellness, treats, care, gear, or bundles to reopen the current catalog.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-eyebrow-category-recovery",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Keep browsing",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-headline-category-recovery",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "The catalog still has a way forward.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "search-empty-body-category-recovery",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "search",
+        "zoneId": "empty-state",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Start from a category, then narrow the shelf with another search.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "chrome-header-brand-name",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "fixed-chrome",
+        "slotId": "brand-name"
+      },
+      "locale": "en-US",
+      "text": "Kibble & Co.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "chrome-header-shop-label",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "fixed-chrome",
+        "slotId": "shop-label"
+      },
+      "locale": "en-US",
+      "text": "Shop",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "chrome-footer-tagline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "fixed-chrome",
+        "slotId": "tagline"
+      },
+      "locale": "en-US",
+      "text": "Thoughtful goods for everyday pet care.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "chrome-footer-group-label",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "fixed-chrome",
+        "slotId": "group-label"
+      },
+      "locale": "en-US",
+      "text": "Shop",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "chrome-footer-link-label",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "fixed-chrome",
+        "slotId": "link-label"
+      },
+      "locale": "en-US",
+      "text": "Browse categories",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "service-proof-delivery-title",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "service-proof",
+        "slotId": "delivery-title"
+      },
+      "locale": "en-US",
+      "text": "Delivery, clearly explained",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "service-proof-delivery-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "service-proof",
+        "slotId": "delivery-body"
+      },
+      "locale": "en-US",
+      "text": "Synthetic approved fixture copy for the delivery promise.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "service-proof-support-title",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "service-proof",
+        "slotId": "support-title"
+      },
+      "locale": "en-US",
+      "text": "Support when it matters",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "service-proof-support-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "service-proof",
+        "slotId": "support-body"
+      },
+      "locale": "en-US",
+      "text": "Synthetic approved fixture copy for the support promise.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "service-proof-selection-title",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "service-proof",
+        "slotId": "selection-title"
+      },
+      "locale": "en-US",
+      "text": "A considered selection",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "service-proof-selection-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "service-proof",
+        "slotId": "selection-body"
+      },
+      "locale": "en-US",
+      "text": "Synthetic approved fixture copy for the selection promise.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-header-eyebrow",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "category-header",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Category",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-header-title-prefix",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "category-header",
+        "slotId": "title-prefix"
+      },
+      "locale": "en-US",
+      "text": "Shop ",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-header-product-singular",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "category-header",
+        "slotId": "product-singular"
+      },
+      "locale": "en-US",
+      "text": "product",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-header-product-plural",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "category-header",
+        "slotId": "product-plural"
+      },
+      "locale": "en-US",
+      "text": "products",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-header-body-suffix",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "category-header",
+        "slotId": "body-suffix"
+      },
+      "locale": "en-US",
+      "text": " available now.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-marketing-routine-eyebrow",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "marketing-block",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Build the routine",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-marketing-routine-headline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "marketing-block",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Explore what comes next.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-marketing-routine-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "marketing-block",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Browse current food, wellness, care, and gear options from the merchant catalog.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-marketing-compare-eyebrow",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "marketing-block",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Compare the current shelf",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-marketing-compare-headline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "marketing-block",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Keep product facts in view.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "category-marketing-compare-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "category-listing",
+        "zoneId": "marketing-block",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Names, prices, images, and destinations remain catalog-owned while the presentation adapts.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-marketing-routine-eyebrow",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "marketing-block",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Build the routine",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-marketing-routine-headline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "marketing-block",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Explore what comes next.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-marketing-routine-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "marketing-block",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Browse current food, wellness, care, and gear options from the merchant catalog.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-marketing-compare-eyebrow",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "marketing-block",
+        "slotId": "eyebrow"
+      },
+      "locale": "en-US",
+      "text": "Compare the current shelf",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-marketing-compare-headline",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "marketing-block",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Keep product facts in view.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    },
+    {
+      "id": "product-marketing-compare-body",
+      "clientId": "kibble-and-co",
+      "slot": {
+        "pageType": "product-detail",
+        "zoneId": "marketing-block",
+        "slotId": "body"
+      },
+      "locale": "en-US",
+      "text": "Names, prices, images, and destinations remain catalog-owned while the presentation adapts.",
+      "tags": [
+        "synthetic"
+      ],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27"
+      },
+      "approval": {
+        "by": "synthetic-kibble-fixture",
+        "at": "2026-09-27",
+        "reviewBy": "2027-09-27"
+      }
+    }
+  ]
+}

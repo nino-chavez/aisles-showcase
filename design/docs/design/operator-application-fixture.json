@@ -1,0 +1,929 @@
+{
+  "fixtureVersion": 1,
+  "status": "Proposed \u2014 ADR-0018",
+  "label": "Mock \u2014 synthetic data",
+  "warning": "Every number, date, person, state and outcome is invented; do not quote it as a measured result. The three display brands are fictional reference brands. No operator has been observed.",
+  "purpose": "Shared paper walkthrough data for IA comparison; later concepts must use isolated real services for real actions.",
+  "asOf": "2026-10-02T18:00:00Z",
+  "canSeedServices": false,
+  "shapeNotes": {
+    "agency": "Grouping for this scenario only; no agency table or agency-wide role is asserted.",
+    "tables": "Inventory summaries, not LayoutTable payloads. Render/review strings are invented history, not evidence or deployable artifacts.",
+    "zones": "Display summaries, not full PageManifest payloads.",
+    "programPointers": "Pointer-shaped records with synthetic IDs and snapshots.",
+    "programRuns": "ProgramRun-shaped records. Sample checks are named, not supplied or computed.",
+    "zoneTest": "ZoneTestDef and ZoneTestRun shapes with fake hashes. Start was not called; no rendered arms or sample-size pass exists.",
+    "sessions": "Minimized display records, not SessionRecord or measurement insert payloads.",
+    "reports": "Core computeRead output on the included synthetic ReadInput; no database report was stored.",
+    "overlays": "Scenario expectations only, not actual operation receipts. Each scenario starts from the baseline independently.",
+    "copyExpiry": "reviewBy uses calendar dates. S1 invents an expiry refresh at 00:00:01 on 2026-10-02 from generation 11 to 12; this is a required-contract scenario, not proof an expiry worker ran. Expired copy is ineligible even while the live table still refers to it."
+  },
+  "agency": {
+    "id": "synthetic-agency",
+    "name": "Synthetic agency"
+  },
+  "people": [
+    {
+      "id": "synthetic-operator",
+      "memberships": [
+        {
+          "clientId": "synthetic-kibble",
+          "role": "operator"
+        },
+        {
+          "clientId": "synthetic-kettlewick",
+          "role": "operator"
+        },
+        {
+          "clientId": "synthetic-openhour",
+          "role": "operator"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-principal",
+      "memberships": [
+        {
+          "clientId": "synthetic-kibble",
+          "role": "principal"
+        },
+        {
+          "clientId": "synthetic-kettlewick",
+          "role": "principal"
+        },
+        {
+          "clientId": "synthetic-openhour",
+          "role": "principal"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-merchant-kibble",
+      "memberships": [
+        {
+          "clientId": "synthetic-kibble",
+          "role": "merchant"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-merchant-kettlewick",
+      "memberships": [
+        {
+          "clientId": "synthetic-kettlewick",
+          "role": "merchant"
+        }
+      ]
+    },
+    {
+      "id": "synthetic-merchant-openhour",
+      "memberships": [
+        {
+          "clientId": "synthetic-openhour",
+          "role": "merchant"
+        }
+      ]
+    }
+  ],
+  "stores": [
+    {
+      "clientId": "synthetic-kibble",
+      "name": "Kibble & Co.",
+      "kind": "reference",
+      "agencyId": "synthetic-agency",
+      "program": {
+        "pointer": {
+          "clientId": "synthetic-kibble",
+          "tableVersion": "synthetic-kibble-v2",
+          "generation": 12,
+          "program": "on",
+          "programRun": {
+            "runId": "synthetic-kibble-run-1",
+            "holdoutShare": 0.2
+          },
+          "zones": {
+            "hero": "current",
+            "supporting-content": "current",
+            "search-guidance": "current"
+          },
+          "zoneTests": [],
+          "updatedAt": "2026-10-02T00:00:01Z",
+          "updatedBy": "synthetic-operator",
+          "snapshotId": "synthetic-kibble-snapshot-12"
+        },
+        "readAt": "2026-10-02T18:00:00Z",
+        "storefrontConfirmation": null
+      },
+      "run": {
+        "runId": "synthetic-kibble-run-1",
+        "clientId": "synthetic-kibble",
+        "checkId": "synthetic-kibble-check-1",
+        "holdoutShare": 0.2,
+        "conversionWindowDays": 7,
+        "refundWindowDays": 30,
+        "startedAt": "2026-10-01T00:00:00Z",
+        "horizon": "2026-11-01",
+        "plannedReports": 2,
+        "launchedBy": "synthetic-principal",
+        "status": "running",
+        "endedAt": null
+      },
+      "tables": [
+        {
+          "tableVersion": "synthetic-kibble-v1",
+          "clientId": "synthetic-kibble",
+          "recordKind": "table-inventory-summary",
+          "published": true,
+          "live": false,
+          "review": "recorded in this invented history",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-kibble-copy-1"
+        },
+        {
+          "tableVersion": "synthetic-kibble-v2",
+          "clientId": "synthetic-kibble",
+          "recordKind": "table-inventory-summary",
+          "published": true,
+          "live": true,
+          "review": "recorded in this invented history",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-kibble-copy-2"
+        },
+        {
+          "clientId": "synthetic-kibble",
+          "tableVersion": "synthetic-kibble-v3",
+          "recordKind": "table-inventory-summary",
+          "published": false,
+          "live": false,
+          "compiledAt": "2026-10-02T17:55:00Z",
+          "review": null,
+          "structuralValidation": "invented pass",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-kibble-copy-3",
+          "changes": [
+            {
+              "pageType": "home",
+              "state": "hesitating",
+              "zoneId": "hero",
+              "slotId": "headline",
+              "liveCopyId": "synthetic-kibble-headline-expired",
+              "draftCopyId": "synthetic-kibble-headline-current",
+              "cause": "Approved copy variant expired"
+            }
+          ]
+        }
+      ],
+      "zones": [
+        {
+          "zoneId": "hero",
+          "pageTypes": [
+            "home"
+          ],
+          "name": "Opening section",
+          "switch": "current",
+          "freedom": "narrow",
+          "allowedNextFreedom": "medium",
+          "owner": "merchant approves freedom; developer owns manifest"
+        },
+        {
+          "zoneId": "supporting-content",
+          "pageTypes": [
+            "product"
+          ],
+          "name": "Product guidance",
+          "switch": "current",
+          "freedom": "narrow",
+          "allowedNextFreedom": "medium",
+          "owner": "merchant approves freedom; developer owns manifest"
+        },
+        {
+          "zoneId": "search-guidance",
+          "pageTypes": [
+            "search"
+          ],
+          "name": "Search guidance",
+          "switch": "current",
+          "freedom": "fixed",
+          "allowedNextFreedom": "narrow",
+          "owner": "merchant approves freedom; developer owns manifest"
+        }
+      ],
+      "sessions": [
+        {
+          "sessionId": "synthetic-kibble-session-1",
+          "clientId": "synthetic-kibble",
+          "startedAt": "2026-10-02T17:30:00Z",
+          "group": "kit",
+          "traffic": "simulated",
+          "assignmentUnit": "visitor",
+          "unitHash": null,
+          "tableVersion": "synthetic-kibble-v2",
+          "landing": {
+            "state": "deciding",
+            "classified": true
+          },
+          "pageViews": [
+            {
+              "pageType": "product",
+              "at": "2026-10-02T17:30:00Z",
+              "defaultBecause": null,
+              "pointerSnapshotId": "synthetic-kibble-snapshot-12",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "sessionId": "synthetic-kibble-session-2",
+          "clientId": "synthetic-kibble",
+          "startedAt": "2026-10-02T17:30:00Z",
+          "group": "control",
+          "traffic": "simulated",
+          "assignmentUnit": "visitor",
+          "unitHash": null,
+          "tableVersion": "synthetic-kibble-v2",
+          "landing": {
+            "state": "unclear",
+            "classified": false
+          },
+          "pageViews": [
+            {
+              "pageType": "product",
+              "at": "2026-10-02T17:30:00Z",
+              "defaultBecause": "control",
+              "pointerSnapshotId": "synthetic-kibble-snapshot-12",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ],
+      "reports": [],
+      "copyExpiryScenario": {
+        "label": "Mock \u2014 synthetic data",
+        "reviewBy": "2026-10-01",
+        "previousGeneration": 11,
+        "expectedGeneration": 12,
+        "expectedSnapshotId": "synthetic-kibble-snapshot-12",
+        "expectedEffectiveChoice": "storefront default for expired headline",
+        "observed": false,
+        "note": "Invented expected expiry propagation, not an operation receipt. All values are invented; do not quote them."
+      }
+    },
+    {
+      "clientId": "synthetic-kettlewick",
+      "name": "Kettlewick",
+      "kind": "reference",
+      "agencyId": "synthetic-agency",
+      "program": {
+        "pointer": {
+          "clientId": "synthetic-kettlewick",
+          "tableVersion": "synthetic-kettlewick-v2",
+          "generation": 12,
+          "program": "on",
+          "programRun": {
+            "runId": "synthetic-kettlewick-run-1",
+            "holdoutShare": 0.2
+          },
+          "zones": {
+            "hero": "current",
+            "supporting-content": "current",
+            "search-guidance": "current"
+          },
+          "zoneTests": [
+            {
+              "runId": "synthetic-kettlewick-zone-run-1",
+              "testId": "synthetic-kettlewick-product-test",
+              "definitionHash": "synthetic-definition-hash"
+            }
+          ],
+          "updatedAt": "2026-10-02T17:00:00Z",
+          "updatedBy": "synthetic-operator",
+          "snapshotId": "synthetic-kettlewick-snapshot-12"
+        },
+        "readAt": "2026-10-02T18:00:00Z",
+        "storefrontConfirmation": null
+      },
+      "run": {
+        "runId": "synthetic-kettlewick-run-1",
+        "clientId": "synthetic-kettlewick",
+        "checkId": "synthetic-kettlewick-check-1",
+        "holdoutShare": 0.2,
+        "conversionWindowDays": 7,
+        "refundWindowDays": 30,
+        "startedAt": "2026-10-01T00:00:00Z",
+        "horizon": "2026-11-01",
+        "plannedReports": 2,
+        "launchedBy": "synthetic-principal",
+        "status": "running",
+        "endedAt": null
+      },
+      "tables": [
+        {
+          "tableVersion": "synthetic-kettlewick-v1",
+          "clientId": "synthetic-kettlewick",
+          "recordKind": "table-inventory-summary",
+          "published": true,
+          "live": false,
+          "review": "recorded in this invented history",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-kettlewick-copy-1"
+        },
+        {
+          "tableVersion": "synthetic-kettlewick-v2",
+          "clientId": "synthetic-kettlewick",
+          "recordKind": "table-inventory-summary",
+          "published": true,
+          "live": true,
+          "review": "recorded in this invented history",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-kettlewick-copy-2",
+          "zoneTestDefinition": {
+            "testId": "synthetic-kettlewick-product-test",
+            "pageType": "product",
+            "zoneId": "supporting-content",
+            "treatmentByState": {
+              "researching": "synthetic-details-candidate",
+              "gifting": "synthetic-gift-candidate"
+            }
+          }
+        }
+      ],
+      "zones": [
+        {
+          "zoneId": "hero",
+          "pageTypes": [
+            "home"
+          ],
+          "name": "Opening section",
+          "switch": "current",
+          "freedom": "narrow",
+          "allowedNextFreedom": "medium",
+          "owner": "merchant approves freedom; developer owns manifest"
+        },
+        {
+          "zoneId": "supporting-content",
+          "pageTypes": [
+            "product"
+          ],
+          "name": "Product guidance",
+          "switch": "current",
+          "freedom": "narrow",
+          "allowedNextFreedom": "medium",
+          "owner": "merchant approves freedom; developer owns manifest"
+        },
+        {
+          "zoneId": "search-guidance",
+          "pageTypes": [
+            "search"
+          ],
+          "name": "Search guidance",
+          "switch": "current",
+          "freedom": "fixed",
+          "allowedNextFreedom": "narrow",
+          "owner": "merchant approves freedom; developer owns manifest"
+        }
+      ],
+      "sessions": [
+        {
+          "sessionId": "synthetic-kettlewick-session-1",
+          "clientId": "synthetic-kettlewick",
+          "startedAt": "2026-10-02T17:30:00Z",
+          "group": "kit",
+          "traffic": "simulated",
+          "assignmentUnit": "visitor",
+          "unitHash": null,
+          "tableVersion": "synthetic-kettlewick-v2",
+          "landing": {
+            "state": "researching",
+            "classified": true
+          },
+          "pageViews": [
+            {
+              "pageType": "product",
+              "at": "2026-10-02T17:30:00Z",
+              "defaultBecause": null,
+              "pointerSnapshotId": "synthetic-kettlewick-snapshot-12",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "sessionId": "synthetic-kettlewick-session-2",
+          "clientId": "synthetic-kettlewick",
+          "startedAt": "2026-10-02T17:30:00Z",
+          "group": "control",
+          "traffic": "simulated",
+          "assignmentUnit": "visitor",
+          "unitHash": null,
+          "tableVersion": "synthetic-kettlewick-v2",
+          "landing": {
+            "state": "unclear",
+            "classified": false
+          },
+          "pageViews": [
+            {
+              "pageType": "product",
+              "at": "2026-10-02T17:30:00Z",
+              "defaultBecause": "control",
+              "pointerSnapshotId": "synthetic-kettlewick-snapshot-12",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ],
+      "reports": [],
+      "zoneTest": {
+        "definition": {
+          "testId": "synthetic-kettlewick-product-test",
+          "pageType": "product",
+          "zoneId": "supporting-content",
+          "treatmentByState": {
+            "researching": "synthetic-details-candidate",
+            "gifting": "synthetic-gift-candidate"
+          }
+        },
+        "run": {
+          "runId": "synthetic-kettlewick-zone-run-1",
+          "clientId": "synthetic-kettlewick",
+          "testId": "synthetic-kettlewick-product-test",
+          "definitionHash": "synthetic-definition-hash",
+          "armHashes": {
+            "researching": {
+              "candidate": "synthetic-researching-candidate-hash",
+              "default": "synthetic-default-hash"
+            },
+            "gifting": {
+              "candidate": "synthetic-gifting-candidate-hash",
+              "default": "synthetic-default-hash"
+            }
+          },
+          "saltRef": "synthetic-salt-reference-no-secret",
+          "startedAt": "2026-10-01T12:00:00Z",
+          "horizon": "2026-10-15T12:00:00Z",
+          "status": "running"
+        },
+        "ownSampleSizeCheck": "assumed passed for scenario only; no check artifact",
+        "entrypointStartSupported": false,
+        "evidenceLabel": "Synthetic state injection for comparison; not a run launched by the entrypoint"
+      },
+      "zoneDiagnostics": {
+        "zoneId": "supporting-content",
+        "periodStart": "2026-10-01T12:00:00Z",
+        "periodEnd": "2026-10-02T18:00:00Z",
+        "renderedRequests": 80,
+        "defaultedRequests": 20,
+        "engagement": null,
+        "comparisonPeriod": null,
+        "label": "Mock \u2014 synthetic data. Not causal.",
+        "operatorConcern": "The section seems unhelpful; a synthetic scenario prompt, not an observed finding.",
+        "conclusion": "No evidence here establishes harm or an effect on orders."
+      }
+    },
+    {
+      "clientId": "synthetic-openhour",
+      "name": "Openhour Supply",
+      "kind": "reference",
+      "agencyId": "synthetic-agency",
+      "program": {
+        "pointer": {
+          "clientId": "synthetic-openhour",
+          "tableVersion": "synthetic-openhour-v2",
+          "generation": 12,
+          "program": "on",
+          "programRun": {
+            "runId": "synthetic-openhour-run-1",
+            "holdoutShare": 0.2
+          },
+          "zones": {
+            "hero": "current",
+            "supporting-content": "current",
+            "search-guidance": "current"
+          },
+          "zoneTests": [],
+          "updatedAt": "2026-09-01T00:00:00Z",
+          "updatedBy": "synthetic-operator",
+          "snapshotId": "synthetic-openhour-snapshot-12"
+        },
+        "readAt": "2026-10-02T18:00:00Z",
+        "storefrontConfirmation": null
+      },
+      "run": {
+        "runId": "synthetic-openhour-run-1",
+        "clientId": "synthetic-openhour",
+        "checkId": "synthetic-openhour-check-1",
+        "holdoutShare": 0.2,
+        "conversionWindowDays": 7,
+        "refundWindowDays": 30,
+        "startedAt": "2026-08-01T00:00:00Z",
+        "horizon": "2026-09-02",
+        "plannedReports": 2,
+        "launchedBy": "synthetic-principal",
+        "status": "running",
+        "endedAt": null
+      },
+      "tables": [
+        {
+          "tableVersion": "synthetic-openhour-v1",
+          "clientId": "synthetic-openhour",
+          "recordKind": "table-inventory-summary",
+          "published": true,
+          "live": false,
+          "review": "recorded in this invented history",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-openhour-copy-1"
+        },
+        {
+          "tableVersion": "synthetic-openhour-v2",
+          "clientId": "synthetic-openhour",
+          "recordKind": "table-inventory-summary",
+          "published": true,
+          "live": true,
+          "review": "recorded in this invented history",
+          "renderedValidation": "invented pass; no rendered artifact",
+          "copySet": "synthetic-openhour-copy-2"
+        }
+      ],
+      "zones": [
+        {
+          "zoneId": "hero",
+          "pageTypes": [
+            "home"
+          ],
+          "name": "Opening section",
+          "switch": "current",
+          "freedom": "narrow",
+          "allowedNextFreedom": "medium",
+          "owner": "merchant approves freedom; developer owns manifest"
+        },
+        {
+          "zoneId": "supporting-content",
+          "pageTypes": [
+            "product"
+          ],
+          "name": "Product guidance",
+          "switch": "current",
+          "freedom": "narrow",
+          "allowedNextFreedom": "medium",
+          "owner": "merchant approves freedom; developer owns manifest"
+        },
+        {
+          "zoneId": "search-guidance",
+          "pageTypes": [
+            "search"
+          ],
+          "name": "Search guidance",
+          "switch": "current",
+          "freedom": "fixed",
+          "allowedNextFreedom": "narrow",
+          "owner": "merchant approves freedom; developer owns manifest"
+        }
+      ],
+      "sessions": [
+        {
+          "sessionId": "synthetic-openhour-session-1",
+          "clientId": "synthetic-openhour",
+          "startedAt": "2026-09-01T12:00:00Z",
+          "group": "kit",
+          "traffic": "simulated",
+          "assignmentUnit": "location",
+          "unitHash": "synthetic-openhour-location-1",
+          "tableVersion": "synthetic-openhour-v2",
+          "landing": {
+            "state": "deciding",
+            "classified": true
+          },
+          "pageViews": [
+            {
+              "pageType": "product",
+              "at": "2026-09-01T12:00:00Z",
+              "defaultBecause": null,
+              "pointerSnapshotId": "synthetic-openhour-snapshot-12",
+              "outcome": "ok"
+            }
+          ]
+        },
+        {
+          "sessionId": "synthetic-openhour-session-2",
+          "clientId": "synthetic-openhour",
+          "startedAt": "2026-09-01T12:00:00Z",
+          "group": "control",
+          "traffic": "simulated",
+          "assignmentUnit": "location",
+          "unitHash": "synthetic-openhour-location-2",
+          "tableVersion": "synthetic-openhour-v2",
+          "landing": {
+            "state": "unclear",
+            "classified": false
+          },
+          "pageViews": [
+            {
+              "pageType": "product",
+              "at": "2026-09-01T12:00:00Z",
+              "defaultBecause": "control",
+              "pointerSnapshotId": "synthetic-openhour-snapshot-12",
+              "outcome": "ok"
+            }
+          ]
+        }
+      ],
+      "reports": [
+        {
+          "id": "synthetic-openhour-final-report",
+          "clientId": "synthetic-openhour",
+          "runId": "synthetic-openhour-run-1",
+          "kind": "read",
+          "recordKind": "local-computed-report-not-stored",
+          "computedBy": "aisles-core computeRead at 73d6f22 on synthetic input",
+          "report": {
+            "asOf": "2026-10-02T18:00:00Z",
+            "cutoff": "2026-09-02T00:00:00.000Z",
+            "status": "read",
+            "trafficCounted": [
+              "simulated"
+            ],
+            "arms": {
+              "control": {
+                "n": 0,
+                "converters": 0,
+                "revenueSum": 0,
+                "revenueSumSquares": 0,
+                "orderCountSum": 0,
+                "orderCountSumSquares": 0,
+                "revenueOrderSumOfProducts": 0
+              },
+              "kit": {
+                "n": 0,
+                "converters": 0,
+                "revenueSum": 0,
+                "revenueSumSquares": 0,
+                "orderCountSum": 0,
+                "orderCountSumSquares": 0,
+                "revenueOrderSumOfProducts": 0
+              }
+            },
+            "srm": {
+              "holdoutShare": 0.2,
+              "pValue": 1,
+              "threshold": 0.0005,
+              "passed": true
+            },
+            "metrics": {
+              "conversion": {
+                "expected": 0,
+                "ci": [
+                  0,
+                  0
+                ],
+                "pValue": 1,
+                "stddev": 0,
+                "errorMessage": "ZERO_NEGATIVE_BASELINE_VARIATION"
+              },
+              "revenuePerVisitor": {
+                "expected": 0,
+                "ci": [
+                  0,
+                  0
+                ],
+                "pValue": 1,
+                "stddev": 0,
+                "errorMessage": "ZERO_NEGATIVE_BASELINE_VARIATION"
+              },
+              "averageOrderValue": {
+                "expected": 0,
+                "ci": [
+                  0,
+                  0
+                ],
+                "pValue": 1,
+                "stddev": 0,
+                "errorMessage": "ZERO_NEGATIVE_BASELINE_VARIATION"
+              }
+            },
+            "unjoinedBound": {
+              "orders": 0,
+              "observedConclusion": 0,
+              "kitExtreme": {
+                "addedConverters": 0,
+                "result": {
+                  "expected": 0,
+                  "ci": [
+                    0,
+                    0
+                  ],
+                  "pValue": 1,
+                  "stddev": 0,
+                  "errorMessage": "ZERO_NEGATIVE_BASELINE_VARIATION"
+                },
+                "conclusion": 0
+              },
+              "controlExtreme": {
+                "addedConverters": 0,
+                "result": {
+                  "expected": 0,
+                  "ci": [
+                    0,
+                    0
+                  ],
+                  "pValue": 1,
+                  "stddev": 0,
+                  "errorMessage": "ZERO_NEGATIVE_BASELINE_VARIATION"
+                },
+                "conclusion": 0
+              },
+              "blocked": false
+            },
+            "diagnostics": {
+              "units": {
+                "visitor": 0,
+                "location": 0
+              },
+              "unitsFolded": 0,
+              "locationsSwitchedGroup": 0,
+              "visitorsExcludedMixedGroup": 0,
+              "visitorsWindowStillOpen": 2,
+              "ordersAnotherCurrency": 0,
+              "ordersGroupMismatch": 0,
+              "joinedOrdersByArm": {
+                "control": 0,
+                "kit": 0
+              },
+              "joinRateByArm": {
+                "control": {
+                  "visitors": 0,
+                  "visitorsWithCartLink": 0,
+                  "rate": 0
+                },
+                "kit": {
+                  "visitors": 0,
+                  "visitorsWithCartLink": 0,
+                  "rate": 0
+                }
+              },
+              "unjoinedOrdersInRange": 0,
+              "unjoinedOrdersOutOfRange": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "copyVariants": [
+    {
+      "id": "synthetic-kibble-headline-expired",
+      "clientId": "synthetic-kibble",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Compare the options for their daily routine.",
+      "tags": [],
+      "dependsOn": [],
+      "status": "expired",
+      "drafted": {
+        "by": "synthetic-operator",
+        "at": "2026-09-01T12:00:00Z"
+      },
+      "approval": {
+        "by": "synthetic-merchant-kibble",
+        "at": "2026-09-02T12:00:00Z",
+        "reviewBy": "2026-10-01"
+      }
+    },
+    {
+      "id": "synthetic-kibble-headline-current",
+      "clientId": "synthetic-kibble",
+      "slot": {
+        "pageType": "home",
+        "zoneId": "hero",
+        "slotId": "headline"
+      },
+      "locale": "en-US",
+      "text": "Find the next part of their routine.",
+      "tags": [],
+      "dependsOn": [],
+      "status": "approved",
+      "drafted": {
+        "by": "synthetic-operator",
+        "at": "2026-09-01T12:00:00Z"
+      },
+      "approval": {
+        "by": "synthetic-merchant-kibble",
+        "at": "2026-09-02T12:00:00Z",
+        "reviewBy": "2026-12-01"
+      }
+    }
+  ],
+  "reportInput": {
+    "asOf": "2026-10-02T18:00:00Z",
+    "config": {
+      "holdoutShare": 0.2,
+      "conversionWindowDays": 7,
+      "refundWindowDays": 30,
+      "horizon": "2026-09-02"
+    },
+    "currency": "USD",
+    "plannedReports": 2,
+    "visitors": [
+      {
+        "unitKey": "synthetic-openhour-location-1",
+        "unit": "location",
+        "visitorHashes": [
+          "synthetic-browser-1"
+        ],
+        "group": "kit",
+        "groupsSeen": 1,
+        "entryAt": "2026-09-01T12:00:00Z",
+        "cartLinks": 0
+      },
+      {
+        "unitKey": "synthetic-openhour-location-2",
+        "unit": "location",
+        "visitorHashes": [
+          "synthetic-browser-2"
+        ],
+        "group": "control",
+        "groupsSeen": 1,
+        "entryAt": "2026-09-01T12:00:00Z",
+        "cartLinks": 0
+      }
+    ],
+    "orders": [],
+    "trafficCounted": [
+      "simulated"
+    ]
+  },
+  "scenarioOverlays": {
+    "S1": {
+      "storeId": "synthetic-kibble",
+      "draftVersion": "synthetic-kibble-v3",
+      "expectedBlocker": "Review has not been recorded. Expired copy is removed; expiry alone does not prohibit publishing a safe replacement.",
+      "staleSourceVariant": {
+        "currentSnapshotId": "synthetic-kibble-snapshot-13",
+        "outcome": "Require a fresh comparison; do not imply compare-and-set exists."
+      }
+    },
+    "S2": {
+      "storeId": "synthetic-kettlewick",
+      "zoneId": "supporting-content",
+      "expectedAfterOff": {
+        "zoneSetting": "off",
+        "zoneRunStatus": "aborted",
+        "programRunStatus": "running",
+        "programState": "on"
+      }
+    },
+    "S3": {
+      "storeId": "synthetic-kettlewick",
+      "expectedAfterOff": {
+        "programState": "off",
+        "programRunStatus": "running",
+        "zoneRunStatus": "aborted",
+        "tableVersion": "synthetic-kettlewick-v2"
+      },
+      "confirmationObservations": [
+        {
+          "at": "2026-10-02T18:00:01Z",
+          "kind": "pointer",
+          "state": "off",
+          "generation": 13,
+          "snapshotId": "synthetic-kettlewick-snapshot-13",
+          "coverage": "authoritative pointer only"
+        },
+        {
+          "at": "2026-10-02T18:00:45Z",
+          "kind": "storefront-request",
+          "defaultBecause": "program_off",
+          "pointerSnapshotId": "synthetic-kettlewick-snapshot-13",
+          "host": "synthetic-storefront.invalid",
+          "pageType": "product",
+          "coverage": "one simulated request; not all hosts, caches or shoppers"
+        }
+      ],
+      "noObservationVariant": {
+        "storefrontObservation": null,
+        "display": "Command accepted; storefront effect not yet observed."
+      },
+      "resumeExpectation": "Program run resumes; aborted zone test does not."
+    },
+    "S4": {
+      "storeId": "synthetic-openhour",
+      "runId": "synthetic-openhour-run-1",
+      "eligibleAt": "2026-10-02T00:00:00Z",
+      "noEstimateReason": "The only synthetic units entered on September 1. Their seven-day order windows end after the September 2 cutoff. No units are countable for this fixed run. Waiting cannot extend that cutoff.",
+      "closeAction": "Open owner decision O5; do not imply merely viewing or saving a report closes a run."
+    },
+    "S5": {
+      "sourceStoreId": "synthetic-kettlewick",
+      "targetStoreId": "synthetic-kibble",
+      "expected": "Cancel the source confirmation before switching; no source-store action fires in the target store."
+    },
+    "S6": {
+      "storeId": "synthetic-kettlewick",
+      "sessionId": "synthetic-kettlewick-session-1",
+      "configurationVersion": "synthetic-kettlewick-config-2",
+      "proposedMeaning": "A return to a product can mean researching; propose a new version before changing new sessions.",
+      "saveSupported": false
+    }
+  }
+}

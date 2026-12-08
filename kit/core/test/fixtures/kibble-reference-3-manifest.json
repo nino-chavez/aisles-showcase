@@ -1,0 +1,978 @@
+{
+  "clientId": "kibble-and-co",
+  "manifestVersion": "kibble-reference-3",
+  "routeManifest": [
+    {
+      "path": "/",
+      "pageType": "home"
+    },
+    {
+      "path": "/category/[slug]",
+      "pageType": "category-listing"
+    },
+    {
+      "path": "/product/[slug]",
+      "pageType": "product-detail"
+    },
+    {
+      "path": "/search",
+      "pageType": "search"
+    }
+  ],
+  "pageTypes": [
+    {
+      "id": "home",
+      "label": "Home",
+      "freedom": "wide",
+      "zones": [
+        {
+          "id": "hero",
+          "label": "Top banner",
+          "freedom": "narrow",
+          "default": "home-hero",
+          "candidates": [
+            "home-hero"
+          ],
+          "copySlots": [
+            {
+              "id": "eyebrow",
+              "default": "home-hero-eyebrow-merchant-baseline"
+            },
+            {
+              "id": "headline",
+              "default": "home-hero-headline-merchant-baseline"
+            },
+            {
+              "id": "body",
+              "default": "home-hero-body-merchant-baseline"
+            }
+          ]
+        },
+        {
+          "id": "featured-products",
+          "label": "Featured products",
+          "freedom": "medium",
+          "default": "home-featured-grid",
+          "candidates": [
+            "home-featured-grid"
+          ],
+          "copySlots": [
+            {
+              "id": "eyebrow",
+              "default": "home-featured-eyebrow-merchant-baseline"
+            },
+            {
+              "id": "title",
+              "default": "home-featured-title-merchant-baseline"
+            },
+            {
+              "id": "browse-label",
+              "default": "home-featured-browse-label-merchant-baseline"
+            }
+          ],
+          "productOrder": {
+            "categoryFrom": "field",
+            "field": "featured-category"
+          }
+        },
+        {
+          "id": "service-proof",
+          "label": "Service promises",
+          "freedom": "fixed",
+          "default": "home-service-proof",
+          "candidates": [
+            "home-service-proof"
+          ]
+        },
+        {
+          "id": "catalog-entry",
+          "label": "Shop by category",
+          "freedom": "wide",
+          "default": "home-catalog-grid-four-column",
+          "candidates": [
+            "home-catalog-grid-four-column",
+            "home-catalog-grid-two-column"
+          ],
+          "copySlots": [
+            {
+              "id": "eyebrow",
+              "default": "home-catalog-eyebrow-merchant-baseline"
+            },
+            {
+              "id": "title",
+              "default": "home-catalog-title-merchant-baseline"
+            }
+          ]
+        }
+      ],
+      "requiredZones": [
+        "hero",
+        "featured-products",
+        "catalog-entry"
+      ],
+      "maxZones": 3
+    },
+    {
+      "id": "category-listing",
+      "label": "Category",
+      "freedom": "wide",
+      "zones": [
+        {
+          "id": "category-header",
+          "label": "Category header",
+          "freedom": "fixed",
+          "default": "category-computed-header",
+          "candidates": [
+            "category-computed-header"
+          ]
+        },
+        {
+          "id": "product-grid",
+          "label": "Product grid",
+          "freedom": "medium",
+          "default": "category-product-grid",
+          "candidates": [
+            "category-product-grid"
+          ],
+          "productOrder": {
+            "categoryFrom": "route"
+          }
+        },
+        {
+          "id": "marketing-block",
+          "label": "Featured message",
+          "freedom": "wide",
+          "default": "none",
+          "candidates": [
+            "category-marketing-routine-builder",
+            "category-marketing-compare-current"
+          ]
+        }
+      ],
+      "requiredZones": [
+        "category-header",
+        "product-grid"
+      ],
+      "maxZones": 3
+    },
+    {
+      "id": "product-detail",
+      "label": "Product",
+      "freedom": "wide",
+      "zones": [
+        {
+          "id": "related-products",
+          "label": "Related products",
+          "freedom": "medium",
+          "default": "product-related-carousel",
+          "candidates": [
+            "product-related-carousel"
+          ],
+          "copySlots": [
+            {
+              "id": "heading",
+              "default": "product-related-heading-merchant-baseline"
+            }
+          ]
+        },
+        {
+          "id": "marketing-block",
+          "label": "Featured message",
+          "freedom": "wide",
+          "default": "none",
+          "candidates": [
+            "product-marketing-routine-builder",
+            "product-marketing-compare-current"
+          ]
+        }
+      ],
+      "requiredZones": [
+        "related-products"
+      ],
+      "maxZones": 2,
+      "fixedScaffold": {
+        "component": "kibble-product-detail-scaffold",
+        "bind": {
+          "product": {
+            "commerceField": "product"
+          },
+          "bundle": {
+            "commerceField": "bundle"
+          },
+          "breadcrumbs": {
+            "commerceField": "breadcrumbs"
+          },
+          "options": {
+            "commerceField": "options"
+          },
+          "relatedProducts": {
+            "commerceField": "relatedProducts"
+          }
+        },
+        "interaction": "host-owned",
+        "defaultMarkup": "host"
+      }
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "freedom": "narrow",
+      "zones": [],
+      "conditionalRegions": [
+        {
+          "id": "results-or-empty",
+          "fact": "search-result-count",
+          "branches": [
+            {
+              "when": {
+                "op": "gt",
+                "value": 0
+              },
+              "region": {
+                "component": "kibble-search-results-grid",
+                "bind": {
+                  "products": {
+                    "commerceField": "searchProducts"
+                  }
+                },
+                "defaultMarkup": "host"
+              }
+            },
+            {
+              "when": {
+                "op": "eq",
+                "value": 0
+              },
+              "region": {
+                "component": "kibble-editorial-header",
+                "bind": {
+                  "eyebrow": {
+                    "copyVariant": "search-empty-eyebrow-merchant-baseline"
+                  },
+                  "headline": {
+                    "copyVariant": "search-empty-headline-merchant-baseline"
+                  },
+                  "body": {
+                    "copyVariant": "search-empty-body-merchant-baseline"
+                  }
+                },
+                "defaultMarkup": "host"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "components": {
+    "kibble-header": {
+      "id": "kibble-header",
+      "component": "KibbleHeader.svelte",
+      "props": {
+        "type": "object",
+        "properties": {
+          "copy": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "copy"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-footer": {
+      "id": "kibble-footer",
+      "component": "KibbleFooter.svelte",
+      "props": {
+        "type": "object",
+        "properties": {
+          "copy": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "copy"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-service-proof": {
+      "id": "kibble-service-proof",
+      "component": "KibbleServiceProof.svelte",
+      "props": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-hero": {
+      "id": "kibble-hero",
+      "component": "KibbleHero.svelte",
+      "props": {
+        "type": "object",
+        "properties": {
+          "eyebrow": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eyebrow",
+          "headline",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-featured-grid": {
+      "id": "kibble-featured-grid",
+      "component": "KibbleFeaturedGrid.svelte",
+      "props": {
+        "type": "object",
+        "properties": {
+          "copy": {
+            "type": "object",
+            "properties": {
+              "eyebrow": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "browseAllLabel": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "eyebrow",
+              "title",
+              "browseAllLabel"
+            ],
+            "additionalProperties": false
+          },
+          "products": {
+            "type": "array"
+          },
+          "productHrefs": {
+            "type": "object"
+          },
+          "subscriptionOffers": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "copy",
+          "products",
+          "productHrefs"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-category-module": {
+      "id": "kibble-category-module",
+      "component": "KibbleVisualModule.svelte#category",
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "eyebrow": {
+            "type": "string"
+          },
+          "tiles": {
+            "type": "array"
+          },
+          "columns": {
+            "type": "number",
+            "enum": [
+              2,
+              4
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "eyebrow",
+          "tiles"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-product-grid": {
+      "id": "kibble-product-grid",
+      "component": "product-grid",
+      "props": {
+        "type": "object",
+        "properties": {
+          "columns": {
+            "type": "number",
+            "enum": [
+              2,
+              3,
+              4
+            ]
+          },
+          "products": {
+            "type": "array"
+          },
+          "imageRatio": {
+            "type": "string",
+            "enum": [
+              "square"
+            ]
+          },
+          "showDescription": {
+            "type": "boolean"
+          },
+          "showSpecs": {
+            "type": "boolean"
+          },
+          "showQuickAdd": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "columns",
+          "products",
+          "showDescription",
+          "showSpecs",
+          "showQuickAdd"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-editorial-header": {
+      "id": "kibble-editorial-header",
+      "component": "editorial-header",
+      "props": {
+        "type": "object",
+        "properties": {
+          "eyebrow": {
+            "type": "string"
+          },
+          "headline": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "eyebrow",
+          "headline",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-product-carousel": {
+      "id": "kibble-product-carousel",
+      "component": "product-carousel",
+      "props": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "products": {
+            "type": "array"
+          },
+          "showQuickAdd": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "title",
+          "products",
+          "showQuickAdd"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-product-detail-scaffold": {
+      "id": "kibble-product-detail-scaffold",
+      "component": "KibbleProductDetailReference.svelte",
+      "props": {
+        "type": "object",
+        "properties": {
+          "product": {
+            "type": "object"
+          },
+          "bundle": {
+            "type": "object"
+          },
+          "breadcrumbs": {
+            "type": "array"
+          },
+          "options": {
+            "type": "array"
+          },
+          "relatedProducts": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "product",
+          "breadcrumbs",
+          "options",
+          "relatedProducts"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    },
+    "kibble-search-results-grid": {
+      "id": "kibble-search-results-grid",
+      "component": "KibbleSearchReference.svelte#results-grid",
+      "props": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array"
+          }
+        },
+        "required": [
+          "products"
+        ],
+        "additionalProperties": false
+      },
+      "tags": [],
+      "accessibility": {
+        "checkedAt": "2026-08-13",
+        "result": "pass"
+      }
+    }
+  },
+  "candidates": {
+    "home-service-proof": {
+      "id": "home-service-proof",
+      "component": "kibble-service-proof",
+      "label": "Service promises",
+      "bind": {
+        "items": {
+          "contentRecord": "service-promise-list"
+        }
+      },
+      "tags": [],
+      "description": "The fixed home service-proof list. Source: src/lib/brand/reference/kibble.ts:763-766,831-834@def1787"
+    },
+    "home-hero": {
+      "id": "home-hero",
+      "component": "kibble-hero",
+      "label": "Top banner",
+      "bind": {
+        "eyebrow": {
+          "copySlot": "eyebrow"
+        },
+        "headline": {
+          "copySlot": "headline"
+        },
+        "body": {
+          "copySlot": "body"
+        }
+      },
+      "tags": [],
+      "description": "The Kibble opening hero with approved bounded copy. Source: src/lib/components/kibble/KibbleHero.svelte:6-26@def1787"
+    },
+    "home-featured-grid": {
+      "id": "home-featured-grid",
+      "component": "kibble-featured-grid",
+      "label": "Featured products",
+      "bind": {
+        "copy.eyebrow": {
+          "copySlot": "eyebrow"
+        },
+        "copy.title": {
+          "copySlot": "title"
+        },
+        "copy.browseAllLabel": {
+          "copySlot": "browse-label"
+        },
+        "products": {
+          "commerceField": "products"
+        },
+        "productHrefs": {
+          "commerceField": "productHrefs"
+        },
+        "subscriptionOffers": {
+          "commerceField": "subscriptionOffers"
+        }
+      },
+      "tags": [],
+      "description": "The four-column featured product shelf. Source: src/lib/components/kibble/KibbleFeaturedGrid.svelte:7-25@def1787"
+    },
+    "home-catalog-grid-four-column": {
+      "id": "home-catalog-grid-four-column",
+      "component": "kibble-category-module",
+      "label": "Shop by category",
+      "bind": {
+        "eyebrow": {
+          "copySlot": "eyebrow"
+        },
+        "title": {
+          "copySlot": "title"
+        },
+        "tiles": {
+          "commerceField": "categoryTiles"
+        },
+        "columns": {
+          "value": 4
+        }
+      },
+      "tags": [],
+      "description": "The category module in its four-column configuration. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:70-73@def1787"
+    },
+    "home-catalog-grid-two-column": {
+      "id": "home-catalog-grid-two-column",
+      "component": "kibble-category-module",
+      "label": "Shop by category",
+      "bind": {
+        "eyebrow": {
+          "copySlot": "eyebrow"
+        },
+        "title": {
+          "copySlot": "title"
+        },
+        "tiles": {
+          "commerceField": "categoryTiles"
+        },
+        "columns": {
+          "value": 2
+        }
+      },
+      "tags": [],
+      "description": "The category module in its two-column configuration. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:70-73@def1787"
+    },
+    "category-product-grid": {
+      "id": "category-product-grid",
+      "component": "kibble-product-grid",
+      "label": "Product grid",
+      "bind": {
+        "columns": {
+          "value": 4
+        },
+        "products": {
+          "commerceField": "products"
+        },
+        "showDescription": {
+          "value": false
+        },
+        "showSpecs": {
+          "value": false
+        },
+        "showQuickAdd": {
+          "value": false
+        }
+      },
+      "tags": [],
+      "description": "The category listing product grid with source-owned ordering. Source: src/lib/components/kibble/KibbleCategoryReference.svelte:107-110@def1787"
+    },
+    "category-computed-header": {
+      "id": "category-computed-header",
+      "component": "kibble-editorial-header",
+      "label": "Category header",
+      "bind": {
+        "eyebrow": {
+          "computedCopy": "category-header-eyebrow"
+        },
+        "headline": {
+          "computedCopy": "category-header-title"
+        },
+        "body": {
+          "computedCopy": "category-header-body"
+        }
+      },
+      "tags": [],
+      "description": "The fixed category header with closed catalog and count parts. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:237-251@def1787"
+    },
+    "category-marketing-routine-builder": {
+      "id": "category-marketing-routine-builder",
+      "component": "kibble-editorial-header",
+      "label": "Routine builder message",
+      "bind": {
+        "eyebrow": {
+          "copyVariant": "category-marketing-routine-eyebrow"
+        },
+        "headline": {
+          "copyVariant": "category-marketing-routine-headline"
+        },
+        "body": {
+          "copyVariant": "category-marketing-routine-body"
+        }
+      },
+      "tags": [],
+      "description": "The approved routine-builder marketing block. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:155-161@def1787"
+    },
+    "category-marketing-compare-current": {
+      "id": "category-marketing-compare-current",
+      "component": "kibble-editorial-header",
+      "label": "Compare-current message",
+      "bind": {
+        "eyebrow": {
+          "copyVariant": "category-marketing-compare-eyebrow"
+        },
+        "headline": {
+          "copyVariant": "category-marketing-compare-headline"
+        },
+        "body": {
+          "copyVariant": "category-marketing-compare-body"
+        }
+      },
+      "tags": [
+        "comparison"
+      ],
+      "description": "The approved compare-current marketing block. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:162-166@def1787"
+    },
+    "product-related-carousel": {
+      "id": "product-related-carousel",
+      "component": "kibble-product-carousel",
+      "label": "Related products carousel",
+      "bind": {
+        "title": {
+          "copySlot": "heading"
+        },
+        "products": {
+          "commerceField": "relatedProducts"
+        },
+        "showQuickAdd": {
+          "value": false
+        }
+      },
+      "tags": [],
+      "description": "The related-product carousel with an approved heading. Source: src/lib/components/kibble/KibbleProductDetailReference.svelte:7-8,230-234@def1787"
+    },
+    "product-marketing-routine-builder": {
+      "id": "product-marketing-routine-builder",
+      "component": "kibble-editorial-header",
+      "label": "Routine builder message",
+      "bind": {
+        "eyebrow": {
+          "copyVariant": "product-marketing-routine-eyebrow"
+        },
+        "headline": {
+          "copyVariant": "product-marketing-routine-headline"
+        },
+        "body": {
+          "copyVariant": "product-marketing-routine-body"
+        }
+      },
+      "tags": [],
+      "description": "The approved routine-builder block below product details. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:155-161@def1787"
+    },
+    "product-marketing-compare-current": {
+      "id": "product-marketing-compare-current",
+      "component": "kibble-editorial-header",
+      "label": "Compare-current message",
+      "bind": {
+        "eyebrow": {
+          "copyVariant": "product-marketing-compare-eyebrow"
+        },
+        "headline": {
+          "copyVariant": "product-marketing-compare-headline"
+        },
+        "body": {
+          "copyVariant": "product-marketing-compare-body"
+        }
+      },
+      "tags": [
+        "comparison"
+      ],
+      "description": "The approved compare-current block below product details. Source: src/lib/brand/reference/kibble-presentation-decisions.ts:162-166@def1787"
+    },
+    "search-empty-state": {
+      "id": "search-empty-state",
+      "component": "kibble-editorial-header",
+      "label": "Search recovery message",
+      "bind": {
+        "eyebrow": {
+          "copySlot": "eyebrow"
+        },
+        "headline": {
+          "copySlot": "headline"
+        },
+        "body": {
+          "copySlot": "body"
+        }
+      },
+      "tags": [],
+      "description": "The named search recovery empty state. Source: src/lib/components/kibble/KibbleSearchReference.svelte:75-81@def1787"
+    }
+  },
+  "commerceFields": [
+    "products",
+    "productHrefs",
+    "subscriptionOffers",
+    "categoryTiles",
+    "relatedProducts",
+    "product",
+    "bundle",
+    "breadcrumbs",
+    "options",
+    "searchProducts"
+  ],
+  "fixedChrome": {
+    "header": {
+      "component": "kibble-header",
+      "bind": {
+        "copy": {
+          "contentRecord": "chrome-header-copy"
+        }
+      },
+      "defaultMarkup": "host"
+    },
+    "footer": {
+      "component": "kibble-footer",
+      "bind": {
+        "copy": {
+          "contentRecord": "chrome-footer-copy"
+        }
+      },
+      "defaultMarkup": "host"
+    }
+  },
+  "contentRecords": {
+    "chrome-header-copy": {
+      "props": {
+        "brandName": "chrome-header-brand-name",
+        "navItems": [
+          {
+            "label": "chrome-header-shop-label"
+          }
+        ]
+      }
+    },
+    "chrome-footer-copy": {
+      "props": {
+        "tagline": "chrome-footer-tagline",
+        "groups": [
+          {
+            "label": "chrome-footer-group-label",
+            "links": [
+              {
+                "label": "chrome-footer-link-label"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "service-promise-list": {
+      "props": [
+        {
+          "title": "service-proof-delivery-title",
+          "body": "service-proof-delivery-body"
+        },
+        {
+          "title": "service-proof-support-title",
+          "body": "service-proof-support-body"
+        },
+        {
+          "title": "service-proof-selection-title",
+          "body": "service-proof-selection-body"
+        }
+      ]
+    }
+  },
+  "computedCopy": {
+    "category-header-eyebrow": {
+      "output": "string",
+      "parts": [
+        {
+          "approved": "category-header-eyebrow"
+        }
+      ]
+    },
+    "category-header-title": {
+      "output": "string",
+      "parts": [
+        {
+          "approved": "category-header-title-prefix"
+        },
+        {
+          "catalog": "category-title"
+        }
+      ]
+    },
+    "category-header-body": {
+      "output": "string",
+      "parts": [
+        {
+          "fact": "result-count"
+        },
+        {
+          "inflect": {
+            "fact": "result-count",
+            "singular": "category-header-product-singular",
+            "plural": "category-header-product-plural"
+          }
+        },
+        {
+          "approved": "category-header-body-suffix"
+        }
+      ]
+    }
+  }
+}

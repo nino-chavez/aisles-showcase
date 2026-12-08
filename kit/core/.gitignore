@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+
+# Local state from wrangler (operator script, dev sessions)
+.wrangler/
+
+# Local Python environment for the gbstats test oracle (scripts/oracle/requirements.txt)
+scripts/oracle/.venv
+
+# Local Wrangler secrets; never commit.
+.dev.vars
+.dev.vars.*

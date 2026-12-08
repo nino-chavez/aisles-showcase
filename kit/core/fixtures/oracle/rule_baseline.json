@@ -1,0 +1,272 @@
+{
+ "synthetic": true,
+ "generatedWith": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "rule": "04-contracts.md RuleBaseline evaluation. Signals absent from the input are absent. 'eq' compares to values[0]; 'in' to any of values. The 'unclear' weight in a rule is ignored, since p ranges over the non-'unclear' states. Ties are excluded from the fixture.",
+ "tolerance": 1e-12,
+ "config": {
+  "version": "synthetic-1",
+  "states": [
+   "deciding",
+   "comparing",
+   "hesitating",
+   "exploring",
+   "unclear"
+  ],
+  "logPrior": {
+   "deciding": -1.2,
+   "comparing": -1.4,
+   "hesitating": -1.9,
+   "exploring": -1.0,
+   "unclear": 0
+  },
+  "rules": [
+   {
+    "id": "r-product-landing",
+    "when": [
+     {
+      "signal": "landing_page_type",
+      "op": "eq",
+      "values": [
+       "product"
+      ]
+     }
+    ],
+    "weights": {
+     "deciding": 1.1,
+     "exploring": -0.4
+    },
+    "reason": "landing_page_type=product"
+   },
+   {
+    "id": "r-search-compare",
+    "when": [
+     {
+      "signal": "cue_compare",
+      "op": "present"
+     },
+     {
+      "signal": "search_present",
+      "op": "eq",
+      "values": [
+       "true"
+      ]
+     }
+    ],
+    "weights": {
+     "comparing": 1.6
+    },
+    "reason": "cue_compare with search"
+   },
+   {
+    "id": "r-referrer-social",
+    "when": [
+     {
+      "signal": "referrer_class",
+      "op": "in",
+      "values": [
+       "social",
+       "email"
+      ]
+     }
+    ],
+    "weights": {
+     "exploring": 0.9,
+     "deciding": -0.3
+    },
+    "reason": "referrer_class in social,email"
+   },
+   {
+    "id": "r-no-search",
+    "when": [
+     {
+      "signal": "search_present",
+      "op": "absent"
+     }
+    ],
+    "weights": {
+     "exploring": 0.3
+    },
+    "reason": "search_present absent"
+   },
+   {
+    "id": "r-gift",
+    "when": [
+     {
+      "signal": "cue_gift",
+      "op": "present"
+     }
+    ],
+    "weights": {
+     "hesitating": 1.4,
+     "unclear": 5.0
+    },
+    "reason": "cue_gift present"
+   }
+  ],
+  "temperature": 0.8,
+  "unclearBelow": 0.1
+ },
+ "cases": [
+  {
+   "signals": {
+    "landing_page_type": "product"
+   },
+   "expected": {
+    "firedRules": [
+     "r-product-landing",
+     "r-no-search"
+    ],
+    "scores": {
+     "deciding": -0.09999999999999987,
+     "comparing": -1.4,
+     "hesitating": -1.9,
+     "exploring": -1.0999999999999999
+    },
+    "probabilities": {
+     "deciding": 0.6293996227022668,
+     "comparing": 0.12393613407919105,
+     "hesitating": 0.06633823217234894,
+     "exploring": 0.18032601104619322
+    },
+    "certainty": 0.25048122749122004,
+    "state": "deciding"
+   }
+  },
+  {
+   "signals": {
+    "landing_page_type": "listing",
+    "cue_compare": "true",
+    "search_present": "true"
+   },
+   "expected": {
+    "firedRules": [
+     "r-search-compare"
+    ],
+    "scores": {
+     "deciding": -1.2,
+     "comparing": 0.20000000000000018,
+     "hesitating": -1.9,
+     "exploring": -1.0
+    },
+    "probabilities": {
+     "deciding": 0.11826635555244883,
+     "comparing": 0.6805758861435671,
+     "hesitating": 0.04930075183561038,
+     "exploring": 0.15185700646837366
+    },
+    "certainty": 0.31545414888958945,
+    "state": "comparing"
+   }
+  },
+  {
+   "signals": {
+    "landing_page_type": "home",
+    "referrer_class": "social"
+   },
+   "expected": {
+    "firedRules": [
+     "r-referrer-social",
+     "r-no-search"
+    ],
+    "scores": {
+     "deciding": -1.5,
+     "comparing": -1.4,
+     "hesitating": -1.9,
+     "exploring": 0.2
+    },
+    "probabilities": {
+     "deciding": 0.08998813109809344,
+     "comparing": 0.10196991154817937,
+     "hesitating": 0.054580560521233584,
+     "exploring": 0.7534613968324936
+    },
+    "certainty": 0.4074014220034643,
+    "state": "exploring"
+   }
+  },
+  {
+   "signals": {
+    "landing_page_type": "product",
+    "referrer_class": "email",
+    "cue_gift": "true",
+    "search_present": "false"
+   },
+   "expected": {
+    "firedRules": [
+     "r-product-landing",
+     "r-referrer-social",
+     "r-gift"
+    ],
+    "scores": {
+     "deciding": -0.39999999999999986,
+     "comparing": -1.4,
+     "hesitating": -0.5,
+     "exploring": -0.4999999999999999
+    },
+    "probabilities": {
+     "deciding": 0.32770783487659344,
+     "comparing": 0.09388986666081112,
+     "hesitating": 0.2892011492312977,
+     "exploring": 0.2892011492312978
+    },
+    "certainty": 0.05842837414705071,
+    "state": "unclear"
+   }
+  },
+  {
+   "signals": {
+    "landing_page_type": "listing",
+    "search_present": "true"
+   },
+   "expected": {
+    "firedRules": [],
+    "scores": {
+     "deciding": -1.2,
+     "comparing": -1.4,
+     "hesitating": -1.9,
+     "exploring": -1.0
+    },
+    "probabilities": {
+     "deciding": 0.287382069006633,
+     "comparing": 0.2238133803830463,
+     "hesitating": 0.11979866970549354,
+     "exploring": 0.36900588090482717
+    },
+    "certainty": 0.05109012529176016,
+    "state": "unclear"
+   }
+  },
+  {
+   "signals": {
+    "landing_page_type": "product",
+    "cue_compare": "true",
+    "search_present": "true",
+    "cue_gift": "true"
+   },
+   "expected": {
+    "firedRules": [
+     "r-product-landing",
+     "r-search-compare",
+     "r-gift"
+    ],
+    "scores": {
+     "deciding": -0.09999999999999987,
+     "comparing": 0.20000000000000018,
+     "hesitating": -0.5,
+     "exploring": -1.4
+    },
+    "probabilities": {
+     "deciding": 0.30689591284238865,
+     "comparing": 0.44653091836709136,
+     "hesitating": 0.18614178047940483,
+     "exploring": 0.06043138831111509
+    },
+    "certainty": 0.13072614975929042,
+    "state": "comparing"
+   }
+  }
+ ]
+}

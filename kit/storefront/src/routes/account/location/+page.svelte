@@ -1,0 +1,2 @@
+<script lang="ts">let { data } = $props();</script>
+<main class="openhour"><div class="oh-shell oh-main"><p class="oh-kicker">Account</p><h1>Choose a company location</h1><p class="oh-copy">Choose the location whose prices, terms, and order history apply to this session.</p><form method="POST"><fieldset><legend>Company location</legend>{#each data.locations as location}<label><input type="radio" name="locationId" value={location.id} required /> {location.name}</label>{/each}</fieldset><button class="oh-button" type="submit">Continue</button></form></div></main>

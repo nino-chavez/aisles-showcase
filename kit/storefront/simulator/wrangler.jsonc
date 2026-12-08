@@ -1,0 +1,68 @@
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	"name": "aisles-simulator",
+	"main": "src/worker.ts",
+	"compatibility_date": "2026-09-29",
+	"compatibility_flags": ["nodejs_compat"],
+	"placement": { "region": "aws:us-east-1" },
+	"workers_dev": false,
+	"preview_urls": false,
+	"triggers": { "crons": ["*/5 * * * *"] },
+	"r2_buckets": [{ "binding": "INBOUND", "bucket_name": "aisles-edge" }],
+	// Storefront requests go through this binding: a plain fetch to another Worker on the same zone fails (error 1042).
+	"services": [
+		{ "binding": "STORE", "service": "aisles-storefront" },
+		{ "binding": "SELF", "service": "aisles-simulator" }
+	],
+	"vars": {
+		"BRAND": "kibble",
+		"CLIENT_ID": "kibble-and-co",
+		"STORE_URL": "https://aisles-storefront.biq.workers.dev",
+		"STORE_CHANNEL": "headless",
+		"CURRENCY": "USD",
+		"SIMULATED_KEY_ID": "kibble-sim-1"
+	},
+	"env": {
+		"kettlewick": {
+			"name": "aisles-simulator-kettlewick",
+			"placement": { "region": "aws:us-east-1" },
+			"workers_dev": false,
+			"preview_urls": false,
+			"triggers": { "crons": ["*/5 * * * *"] },
+			"r2_buckets": [{ "binding": "INBOUND", "bucket_name": "aisles-edge" }],
+			"services": [
+				{ "binding": "STORE", "service": "aisles-storefront" },
+				{ "binding": "SELF", "service": "aisles-simulator-kettlewick" }
+			],
+			"vars": {
+				"BRAND": "kettlewick",
+				"CLIENT_ID": "kettlewick",
+				"STORE_URL": "https://kettlewick.signalx.studio",
+				"STORE_CHANNEL": "headless",
+				"CURRENCY": "USD",
+				"SIMULATED_KEY_ID": "kettlewick-sim-1"
+			}
+		},
+		"openhour": {
+			"name": "aisles-simulator-openhour",
+			"placement": { "region": "aws:us-east-1" },
+			"workers_dev": false,
+			"preview_urls": false,
+			"triggers": { "crons": ["*/5 * * * *"] },
+			"r2_buckets": [{ "binding": "INBOUND", "bucket_name": "aisles-edge" }],
+			"services": [
+				{ "binding": "STORE", "service": "aisles-storefront" },
+				{ "binding": "SELF", "service": "aisles-simulator-openhour" }
+			],
+			"vars": {
+				"BRAND": "openhour",
+				"CLIENT_ID": "openhour",
+				"STORE_URL": "https://openhour.signalx.studio",
+				"STORE_CHANNEL": "headless",
+				"CURRENCY": "USD",
+				"SIMULATED_KEY_ID": "openhour-sim-1"
+			}
+		}
+	}
+	// Each environment needs: SIMULATED_SECRET, TRAITS_TOKEN, SHOPIFY_CLIENT_ID, SHOPIFY_CLIENT_SECRET, SHOP.
+}

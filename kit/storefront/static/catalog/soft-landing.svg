@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-labelledby="title desc">
+  <title id="title">Soft Landing Balm</title><desc id="desc">Illustrated product packaging for Soft Landing Balm</desc>
+  <rect width="600" height="500" fill="#f8f4ea"/><ellipse cx="300" cy="418" rx="154" ry="23" fill="#173632" opacity=".14"/>
+  <ellipse cx="300" cy="272" rx="123" ry="51" fill="#f2d8c9" stroke="#8a5040" stroke-width="8"/><path d="M177 272v55c0 28 55 51 123 51s123-23 123-51v-55" fill="#f2d8c9" stroke="#8a5040" stroke-width="8"/><ellipse cx="300" cy="272" rx="123" ry="51" fill="#fffaf0" stroke="#8a5040" stroke-width="8"/>
+  <g fill="#8a5040"><text x="300" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">KIBBLE &amp; CO.</text><text x="300" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700">Soft Landing Balm</text><text x="300" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.5">PAW CARE</text><text x="300" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="34">✦</text><text x="300" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">balm</text></g>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "stage": "compilePolicy",
+  "reason": [
+    {
+      "rule": "schema",
+      "path": "manifest.pageTypes",
+      "message": "a zone default must be one of its candidates"
+    },
+    {
+      "rule": "schema",
+      "path": "manifest.pageTypes",
+      "message": "zone candidates must exist in the manifest candidate catalog"
+    }
+  ]
+}

@@ -1,0 +1,761 @@
+{
+  "oracle": {
+    "package": "gbstats",
+    "version": "0.8.0"
+  },
+  "tests": [
+    {
+      "name": "conversion per visitor, equal split, relative",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 1000,
+          "sum": 20
+        },
+        "b": {
+          "n": 1000,
+          "sum": 24
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.2,
+        "ci": [
+          -0.5047094522499618,
+          0.9047094522499617
+        ],
+        "pValue": 0.5778723062774538,
+        "stddev": 0.3593327149036113,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "conversion per visitor, equal split, absolute",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 1000,
+          "sum": 20
+        },
+        "b": {
+          "n": 1000,
+          "sum": 24
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "absolute"
+      },
+      "oracle": {
+        "expected": 0.004,
+        "ci": [
+          -0.008863783744756853,
+          0.016863783744756854
+        ],
+        "pValue": 0.5420482136798612,
+        "stddev": 0.006559268251870783,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "revenue per visitor, many zeros",
+      "input": {
+        "kind": "sampleMean",
+        "a": {
+          "n": 1000,
+          "sum": 10000,
+          "sumSquares": 1100000
+        },
+        "b": {
+          "n": 1000,
+          "sum": 11000,
+          "sumSquares": 1250000
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.1,
+        "ci": [
+          -0.20008521027662116,
+          0.40008521027662114
+        ],
+        "pValue": 0.5134880914482616,
+        "stddev": 0.15301442223990985,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "average order value, revenue over orders per visitor",
+      "input": {
+        "kind": "ratio",
+        "a": {
+          "n": 1000,
+          "m": {
+            "sum": 10000,
+            "sumSquares": 1100000
+          },
+          "d": {
+            "sum": 100,
+            "sumSquares": 100
+          },
+          "mdSumOfProducts": 10000
+        },
+        "b": {
+          "n": 1000,
+          "m": {
+            "sum": 12600,
+            "sumSquares": 1450000
+          },
+          "d": {
+            "sum": 120,
+            "sumSquares": 120
+          },
+          "mdSumOfProducts": 12600
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.05,
+        "ci": [
+          -0.037407565195578835,
+          0.13740756519557884
+        ],
+        "pValue": 0.2620632219783561,
+        "stddev": 0.04456939393036174,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "conversion per visitor, unequal split",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 9000,
+          "sum": 180
+        },
+        "b": {
+          "n": 1000,
+          "sum": 25
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.25000000000000006,
+        "ci": [
+          -0.267024193557265,
+          0.767024193557265
+        ],
+        "pValue": 0.3429752296931212,
+        "stddev": 0.26352313834736496,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "zero events in control",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 1000,
+          "sum": 0
+        },
+        "b": {
+          "n": 1000,
+          "sum": 10
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "pValue": 1.0,
+        "stddev": 0.0,
+        "errorMessage": "ZERO_NEGATIVE_BASELINE_VARIATION"
+      }
+    },
+    {
+      "name": "zero variance, every visitor converts",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 500,
+          "sum": 500
+        },
+        "b": {
+          "n": 500,
+          "sum": 500
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "pValue": 1.0,
+        "stddev": 0.0,
+        "errorMessage": "ZERO_NEGATIVE_VARIANCE"
+      }
+    },
+    {
+      "name": "zero variance, identical mean values",
+      "input": {
+        "kind": "sampleMean",
+        "a": {
+          "n": 50,
+          "sum": 500,
+          "sumSquares": 5000
+        },
+        "b": {
+          "n": 50,
+          "sum": 600,
+          "sumSquares": 7200
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "absolute"
+      },
+      "oracle": {
+        "expected": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "pValue": 1.0,
+        "stddev": 0.0,
+        "errorMessage": "ZERO_NEGATIVE_VARIANCE"
+      }
+    },
+    {
+      "name": "Bonferroni alpha across three zone tests",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 5000,
+          "sum": 100
+        },
+        "b": {
+          "n": 5000,
+          "sum": 115
+        }
+      },
+      "options": {
+        "alpha": 0.016666666666666666,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.14999999999999997,
+        "ci": [
+          -0.22244805661929068,
+          0.5224480566192906
+        ],
+        "pValue": 0.3349108436662718,
+        "stddev": 0.15555063484280607,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "tiny samples, two and three visitors",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 2,
+          "sum": 1
+        },
+        "b": {
+          "n": 3,
+          "sum": 2
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.33333333333333326,
+        "ci": [
+          -4.037857404380326,
+          4.704524071046992
+        ],
+        "pValue": 0.7865092732158789,
+        "stddev": 1.0886621079036347,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "pilot scale, 125000 visitors per arm",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 125000,
+          "sum": 2500
+        },
+        "b": {
+          "n": 125000,
+          "sum": 2600
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.03999999999999993,
+        "ci": [
+          -0.016511660729884206,
+          0.09651166072988407
+        ],
+        "pValue": 0.16534985660164891,
+        "stddev": 0.02883287013115413,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "large conversion effect",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 5000,
+          "sum": 100
+        },
+        "b": {
+          "n": 5000,
+          "sum": 200
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 1.0,
+        "ci": [
+          0.5262899285888014,
+          1.4737100714111986
+        ],
+        "pValue": 3.5347491059933844e-05,
+        "stddev": 0.24166091947189142,
+        "errorMessage": null
+      }
+    },
+    {
+      "name": "null conversion effect",
+      "input": {
+        "kind": "proportion",
+        "a": {
+          "n": 5000,
+          "sum": 100
+        },
+        "b": {
+          "n": 5000,
+          "sum": 100
+        }
+      },
+      "options": {
+        "alpha": 0.05,
+        "differenceType": "relative"
+      },
+      "oracle": {
+        "expected": 0.0,
+        "ci": [
+          -0.2744281802299571,
+          0.2744281802299571
+        ],
+        "pValue": 1.0,
+        "stddev": 0.13999999999999999,
+        "errorMessage": null
+      }
+    }
+  ],
+  "srm": [
+    {
+      "name": "50/50 balanced",
+      "users": [
+        50000,
+        50000
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "oraclePValue": 1.0
+    },
+    {
+      "name": "50/50 at 50000 versus 49000",
+      "users": [
+        50000,
+        49000
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "oraclePValue": 0.0014818807747203893
+    },
+    {
+      "name": "90/10 split",
+      "users": [
+        9000,
+        1000
+      ],
+      "weights": [
+        0.9,
+        0.1
+      ],
+      "oraclePValue": 1.0
+    },
+    {
+      "name": "three arms",
+      "users": [
+        5000,
+        3100,
+        1900
+      ],
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "oraclePValue": 0.015503853599009307
+    },
+    {
+      "name": "zero weight",
+      "users": [
+        5000,
+        5000,
+        250
+      ],
+      "weights": [
+        0.5,
+        0.5,
+        0
+      ],
+      "oraclePValue": 0.047416714407636555
+    },
+    {
+      "name": "zero users",
+      "users": [
+        0,
+        0
+      ],
+      "weights": [
+        0.5,
+        0.5
+      ],
+      "oraclePValue": 1.0
+    }
+  ],
+  "unjoinedBounds": [
+    {
+      "name": "zero unjoined orders",
+      "input": {
+        "alpha": 0.05,
+        "control": {
+          "n": 5000,
+          "converters": 100
+        },
+        "kit": {
+          "n": 5000,
+          "converters": 200
+        },
+        "unjoinedOrders": 0
+      },
+      "oracle": {
+        "observed": {
+          "expected": 1.0,
+          "ci": [
+            0.5262899285888014,
+            1.4737100714111986
+          ],
+          "pValue": 3.5347491059933844e-05,
+          "stddev": 0.24166091947189142,
+          "errorMessage": null
+        },
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": 1.0,
+            "ci": [
+              0.5262899285888014,
+              1.4737100714111986
+            ],
+            "pValue": 3.5347491059933844e-05,
+            "stddev": 0.24166091947189142,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "controlExtreme": {
+          "addedConverters": 0,
+          "result": {
+            "expected": 1.0,
+            "ci": [
+              0.5262899285888014,
+              1.4737100714111986
+            ],
+            "pValue": 3.5347491059933844e-05,
+            "stddev": 0.24166091947189142,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "blocked": false
+      }
+    },
+    {
+      "name": "unjoined orders flip a significant result",
+      "input": {
+        "alpha": 0.05,
+        "control": {
+          "n": 5000,
+          "converters": 100
+        },
+        "kit": {
+          "n": 5000,
+          "converters": 200
+        },
+        "unjoinedOrders": 100
+      },
+      "oracle": {
+        "observed": {
+          "expected": 1.0,
+          "ci": [
+            0.5262899285888014,
+            1.4737100714111986
+          ],
+          "pValue": 3.5347491059933844e-05,
+          "stddev": 0.24166091947189142,
+          "errorMessage": null
+        },
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 100,
+          "result": {
+            "expected": 1.9999999999999996,
+            "ci": [
+              1.3312104341711757,
+              2.668789565828823
+            ],
+            "pValue": 4.749501680834101e-09,
+            "stddev": 0.3411744421846396,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "controlExtreme": {
+          "addedConverters": 100,
+          "result": {
+            "expected": 0.0,
+            "ci": [
+              -0.19205971788683807,
+              0.19205971788683807
+            ],
+            "pValue": 1.0,
+            "stddev": 0.09797958971132711,
+            "errorMessage": null
+          },
+          "conclusion": 0
+        },
+        "blocked": true
+      }
+    },
+    {
+      "name": "one unjoined order cannot change the conclusion",
+      "input": {
+        "alpha": 0.05,
+        "control": {
+          "n": 5000,
+          "converters": 100
+        },
+        "kit": {
+          "n": 5000,
+          "converters": 200
+        },
+        "unjoinedOrders": 1
+      },
+      "oracle": {
+        "observed": {
+          "expected": 1.0,
+          "ci": [
+            0.5262899285888014,
+            1.4737100714111986
+          ],
+          "pValue": 3.5347491059933844e-05,
+          "stddev": 0.24166091947189142,
+          "errorMessage": null
+        },
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 1,
+          "result": {
+            "expected": 1.01,
+            "ci": [
+              0.5343270447803156,
+              1.4856729552196843
+            ],
+            "pValue": 3.181695221843306e-05,
+            "stddev": 0.24266223439175696,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "controlExtreme": {
+          "addedConverters": 1,
+          "result": {
+            "expected": 0.9801980198019803,
+            "ci": [
+              0.5127713408281835,
+              1.447624698775777
+            ],
+            "pValue": 3.980902699041167e-05,
+            "stddev": 0.23845555817844366,
+            "errorMessage": null
+          },
+          "conclusion": 1
+        },
+        "blocked": false
+      }
+    },
+    {
+      "name": "unjoined orders exceed each arm's unconverted visitors",
+      "input": {
+        "alpha": 0.05,
+        "control": {
+          "n": 1000,
+          "converters": 900
+        },
+        "kit": {
+          "n": 1000,
+          "converters": 950
+        },
+        "unjoinedOrders": 200
+      },
+      "oracle": {
+        "observed": {
+          "expected": 0.05555555555555548,
+          "ci": [
+            0.02906454869518538,
+            0.08204656241592559
+          ],
+          "pValue": 4.078077131142166e-05,
+          "stddev": 0.013507098169489237,
+          "errorMessage": null
+        },
+        "observedConclusion": 1,
+        "kitExtreme": {
+          "addedConverters": 50,
+          "result": {
+            "expected": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "pValue": 1.0,
+            "stddev": 0.0,
+            "errorMessage": "ZERO_NEGATIVE_VARIANCE"
+          },
+          "conclusion": 0
+        },
+        "controlExtreme": {
+          "addedConverters": 100,
+          "result": {
+            "expected": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "pValue": 1.0,
+            "stddev": 0.0,
+            "errorMessage": "ZERO_NEGATIVE_VARIANCE"
+          },
+          "conclusion": 0
+        },
+        "blocked": true
+      }
+    }
+  ],
+  "sampleSizeOracle": {
+    "package": "scipy",
+    "version": "1.14.1"
+  },
+  "sampleSize": [
+    {
+      "name": "ADR 4 percent lift, 5 percent holdout",
+      "input": {
+        "baselineRate": 0.02,
+        "minimumDetectableLift": 0.04,
+        "holdoutShare": 0.05,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "oracleVisitorsNeeded": 5194793.8123430405
+    },
+    {
+      "name": "ADR 4 percent lift, 20 percent holdout",
+      "input": {
+        "baselineRate": 0.02,
+        "minimumDetectableLift": 0.04,
+        "holdoutShare": 0.2,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "oracleVisitorsNeeded": 1538739.8322512272
+    },
+    {
+      "name": "ADR 10 percent lift, 10 percent holdout",
+      "input": {
+        "baselineRate": 0.02,
+        "minimumDetectableLift": 0.1,
+        "holdoutShare": 0.1,
+        "alpha": 0.05,
+        "power": 0.8
+      },
+      "oracleVisitorsNeeded": 454759.19791618944
+    },
+    {
+      "name": "higher baseline and stricter alpha",
+      "input": {
+        "baselineRate": 0.08,
+        "minimumDetectableLift": 0.03,
+        "holdoutShare": 0.3,
+        "alpha": 0.01,
+        "power": 0.9
+      },
+      "oracleVisitorsNeeded": 919387.0235110809
+    },
+    {
+      "name": "low baseline and high power",
+      "input": {
+        "baselineRate": 0.005,
+        "minimumDetectableLift": 0.15,
+        "holdoutShare": 0.1,
+        "alpha": 0.05,
+        "power": 0.95
+      },
+      "oracleVisitorsNeeded": 1377849.2733699295
+    }
+  ]
+}

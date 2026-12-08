@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" role="img" aria-labelledby="title desc">
+  <title id="title">Daily Lift Powder</title><desc id="desc">Illustrated product packaging for Daily Lift Powder</desc>
+  <rect width="600" height="500" fill="#f8f4ea"/><ellipse cx="300" cy="418" rx="154" ry="23" fill="#173632" opacity=".14"/>
+  <path d="M174 116h252l-20 278H194z" fill="#efdf9c" stroke="#685514" stroke-width="8" stroke-linejoin="round"/><path d="M174 116l27-34h198l27 34" fill="#efdf9c" stroke="#685514" stroke-width="8" stroke-linejoin="round"/><path d="M194 188h212" stroke="#685514" stroke-width="6" opacity=".55"/>
+  <g fill="#685514"><text x="300" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="2">KIBBLE &amp; CO.</text><text x="300" y="260" text-anchor="middle" font-family="Georgia, serif" font-size="21" font-weight="700">Daily Lift Powder</text><text x="300" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" letter-spacing="1.5">DAILY SUPPORT</text><text x="300" y="335" text-anchor="middle" font-family="Georgia, serif" font-size="34">✦</text><text x="300" y="362" text-anchor="middle" font-family="Arial, sans-serif" font-size="13">powder</text></g>
+</svg>

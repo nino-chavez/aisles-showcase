@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Aisles composition loop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #eb6c36;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 900px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Aisles · functional architecture</p>
+    <h1>The composition loop</h1>
+
+    <svg viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="composition-loop-title composition-loop-desc">
+      <title id="composition-loop-title">The Aisles composition loop</title>
+      <desc id="composition-loop-desc">Five steps run clockwise, configure, decide ahead of time, review and publish, serve, and measure, around shared state: deciding writes a new, immutable version of the layout table, and publishing moves the pointer that names the live version, which serving reads.</desc>
+      <style>
+        .ring { fill: none; stroke: #4f5d75; stroke-width: 1.2; }
+        .spoke { fill: none; stroke: #7a8399; stroke-width: 1; stroke-dasharray: 5 4; }
+        .station { fill: #f5f5f5; stroke: #2d3142; stroke-width: 1; }
+        .station.focal { fill: rgba(235,108,54,0.08); stroke: #eb6c36; stroke-width: 1.2; }
+        .hub { fill: #2d3142; }
+        .node-name { fill: #2d3142; font: 600 12px 'Geist', sans-serif; text-anchor: middle; }
+        .focal-name { fill: #eb6c36; }
+        .sublabel { fill: #7a8399; font: 400 8px 'Geist Mono', monospace; text-anchor: middle; }
+        .hub-name { fill: #f5f5f5; font: 600 16px 'Geist', sans-serif; text-anchor: middle; }
+        .hub-sub { fill: #f5f5f5; opacity: 0.72; font: 400 8px 'Geist Mono', monospace; text-anchor: middle; }
+        .arrow-label { fill: #7a8399; font: 400 8px 'Geist Mono', monospace; letter-spacing: 0.06em; text-anchor: middle; }
+        .aside { fill: #2d3142; font: italic 400 14px 'Instrument Serif', serif; }
+        .legend-head { fill: #4f5d75; font: 400 8px 'Geist Mono', monospace; letter-spacing: 0.18em; }
+        .legend-item { fill: #4f5d75; font: 400 8.5px 'Geist', sans-serif; }
+      </style>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#eb6c36"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        <marker id="arrow-soft" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a8399"/></marker>
+      </defs>
+      <rect width="960" height="600" fill="#f5f5f5"/>
+
+      <!-- Solid clockwise ring: five arcs on one r=224 circle -->
+      <path class="ring" d="M568.000 98.010 A224 224 0 0 1 679.901 202.928" marker-end="url(#arrow)"/>
+      <path class="ring" d="M701.088 268.000 A224 224 0 0 1 648.933 451.097" marker-end="url(#arrow)"/>
+      <path class="ring" d="M552.333 516.000 A224 224 0 0 1 408.804 516.384" marker-end="url(#arrow)"/>
+      <path class="ring" d="M311.857 452.000 A224 224 0 0 1 258.722 269.185" marker-end="url(#arrow)"/>
+      <path class="ring" d="M279.560 204.000 A224 224 0 0 1 390.898 98.484" marker-end="url(#arrow)"/>
+      <!-- Dashed writes: deciding writes a version into the table; publishing moves the pointer -->
+      <path class="spoke" d="M604.0 264.6 L573.7 273.6" marker-end="url(#arrow-soft)"/>
+      <path class="spoke" d="M588.8 452.0 L540.0 388.0" marker-end="url(#arrow-soft)"/>
+      <!-- Curated spoke label, 8px clear of its stroke -->
+      <rect x="572" y="404" width="96" height="16" rx="4" fill="#f5f5f5"/>
+      <text x="620" y="415" class="arrow-label">MOVES THE POINTER</text>
+
+      <!-- Steps -->
+      <rect class="station" x="392" y="48" width="176" height="64" rx="6"/>
+      <text x="480" y="76" class="node-name">Configure</text><text x="480" y="96" class="sublabel">zones, candidates, signals</text>
+      <rect class="station" x="604" y="204" width="176" height="64" rx="6"/>
+      <text x="692" y="232" class="node-name">Decide ahead of time</text><text x="692" y="252" class="sublabel">a checked layout per page × intent</text>
+      <rect class="station focal" x="524" y="452" width="176" height="64" rx="6"/>
+      <text x="612" y="480" class="node-name focal-name">Review and publish</text><text x="612" y="500" class="sublabel">preview · approve · go live</text>
+      <rect class="station" x="260" y="452" width="176" height="64" rx="6"/>
+      <text x="348" y="480" class="node-name">Serve</text><text x="348" y="500" class="sublabel">read intent once · fill zones</text>
+      <rect class="station" x="180" y="204" width="176" height="64" rx="6"/>
+      <text x="268" y="232" class="node-name">Measure</text><text x="268" y="252" class="sublabel">kit vs control, confirmed orders</text>
+
+      <!-- The one shared-state hub -->
+      <rect class="hub" x="392" y="260" width="176" height="88" rx="8"/>
+      <text x="480" y="300" class="hub-name">Layout table</text>
+      <text x="480" y="320" class="hub-sub">immutable versions</text>
+      <rect class="hub" x="424" y="356" width="112" height="40" rx="6"/>
+      <text x="480" y="374" class="hub-name" style="font-size:12px">Pointer</text>
+      <text x="480" y="388" class="hub-sub">names the live version</text>
+
+      <!-- Editorial asides -->
+      <text x="716" y="480" class="aside">no layout reaches a shopper</text>
+      <text x="716" y="498" class="aside">before it is reviewed</text>
+      <text x="244" y="480" class="aside" text-anchor="end">a failure falls back to today's markup;</text>
+      <text x="244" y="498" class="aside" text-anchor="end">the kill switch, to today's page</text>
+
+      <!-- Legend -->
+      <line x1="40" y1="540" x2="920" y2="540" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+      <text x="40" y="556" class="legend-head">LEGEND</text>
+      <line x1="40" y1="571" x2="64" y2="571" class="ring" marker-end="url(#arrow)"/>
+      <text x="72" y="574" class="legend-item">Operating flow, clockwise</text>
+      <line x1="220" y1="571" x2="244" y2="571" class="spoke" marker-end="url(#arrow-soft)"/>
+      <text x="252" y="574" class="legend-item">Writes a version, or moves the pointer</text>
+      <rect x="436" y="566" width="14" height="10" rx="2" fill="rgba(235,108,54,0.08)" stroke="#eb6c36" stroke-width="1"/>
+      <text x="456" y="574" class="legend-item">Human approval gate</text>
+      <rect x="576" y="566" width="14" height="10" rx="2" fill="#2d3142"/>
+      <text x="596" y="574" class="legend-item">Shared state the loop revolves around</text>
+    </svg>
+  </div>
+</body>
+</html>
