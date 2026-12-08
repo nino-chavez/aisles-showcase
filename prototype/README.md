@@ -191,4 +191,4 @@ src/routes/api/                 layout, signals, refine, cart, observe endpoints
 
 Aisles was a prototype (`v0.0.1`); work on it has stopped. The signal → inference → layout pipeline, the four-persona engine, the typed-layout invariant with model fallback, multi-brand configuration, the enrichment pipeline, and the Observe dashboard are all implemented. The BigCommerce marketplace admin app and the persona-specific pacing, session-arc, and image-variant work described in `docs/specs/` are roadmap.
 
-See the license note in the root README.
+MIT. See the root [LICENSE](../LICENSE).

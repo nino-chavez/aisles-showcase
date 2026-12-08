@@ -71,3 +71,7 @@ Twelve repositories went into this one. Left out on purpose:
 
 Some documents still mention material that is not included. Those mentions are left as plain
 text, without links.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
